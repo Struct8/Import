@@ -80,8 +80,7 @@ resource "oci_identity_domains_oauth_client_certificate" "caller" {
   certificate_alias     = "lab-k-caller-client"
   idcs_endpoint         = one([for it in data.oci_identity_domains.lab.domains : it.url if it.display_name == "struct8-k-lab"])
   schemas               = ["urn:ietf:params:scim:schemas:oracle:idcs:OAuthClientCertificate"]
-  x509base64certificate = replace(replace(replace(tls_self_signed_cert.client.cert_pem, "-----BEGIN CERTIFICATE-----", ""), "-----END CERTIFICATE-----", ""), "
-", "")
+  x509base64certificate = replace(replace(replace(tls_self_signed_cert.client.cert_pem, "-----BEGIN CERTIFICATE-----", ""), "-----END CERTIFICATE-----", ""), "\n", "")
 }
 
 # Deactivates the identity domain application lab-k-caller when it is destroyed or replaced.
