@@ -12,10 +12,17 @@
 #   2. a token of the domain accepted by the role of K (terraform_data.token_check, in the log);
 #   3. the destroy of this state after K removed the applications and the domain.
 
+# Every domain of the tenancy root. When the domain of K no longer exists (K was destroyed
+# first), the endpoint falls back to the Default domain, so the configuration stays valid and
+# the destroy of this state can run; the applications were already removed by K.
 data "oci_identity_domains" "lab" {
   compartment_id = "ocid1.tenancy.oc1..aaaaaaaatilrhjgqme27nbrw5y2cnieomvuheg2oqnlvoakkjvw2afaqjzca"
-  display_name   = "struct8-k-lab"
-  state          = "ACTIVE"
+}
+
+locals {
+  lab_domain_url     = one([for it in data.oci_identity_domains.lab.domains : it.url if it.display_name == "struct8-k-lab" && it.state == "ACTIVE"])
+  default_domain_url = one([for it in data.oci_identity_domains.lab.domains : it.url if it.type == "DEFAULT"])
+  domain_url         = coalesce(local.lab_domain_url, local.default_domain_url)
 }
 
 resource "tls_private_key" "client" {
@@ -38,7 +45,7 @@ resource "oci_identity_domains_app" "caller_sts" {
   audience          = "sts.amazonaws.com/lab-k-caller"
   description       = "Lab: application written by the function state in a domain of an AWS state."
   force_delete      = true
-  idcs_endpoint     = one([for it in data.oci_identity_domains.lab.domains : it.url if it.display_name == "struct8-k-lab"])
+  idcs_endpoint     = local.domain_url
   is_oauth_resource = true
   schemas           = ["urn:ietf:params:scim:schemas:oracle:idcs:App"]
   based_on_template {
@@ -59,7 +66,7 @@ resource "oci_identity_domains_app" "caller" {
   client_type     = "trusted"
   description     = "Lab: application written by the function state in a domain of an AWS state."
   force_delete    = true
-  idcs_endpoint   = one([for it in data.oci_identity_domains.lab.domains : it.url if it.display_name == "struct8-k-lab"])
+  idcs_endpoint   = local.domain_url
   is_oauth_client = true
   schemas         = ["urn:ietf:params:scim:schemas:oracle:idcs:App"]
   allowed_scopes {
@@ -78,7 +85,7 @@ resource "oci_identity_domains_app" "caller" {
 
 resource "oci_identity_domains_oauth_client_certificate" "caller" {
   certificate_alias     = "lab-k-caller-client"
-  idcs_endpoint         = one([for it in data.oci_identity_domains.lab.domains : it.url if it.display_name == "struct8-k-lab"])
+  idcs_endpoint         = local.domain_url
   schemas               = ["urn:ietf:params:scim:schemas:oracle:idcs:OAuthClientCertificate"]
   x509base64certificate = replace(replace(replace(tls_self_signed_cert.client.cert_pem, "-----BEGIN CERTIFICATE-----", ""), "-----END CERTIFICATE-----", ""), "\n", "")
 }
@@ -87,7 +94,7 @@ resource "oci_identity_domains_oauth_client_certificate" "caller" {
 # The identity domain does not delete an active application.
 # It also removes the certificates of the application, which the identity domain would delete with it.
 resource "terraform_data" "caller_deactivate" {
-  triggers_replace = "${one([for it in data.oci_identity_domains.lab.domains : it.url if it.display_name == "struct8-k-lab"])}/admin/v1/AppStatusChanger/${oci_identity_domains_app.caller.id}"
+  triggers_replace = "${local.domain_url}/admin/v1/AppStatusChanger/${oci_identity_domains_app.caller.id}"
   provisioner "local-exec" {
     command = <<EOF
 set -e
@@ -143,7 +150,7 @@ esac
 # Deactivates the identity domain application lab-k-caller-sts when it is destroyed or replaced.
 # The identity domain does not delete an active application.
 resource "terraform_data" "caller_sts_deactivate" {
-  triggers_replace = "${one([for it in data.oci_identity_domains.lab.domains : it.url if it.display_name == "struct8-k-lab"])}/admin/v1/AppStatusChanger/${oci_identity_domains_app.caller_sts.id}"
+  triggers_replace = "${local.domain_url}/admin/v1/AppStatusChanger/${oci_identity_domains_app.caller_sts.id}"
   provisioner "local-exec" {
     command = <<EOF
 set -e
@@ -198,7 +205,7 @@ resource "terraform_data" "token_check" {
   depends_on       = [terraform_data.caller_deactivate, terraform_data.caller_sts_deactivate]
   provisioner "local-exec" {
     environment = {
-      DOMAIN    = one([for it in data.oci_identity_domains.lab.domains : it.url if it.display_name == "struct8-k-lab"])
+      DOMAIN    = local.domain_url
       CLIENT_ID = oci_identity_domains_app.caller.name
       AUDIENCE  = oci_identity_domains_app.caller_sts.audience
       CERT_PEM  = tls_self_signed_cert.client.cert_pem
