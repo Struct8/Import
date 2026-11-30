@@ -81,8 +81,6 @@
           "state_rm": {
             "addresses": [
               "oci_identity_domains_oauth_client_certificate.caller",
-              "oci_identity_domains_app.caller",
-              "oci_identity_domains_app.caller_sts",
               "terraform_data.caller_deactivate"
             ]
           }
