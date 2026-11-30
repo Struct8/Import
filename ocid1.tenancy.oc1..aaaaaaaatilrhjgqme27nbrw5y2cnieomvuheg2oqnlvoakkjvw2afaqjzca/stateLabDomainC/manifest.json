@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "state_rm",
-  "trigger_id": "1796042179530",
+  "action": "destroy",
+  "trigger_id": "1796042402441",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -77,13 +77,7 @@
                 }
               ]
             }
-          ],
-          "state_rm": {
-            "addresses": [
-              "oci_identity_domains_oauth_client_certificate.caller",
-              "terraform_data.caller_deactivate"
-            ]
-          }
+          ]
         }
       ]
     }
