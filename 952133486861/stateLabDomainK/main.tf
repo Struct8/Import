@@ -210,6 +210,28 @@ data "oci_limits_resource_availability" "domains" {
   limit_name     = each.value.name
 }
 
+# The availability API answers null for the global domain limits, so the domains in use are
+# counted from the domains of every compartment of the tenancy.
+data "oci_identity_compartments" "all" {
+  compartment_id            = local.tenancy
+  compartment_id_in_subtree = true
+  access_level              = "ANY"
+  state                     = "ACTIVE"
+}
+
+data "oci_identity_domains" "existing" {
+  for_each       = toset(concat([local.tenancy], [for c in data.oci_identity_compartments.all.compartments : c.id]))
+  compartment_id = each.value
+}
+
+locals {
+  existing_domains = flatten([
+    for cid, v in data.oci_identity_domains.existing : [
+      for d in v.domains : "${d.display_name} license=${coalesce(d.license_type, "?")} state=${coalesce(d.state, "?")} type=${coalesce(d.type, "?")}"
+    ]
+  ])
+}
+
 output "domain_url" {
   value = oci_identity_domain.lab.url
 }
@@ -227,5 +249,9 @@ output "identity_limits" {
 }
 
 output "domain_limit_availability" {
-  value = { for k, v in data.oci_limits_resource_availability.domains : k => "used=${v.used} available=${v.available}" }
+  value = { for k, v in data.oci_limits_resource_availability.domains : k => { used = v.used, available = v.available } }
+}
+
+output "existing_domains" {
+  value = local.existing_domains
 }
