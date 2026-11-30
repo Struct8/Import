@@ -133,6 +133,7 @@ send PUT "$APP_STATUS_URL" '{"active":false,"schemas":["urn:ietf:params:scim:sch
 case "$STATUS" in
   200|204) echo "Application lab-k-caller deactivated." ;;
   404) echo "Application lab-k-caller no longer exists."; exit 0 ;;
+  403) if grep -qi '<html' "$OUT"; then echo "Identity domain no longer serves the application lab-k-caller (HTML 403 page)."; exit 0; fi; cat "$OUT" >&2; echo "The identity domain refused the deactivation of lab-k-caller (HTTP 403)." >&2; exit 1 ;;
   *) cat "$OUT" >&2; echo "The identity domain did not deactivate the application lab-k-caller (HTTP $STATUS)." >&2; exit 1 ;;
 esac
 send PATCH "$(printf '%s' "$APP_STATUS_URL" | sed -e 's|/AppStatusChanger/|/Apps/|')" '{"schemas":["urn:ietf:params:scim:api:messages:2.0:PatchOp"],"Operations":[{"op":"remove","path":"certificates"}]}'
@@ -189,6 +190,7 @@ send PUT "$APP_STATUS_URL" '{"active":false,"schemas":["urn:ietf:params:scim:sch
 case "$STATUS" in
   200|204) echo "Application lab-k-caller-sts deactivated." ;;
   404) echo "Application lab-k-caller-sts no longer exists."; exit 0 ;;
+  403) if grep -qi '<html' "$OUT"; then echo "Identity domain no longer serves the application lab-k-caller-sts (HTML 403 page)."; exit 0; fi; cat "$OUT" >&2; echo "The identity domain refused the deactivation of lab-k-caller-sts (HTTP 403)." >&2; exit 1 ;;
   *) cat "$OUT" >&2; echo "The identity domain did not deactivate the application lab-k-caller-sts (HTTP $STATUS)." >&2; exit 1 ;;
 esac
     EOF
