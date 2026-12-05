@@ -76,11 +76,6 @@ resource "aws_route53_resolver_query_log_config" "qlog-pedidos" {
 resource "aws_route53_resolver_query_log_config_association" "aws_route53_resolver_query_log_config_association_vpc_pedidos_qlog_pedidos" {
   resolver_query_log_config_id = aws_route53_resolver_query_log_config.qlog-pedidos.id
   resource_id                  = aws_vpc.vpc-pedidos.id
-  tags = {
-    Name           = "aws_route53_resolver_query_log_config_association_vpc_pedidos_qlog_pedidos"
-    State          = "dns-query-logging"
-    Struct8Creator = "Contato Struct"
-  }
 }
 
 resource "aws_security_group" "instance_ec2-pedidos_group" {
