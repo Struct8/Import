@@ -6,10 +6,9 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "struct8-import"
-    key            = "952133486861/dns-query-logging/main.tfstate"
-    region         = "us-west-2"
-    dynamodb_table = "Tableim"
-    encrypt        = true
+    bucket  = "struct8-import"
+    key     = "952133486861/dns-query-logging/main.tfstate"
+    region  = "us-west-2"
+    encrypt = true
   }
 }
