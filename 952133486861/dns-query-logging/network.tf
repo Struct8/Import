@@ -39,7 +39,7 @@ resource "aws_route" "route_rt-public-pedidos_to_igw-pedidos_ipv4" {
 
 resource "aws_route53_resolver_firewall_domain_list" "dominios-bloqueados" {
   name    = "dominios-bloqueados"
-  domains = ["malware.example.com.", "*.badsite.example."]
+  domains = ["malware.example.com.", "*.badsite.example.", "example.org."]
   tags = {
     Name           = "dominios-bloqueados"
     State          = "dns-query-logging"
