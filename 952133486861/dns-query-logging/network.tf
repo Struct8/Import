@@ -14,12 +14,27 @@ resource "aws_subnet" "snet-app-a" {
   vpc_id                  = aws_vpc.vpc-pedidos.id
   availability_zone       = "us-west-2a"
   cidr_block              = "10.50.1.0/24"
-  map_public_ip_on_launch = false
+  map_public_ip_on_launch = true
   tags = {
     Name           = "snet-app-a"
     State          = "dns-query-logging"
     Struct8Creator = "Contato Struct"
   }
+}
+
+resource "aws_internet_gateway" "igw-pedidos" {
+  vpc_id = aws_vpc.vpc-pedidos.id
+  tags = {
+    Name           = "igw-pedidos"
+    State          = "dns-query-logging"
+    Struct8Creator = "Contato Struct"
+  }
+}
+
+resource "aws_route" "route_rt-public-pedidos_to_igw-pedidos_ipv4" {
+  gateway_id             = aws_internet_gateway.igw-pedidos.id
+  route_table_id         = aws_route_table.rt-public-pedidos.id
+  destination_cidr_block = "0.0.0.0/0"
 }
 
 resource "aws_route53_resolver_firewall_domain_list" "dominios-bloqueados" {
@@ -76,6 +91,20 @@ resource "aws_route53_resolver_query_log_config" "qlog-pedidos" {
 resource "aws_route53_resolver_query_log_config_association" "aws_route53_resolver_query_log_config_association_vpc_pedidos_qlog_pedidos" {
   resolver_query_log_config_id = aws_route53_resolver_query_log_config.qlog-pedidos.id
   resource_id                  = aws_vpc.vpc-pedidos.id
+}
+
+resource "aws_route_table" "rt-public-pedidos" {
+  vpc_id = aws_vpc.vpc-pedidos.id
+  tags = {
+    Name           = "rt-public-pedidos"
+    State          = "dns-query-logging"
+    Struct8Creator = "Contato Struct"
+  }
+}
+
+resource "aws_route_table_association" "aws_route_table_association_snet_app_a_rt_public_pedidos" {
+  route_table_id = aws_route_table.rt-public-pedidos.id
+  subnet_id      = aws_subnet.snet-app-a.id
 }
 
 resource "aws_security_group" "instance_ec2-pedidos_group" {
