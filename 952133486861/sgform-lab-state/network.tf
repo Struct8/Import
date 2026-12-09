@@ -10,6 +10,51 @@ resource "aws_vpc" "vpc-sgform" {
   }
 }
 
+resource "aws_vpc_security_group_egress_rule" "rule_grp_a_egress_all_protocols" {
+  security_group_id = aws_security_group.grp-a.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+}
+
+resource "aws_vpc_security_group_egress_rule" "rule_grp_b_egress_all_protocols" {
+  security_group_id = aws_security_group.grp-b.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+}
+
+resource "aws_vpc_security_group_ingress_rule" "rule_grp_a_ingress_tcp_443" {
+  security_group_id = aws_security_group.grp-a.id
+  cidr_ipv4         = "10.1.0.0/16"
+  from_port         = 443
+  ip_protocol       = "tcp"
+  to_port           = 443
+}
+
+resource "aws_vpc_security_group_ingress_rule" "rule_grp_b_ingress_tcp_22" {
+  security_group_id = aws_security_group.grp-b.id
+  cidr_ipv4         = "10.2.0.0/16"
+  from_port         = 22
+  ip_protocol       = "tcp"
+  to_port           = 22
+}
+
+resource "aws_vpc_security_group_ingress_rule" "rule_grp_b_ingress_tcp_22_from_10_3_0_0_16" {
+  security_group_id = aws_security_group.grp-b.id
+  cidr_ipv4         = "10.3.0.0/16"
+  from_port         = 22
+  ip_protocol       = "tcp"
+  to_port           = 22
+}
+
+resource "aws_vpc_security_group_ingress_rule" "rule_grp_b_to_grp_a_tcp_8080" {
+  referenced_security_group_id = aws_security_group.grp-b.id
+  security_group_id            = aws_security_group.grp-a.id
+  description                  = "Allow from grp-b (tcp:8080-8080)"
+  from_port                    = 8080
+  ip_protocol                  = "tcp"
+  to_port                      = 8080
+}
+
 resource "aws_subnet" "snet-sgform-a" {
   vpc_id                  = aws_vpc.vpc-sgform.id
   availability_zone       = "us-west-2a"
@@ -48,52 +93,6 @@ resource "aws_security_group" "instance_ec2-sgform_group" {
   name                   = "instance_ec2-sgform_group"
   vpc_id                 = aws_vpc.vpc-sgform.id
   revoke_rules_on_delete = false
-}
-
-resource "aws_security_group_rule" "rule_grp_a_egress_all_protocols" {
-  security_group_id = aws_security_group.grp-a.id
-  cidr_blocks       = ["0.0.0.0/0"]
-  from_port         = 0
-  protocol          = "-1"
-  to_port           = 0
-  type              = "egress"
-}
-
-resource "aws_security_group_rule" "rule_grp_a_ingress_tcp_443" {
-  security_group_id = aws_security_group.grp-a.id
-  cidr_blocks       = ["10.1.0.0/16"]
-  from_port         = 443
-  protocol          = "tcp"
-  to_port           = 443
-  type              = "ingress"
-}
-
-resource "aws_security_group_rule" "rule_grp_b_egress_all_protocols" {
-  security_group_id = aws_security_group.grp-b.id
-  cidr_blocks       = ["0.0.0.0/0"]
-  from_port         = 0
-  protocol          = "-1"
-  to_port           = 0
-  type              = "egress"
-}
-
-resource "aws_security_group_rule" "rule_grp_b_ingress_tcp_22" {
-  security_group_id = aws_security_group.grp-b.id
-  cidr_blocks       = ["10.2.0.0/16", "10.3.0.0/16"]
-  from_port         = 22
-  protocol          = "tcp"
-  to_port           = 22
-  type              = "ingress"
-}
-
-resource "aws_security_group_rule" "rule_grp_b_to_grp_a_tcp_8080" {
-  security_group_id        = aws_security_group.grp-a.id
-  source_security_group_id = aws_security_group.grp-b.id
-  description              = "Allow from grp-b (tcp:8080-8080)"
-  from_port                = 8080
-  protocol                 = "tcp"
-  to_port                  = 8080
-  type                     = "ingress"
 }
 
 resource "aws_security_group_rule" "rule_instance_ec2_sgform_group_egress_all_protocols" {
