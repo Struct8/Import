@@ -10,8 +10,8 @@
       ]
     }
   ],
-  "action": "code_import",
-  "trigger_id": "1797169785680",
+  "action": "plan",
+  "trigger_id": "1797172473442",
   "triggered_by": "Contato Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -23,7 +23,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Code import: Import",
+      "stage_name": "Manual Trigger: Import",
       "parallel_execution": false,
       "states": [
         {
@@ -99,10 +99,7 @@
                 }
               ]
             }
-          ],
-          "code": {
-            "base": "a4fd913c77d98f420b45d607eab7a59568c8c96b"
-          }
+          ]
         }
       ]
     }
