@@ -1,4 +1,4 @@
-# Bucket of the function Function3-test, in the account-regional namespace:
+# Bucket of the application, in the account-regional namespace:
 # its name ends with the account, the Region and "-an".
 resource "aws_s3_bucket" "my-bucket-test" {
   bucket              = "my-bucket-test-${data.aws_caller_identity.current.account_id}-${data.aws_region.current.region}-an"

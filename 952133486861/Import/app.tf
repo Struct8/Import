@@ -11,6 +11,12 @@ resource "aws_dynamodb_table" "items" {
     name = "item_id"
     type = "S"
   }
+
+  # Items expire at the epoch time in seconds held by expires_at.
+  ttl {
+    attribute_name = "expires_at"
+    enabled        = true
+  }
 }
 
 # Role of the function.
