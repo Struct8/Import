@@ -10,9 +10,9 @@
       ]
     }
   ],
-  "action": "apply",
-  "trigger_id": "1797199094999",
-  "triggered_by": "Contato Struct",
+  "action": "code_import",
+  "trigger_id": "1797879412928",
+  "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
   "backend_global_config": {
@@ -23,7 +23,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: Import",
+      "stage_name": "Code import: Import",
       "parallel_execution": false,
       "states": [
         {
@@ -101,16 +101,7 @@
             }
           ],
           "code": {
-            "files": {
-              "app.tf": "de276cf82f6cfa4f0a0f2442cd13fd87b5cf76609c8a614389710652c8a84e78",
-              "function.tf": "6fc2d3494f55bfaf2833d1464d57fbe5d44d5f7183c352d0fed252c360fe5f65",
-              "main.tf": "1d87d2419a04976d506f040bccef67d2dead6ea55d67c9e9ae6520196138d205",
-              "outputs.tf": "78dacb24af0740b25e1db113e31e1faaf15bcaf03a3c6bf4de8343f33b95a4d5",
-              "storage.tf": "a6210ef4d3f66a72308bb8baaad8de6ee588be4e6c7a991b5f98e204a0f61d19",
-              "struct8_backend.tf": "cca298bf24e0d66f95a1a7ae62f1bb6ac5a38656e89c71c66619aaee6cae1a0a",
-              "terraform.tf": "c798375c932b26f0e5a60debe70cc20bed6e3cb2ce1c67191bd0927c7137fd73",
-              "variables.tf": "29ab164112d50f7283cfa8dc54017517e5d36ed2e4fac470677ec1c3bb1a85dc"
-            }
+            "base": "9c98ae6bfc078460ebbdb10e18adbef876d7766a"
           }
         }
       ]
