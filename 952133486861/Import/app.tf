@@ -65,6 +65,29 @@ resource "aws_iam_role_policy_attachment" "reader_items" {
   policy_arn = aws_iam_policy.reader_items.arn
 }
 
+# The function reads objects of the bucket, and does not write them.
+resource "aws_iam_policy" "lambda_function_s8imp-dev-reader_st_Import" {
+  name        = "lambda_function_s8imp-dev-reader_st_Import"
+  description = "Access Policy for s8imp-dev-reader"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid      = "ReadObjects"
+        Effect   = "Allow"
+        Action   = ["s3:GetObject"]
+        Resource = "${aws_s3_bucket.my-bucket-test.arn}/*"
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "lambda_function_s8imp-dev-reader_st_Import_attach" {
+  role       = aws_iam_role.reader.name
+  policy_arn = aws_iam_policy.lambda_function_s8imp-dev-reader_st_Import.arn
+}
+
 # Code of the function, packed at plan time.
 data "archive_file" "reader" {
   type        = "zip"
@@ -103,5 +126,8 @@ resource "aws_lambda_function" "reader" {
     }
   }
 
-  depends_on = [aws_iam_role_policy_attachment.reader_logs]
+  depends_on = [
+    aws_iam_role_policy_attachment.reader_logs,
+    aws_iam_role_policy_attachment.lambda_function_s8imp-dev-reader_st_Import_attach,
+  ]
 }
