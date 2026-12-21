@@ -95,7 +95,7 @@ resource "aws_lambda_function" "reader" {
   handler          = "index.handler"
   filename         = data.archive_file.reader.output_path
   source_code_hash = data.archive_file.reader.output_base64sha256
-  timeout          = 20
+  timeout          = 25
 
   environment {
     variables = {
