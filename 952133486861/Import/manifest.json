@@ -1,17 +1,7 @@
 {
-  "external_repositories": [
-    {
-      "repo_name": "CloudMan",
-      "org": "Struct8",
-      "branch": "main",
-      "target_dir": ".external_modules/CloudMan",
-      "folders": [
-        "LambdaFiles/LambdaHub"
-      ]
-    }
-  ],
+  "external_repositories": [],
   "action": "code_import",
-  "trigger_id": "1797879412928",
+  "trigger_id": "1797881061052",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -101,7 +91,7 @@
             }
           ],
           "code": {
-            "base": "9c98ae6bfc078460ebbdb10e18adbef876d7766a"
+            "base": "55dfff1fe9d3708dd572b58818fec0a1e1c8975b"
           }
         }
       ]
