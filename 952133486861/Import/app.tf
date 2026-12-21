@@ -2,7 +2,7 @@
 # that table (dynamodb:GetItem). The function is not in the VPC.
 
 # Table of the application's items, billed by request.
-resource "aws_dynamodb_table" "items" {
+resource "aws_dynamodb_table" "records" {
   name         = "${local.name}-items"
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "item_id"
@@ -54,7 +54,7 @@ resource "aws_iam_policy" "reader_items" {
         Sid      = "GetItemOnly"
         Effect   = "Allow"
         Action   = ["dynamodb:GetItem"]
-        Resource = aws_dynamodb_table.items.arn
+        Resource = aws_dynamodb_table.records.arn
       }
     ]
   })
@@ -99,9 +99,15 @@ resource "aws_lambda_function" "reader" {
 
   environment {
     variables = {
-      TABLE_NAME = aws_dynamodb_table.items.name
+      TABLE_NAME = aws_dynamodb_table.records.name
     }
   }
 
   depends_on = [aws_iam_role_policy_attachment.reader_logs]
+}
+
+# The table was called items: Terraform moves it in the state, and changes nothing in the account.
+moved {
+  from = aws_dynamodb_table.items
+  to   = aws_dynamodb_table.records
 }
