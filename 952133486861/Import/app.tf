@@ -96,7 +96,7 @@ resource "aws_lambda_function" "reader" {
   filename         = data.archive_file.reader.output_path
   source_code_hash = data.archive_file.reader.output_base64sha256
   timeout          = 25
-  memory_size      = 1024
+  memory_size      = 256
 
   environment {
     variables = {
@@ -111,8 +111,4 @@ resource "aws_lambda_function" "reader" {
 moved {
   from = aws_dynamodb_table.items
   to   = aws_dynamodb_table.records
-}
-
-resource "aws_sqs_queue" "unasked" {
-  name = "${local.name}-unasked"
 }
