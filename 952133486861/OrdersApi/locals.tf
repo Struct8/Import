@@ -23,7 +23,7 @@ locals {
       description = "Sends the notifications of the queue"
       handler     = "notify.handler"
       memory      = 128
-      timeout     = 30
+      timeout     = 25
       environment = {}
     }
     report = {

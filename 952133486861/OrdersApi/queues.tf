@@ -41,10 +41,10 @@ resource "aws_cloudwatch_metric_alarm" "dlq" {
   tags                = local.tags
 }
 
-# Copies of the orders, kept for one day.
+# Copies of the orders, kept for two days.
 resource "aws_sqs_queue" "s8a1-dev-audit" {
   name                      = "${local.prefix}-audit"
-  message_retention_seconds = 86400
+  message_retention_seconds = 172800
   sqs_managed_sse_enabled   = true
   tags                      = merge(local.tags, { Name = "s8a1-dev-audit" })
 }
