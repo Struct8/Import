@@ -40,3 +40,36 @@ resource "aws_cloudwatch_metric_alarm" "dlq" {
   dimensions          = { QueueName = aws_sqs_queue.dlq["notifications"].name }
   tags                = local.tags
 }
+
+# Copies of the orders, kept for one day.
+resource "aws_sqs_queue" "s8a1-dev-audit" {
+  name                      = "${local.prefix}-audit"
+  message_retention_seconds = 86400
+  sqs_managed_sse_enabled   = true
+  tags                      = merge(local.tags, { Name = "s8a1-dev-audit" })
+}
+
+data "aws_iam_policy_document" "aws_sqs_queue_policy_s8a1-dev-audit_st_OrdersApi_doc" {
+  statement {
+    sid       = "DenyInsecureTransport"
+    effect    = "Deny"
+    actions   = ["sqs:*"]
+    resources = [aws_sqs_queue.s8a1-dev-audit.arn]
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    condition {
+      test     = "Bool"
+      variable = "aws:SecureTransport"
+      values   = [false]
+    }
+  }
+}
+
+resource "aws_sqs_queue_policy" "aws_sqs_queue_policy_s8a1-dev-audit_st_OrdersApi" {
+  queue_url = aws_sqs_queue.s8a1-dev-audit.id
+  policy    = data.aws_iam_policy_document.aws_sqs_queue_policy_s8a1-dev-audit_st_OrdersApi_doc.json
+}

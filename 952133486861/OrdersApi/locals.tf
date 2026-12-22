@@ -12,7 +12,7 @@ locals {
       name        = "orders"
       description = "Receives the orders of the API"
       handler     = "orders.handler"
-      memory      = 256
+      memory      = 512
       timeout     = 10
       environment = {
         NOTIFICATIONS_QUEUE_URL = aws_sqs_queue.main["notifications"].url
