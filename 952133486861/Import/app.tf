@@ -1,7 +1,7 @@
 # Application: a DynamoDB table and a Lambda function that only reads items of
 # that table (dynamodb:GetItem). The function is not in the VPC.
 
-# Table of the application's items, billed by request.
+# Table of the application's items, billed by request (comment edited on GitHub, not imported).
 resource "aws_dynamodb_table" "records" {
   name         = "${local.name}-items"
   billing_mode = "PAY_PER_REQUEST"
