@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "plan",
-  "trigger_id": "1797970931251",
+  "action": "code_import",
+  "trigger_id": "1797971037251",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: OrdersApi",
+      "stage_name": "Code import: OrdersApi",
       "parallel_execution": false,
       "states": [
         {
@@ -89,7 +89,10 @@
                 }
               ]
             }
-          ]
+          ],
+          "code": {
+            "base": "06aa472d7e9607c1f6e3cf95db66073bc807dd35"
+          }
         }
       ]
     }
