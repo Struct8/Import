@@ -1,5 +1,4 @@
 resource "aws_sns_topic" "order_events" {
-  name              = "${local.prefix}-order-events"
-  kms_master_key_id = aws_kms_key.orders.arn
+  name = "${local.prefix}-order-events"
   tags = local.tags
 }

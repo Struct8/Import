@@ -1,6 +1,6 @@
 locals {
   # One package per function.
-  packages = toset(["orders", "notify", "archive", "refund"])
+  packages = toset(["orders", "notify", "archive"])
 
   # Packages with the code of the Lambda Hub. The others have their own.
   hub_packages = toset(["orders", "notify"])
