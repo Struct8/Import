@@ -65,7 +65,7 @@ resource "aws_lambda_function" "archive" {
   role          = aws_iam_role.archive.arn
   runtime       = var.runtime
   handler       = "archive.handler"
-  memory_size   = 512
+  memory_size   = 256
   timeout       = 15
   s3_bucket     = var.package.bucket
   s3_key        = var.package.key
