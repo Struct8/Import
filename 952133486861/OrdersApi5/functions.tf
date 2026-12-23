@@ -62,6 +62,8 @@ resource "aws_lambda_function" "this" {
   s3_bucket = aws_s3_bucket.artifacts.bucket
   s3_key    = aws_s3_object.package[each.key].key
 
+  source_code_hash = data.archive_file.package[each.key].output_base64sha256
+
   dynamic "environment" {
     for_each = length(each.value.environment) > 0 ? [each.value.environment] : []
     content {

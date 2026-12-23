@@ -11,17 +11,19 @@ locals {
     orders = {
       name        = "orders"
       description = "Receives the orders of the API"
-      handler     = "orders.handler"
+      handler     = "LambdaHub.lambda_handler"
       memory      = 256
       timeout     = 10
       environment = {
-        NOTIFICATIONS_QUEUE_URL = aws_sqs_queue.main["notifications"].url
+        AWS_SQS_QUEUE_TARGET_NAME_0   = aws_sqs_queue.main["notifications"].name
+        AWS_SQS_QUEUE_TARGET_REGION_0 = var.aws_region
+        AWS_SQS_QUEUE_TARGET_URL_0    = aws_sqs_queue.main["notifications"].url
       }
     }
     notify = {
       name        = "notify"
       description = "Sends the notifications of the queue"
-      handler     = "notify.handler"
+      handler     = "LambdaHub.lambda_handler"
       memory      = 128
       timeout     = 30
       environment = {}

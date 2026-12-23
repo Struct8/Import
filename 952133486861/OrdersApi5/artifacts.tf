@@ -1,6 +1,14 @@
 locals {
   # One package per function.
   packages = toset(["orders", "notify", "report", "archive"])
+
+  # Packages with the code of the Lambda Hub. The others have their own.
+  hub_packages = toset(["orders", "notify"])
+}
+
+# The Lambda Hub, at a fixed commit of its repository.
+module "hub" {
+  source = "git::https://github.com/Struct8/CloudMan.git//LambdaFiles/LambdaHub?ref=8ebafce76910b69b92bff11578802dee66070aea"
 }
 
 resource "aws_s3_bucket" "artifacts" {
@@ -15,15 +23,20 @@ data "archive_file" "package" {
   type        = "zip"
   output_path = "${path.module}/build/${each.key}.zip"
 
-  source {
-    filename = "${each.key}.py"
-    content  = <<-PY
-      import json
+  source_dir = contains(local.hub_packages, each.key) ? "${path.root}/.terraform/modules/hub/LambdaFiles/LambdaHub" : null
+
+  dynamic "source" {
+    for_each = contains(local.hub_packages, each.key) ? [] : [each.key]
+    content {
+      filename = "${source.value}.py"
+      content  = <<-PY
+        import json
 
 
-      def handler(event, context):
-          return {"statusCode": 200, "body": json.dumps({"function": "${each.key}"})}
-    PY
+        def handler(event, context):
+            return {"statusCode": 200, "body": json.dumps({"function": "${source.value}"})}
+      PY
+    }
   }
 }
 
