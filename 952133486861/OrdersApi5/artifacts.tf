@@ -8,7 +8,7 @@ locals {
 
 # The Lambda Hub, at a fixed commit of its repository.
 module "hub" {
-  source = "git::https://github.com/Struct8/CloudMan.git//LambdaFiles/LambdaHub?ref=8ebafce76910b69b92bff11578802dee66070aea"
+  source = "git::https://github.com/Struct8/CloudMan.git//LambdaFiles/LambdaHub?ref=9902e302f8932b7cec4c8ab1253bdbe2173037f3"
 }
 
 resource "aws_s3_bucket" "artifacts" {
