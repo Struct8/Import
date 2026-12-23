@@ -1,0 +1,57 @@
+locals {
+  prefix = "${var.name_prefix}-${var.environment}"
+
+  tags = {
+    Project     = "orders-api"
+    Environment = var.environment
+  }
+
+  # One item per function. The rest of the code goes through this map.
+  functions = {
+    orders = {
+      name        = "orders"
+      description = "Receives the orders of the API"
+      handler     = "orders.handler"
+      memory      = 256
+      timeout     = 10
+      environment = {
+        NOTIFICATIONS_QUEUE_URL = aws_sqs_queue.main["notifications"].url
+      }
+    }
+    notify = {
+      name        = "notify"
+      description = "Sends the notifications of the queue"
+      handler     = "notify.handler"
+      memory      = 128
+      timeout     = 30
+      environment = {}
+    }
+    report = {
+      name        = "report"
+      description = "Writes the daily report"
+      handler     = "report.handler"
+      memory      = 512
+      timeout     = 60
+      environment = {
+        TABLE_NAME = aws_dynamodb_table.orders.name
+      }
+    }
+  }
+
+  # Each queue has a dead letter queue.
+  queues = {
+    notifications = {
+      visibility_timeout = 180
+      max_receive_count  = 5
+    }
+  }
+
+  # Route of the API => function that answers it.
+  routes = {
+    "POST /orders"     = "orders"
+    "GET /orders/{id}" = "orders"
+  }
+
+  # Functions the daily rule calls.
+  daily = toset(["notify", "report"])
+}
