@@ -30,7 +30,7 @@ variable "release" {
 variable "log_retention_days" {
   description = "How long the logs are kept"
   type        = number
-  default     = 14
+  default     = 30
 }
 
 variable "runtime" {

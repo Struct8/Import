@@ -12,7 +12,7 @@ locals {
       name        = "orders"
       description = "Receives the orders of the API"
       handler     = "LambdaHub.lambda_handler"
-      memory      = 256
+      memory      = 512
       timeout     = 10
       environment = {
         AWS_SNS_TOPIC_TARGET_NAME_0   = aws_sns_topic.order_events.name

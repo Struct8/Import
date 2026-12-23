@@ -19,6 +19,11 @@ resource "aws_dynamodb_table" "orders" {
     projection_type = "ALL"
   }
 
+  ttl {
+    attribute_name = "expires_at"
+    enabled        = true
+  }
+
   point_in_time_recovery {
     enabled = true
   }
