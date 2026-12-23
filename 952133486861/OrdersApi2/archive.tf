@@ -33,6 +33,32 @@ resource "aws_iam_role_policy_attachment" "archive_table" {
   policy_arn = aws_iam_policy.archive_table.arn
 }
 
+resource "aws_cloudwatch_log_group" "archive" {
+  name              = "/aws/lambda/${local.prefix}-archive"
+  retention_in_days = var.log_retention_days
+  tags              = local.tags
+}
+
+# The function writes only to its own log group.
+resource "aws_iam_policy" "archive_logs" {
+  name = "${local.prefix}-archive-logs"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid      = "WriteLogs"
+      Effect   = "Allow"
+      Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+      Resource = "${aws_cloudwatch_log_group.archive.arn}:*"
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "archive_logs" {
+  role       = aws_iam_role.archive.name
+  policy_arn = aws_iam_policy.archive_logs.arn
+}
+
 resource "aws_lambda_function" "archive" {
   function_name = "${local.prefix}-archive"
   description   = "Archives an order on request"
