@@ -13,7 +13,7 @@ locals {
       description = "Receives the orders of the API"
       handler     = "LambdaHub.lambda_handler"
       memory      = 512
-      timeout     = 10
+      timeout     = 20
       environment = {
         AWS_SNS_TOPIC_TARGET_NAME_0   = aws_sns_topic.order_events.name
         AWS_SNS_TOPIC_TARGET_REGION_0 = var.aws_region
@@ -44,7 +44,6 @@ locals {
   # Route of the API => function that answers it.
   routes = {
     "POST /orders"     = "orders"
-    "GET /orders/{id}" = "orders"
   }
 
   # Functions the daily rule calls.

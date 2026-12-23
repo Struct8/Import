@@ -19,6 +19,11 @@ resource "aws_sqs_queue" "main" {
   })
 }
 
+resource "aws_sqs_queue" "audit" {
+  name = "${local.prefix}-audit"
+  tags = local.tags
+}
+
 resource "aws_lambda_event_source_mapping" "notifications" {
   event_source_arn = aws_sqs_queue.main["notifications"].arn
   function_name    = aws_lambda_function.this["notify"].arn
