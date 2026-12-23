@@ -15,11 +15,28 @@ resource "aws_iam_role" "function" {
   tags = local.tags
 }
 
+# Each function writes only to its own log group.
+resource "aws_iam_policy" "logs" {
+  for_each = local.functions
+
+  name = "${local.prefix}-${each.value.name}-logs"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid      = "WriteLogs"
+      Effect   = "Allow"
+      Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+      Resource = "${aws_cloudwatch_log_group.function[each.key].arn}:*"
+    }]
+  })
+}
+
 resource "aws_iam_role_policy_attachment" "logs" {
   for_each = local.functions
 
   role       = aws_iam_role.function[each.key].name
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+  policy_arn = aws_iam_policy.logs[each.key].arn
 }
 
 resource "aws_cloudwatch_log_group" "function" {
