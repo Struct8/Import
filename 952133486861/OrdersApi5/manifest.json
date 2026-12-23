@@ -12,7 +12,7 @@
     }
   ],
   "action": "code_import",
-  "trigger_id": "1798053846755",
+  "trigger_id": "1798053993102",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -102,7 +102,7 @@
             }
           ],
           "code": {
-            "base": "f998b806c3e216a7f9966dda6b91a7a3b6cc343d"
+            "base": "4717b44f0aaa0b92f857ad078fb848d39216b105"
           }
         }
       ]
