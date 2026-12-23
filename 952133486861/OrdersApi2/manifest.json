@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "plan",
-  "trigger_id": "1797990507575",
+  "action": "apply",
+  "trigger_id": "1797990589105",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -89,7 +89,25 @@
                 }
               ]
             }
-          ]
+          ],
+          "code": {
+            "files": {
+              "api.tf": "a1aa13de2f7b4899e181056832502e31fda1c65d74563f1c8fe614eb73acee81",
+              "archive.tf": "725a74bc1adbcaef0b5281ccc321c1c1510313c13d2c4acb14ded6123ea2c36c",
+              "artifacts.tf": "6bbe25b078e65a757f88dbd07ade75b013f11ff504e1eb805dc3f2206438536a",
+              "events.tf": "8d60132983d66f63e3af2468e593e3fa26b8daa203e5fc78cd2297479bf60ae4",
+              "functions.tf": "6240bdfb3d82524647baf735e5a431b8f55267f97aa5ac682b4bbf0a423c031d",
+              "locals.tf": "7b486df3e69be54b30a6db1aa875e978fb5e55182379a50fd24511192c3c474d",
+              "outputs.tf": "309af3398ef48e674185248e248d96b613d782c3e580839d47300ddde51ec7d2",
+              "permissions.tf": "ece8ada2ee4a09eca4a572851a4bde06fe27a905dbd48c9e28770bb36fb954fc",
+              "queues.tf": "ba0678fe48d7a9a5a0397828d7b8ed8300956e785f0bc3f3537a3021f836d779",
+              "struct8_backend.tf": "ae5a64513d8630aedb58a03b91382d952db1923dbad030bedf9b971f0199281e",
+              "table.tf": "c244b794491f3e4ccd2b07b5d74d136961bf614781bca5b66da189ede3861b96",
+              "terraform.tfvars": "99d804ad9c627f6abe43ce21514a62bdb7197efd25c21d8512e4d8472bae876b",
+              "variables.tf": "951ca4ea7cd984374ed33524e630a64cc8c295adbc36480dbbd28be9cef9333f",
+              "versions.tf": "7feb0c3a81177a4eaa70b0d8f8ee7da3ffe9f5a5d45f4ae0b97b5013576e3847"
+            }
+          }
         }
       ]
     }
