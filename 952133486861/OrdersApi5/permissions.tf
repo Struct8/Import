@@ -54,3 +54,22 @@ resource "aws_iam_role_policy_attachment" "report_table" {
   role       = aws_iam_role.function["report"].name
   policy_arn = aws_iam_policy.report_table.arn
 }
+
+resource "aws_iam_policy" "orders_events" {
+  name = "${local.prefix}-orders-events"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid      = "PublishEvents"
+      Effect   = "Allow"
+      Action   = ["sns:Publish"]
+      Resource = aws_sns_topic.order_events.arn
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "orders_events" {
+  role       = aws_iam_role.function["orders"].name
+  policy_arn = aws_iam_policy.orders_events.arn
+}

@@ -15,6 +15,9 @@ locals {
       memory      = 256
       timeout     = 10
       environment = {
+        AWS_SNS_TOPIC_TARGET_NAME_0   = aws_sns_topic.order_events.name
+        AWS_SNS_TOPIC_TARGET_REGION_0 = var.aws_region
+        AWS_SNS_TOPIC_TARGET_ARN_0    = aws_sns_topic.order_events.arn
         AWS_SQS_QUEUE_TARGET_NAME_0   = aws_sqs_queue.main["notifications"].name
         AWS_SQS_QUEUE_TARGET_REGION_0 = var.aws_region
         AWS_SQS_QUEUE_TARGET_URL_0    = aws_sqs_queue.main["notifications"].url
