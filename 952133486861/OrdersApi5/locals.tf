@@ -31,10 +31,24 @@ locals {
       timeout     = 30
       environment = {}
     }
+    refund = {
+      name        = "refund"
+      description = "Refunds an order"
+      handler     = "refund.handler"
+      memory      = 256
+      timeout     = 20
+      environment = {
+        TABLE_NAME = aws_dynamodb_table.orders.name
+      }
+    }
   }
 
   # Each queue has a dead letter queue.
   queues = {
+    refunds = {
+      visibility_timeout = 120
+      max_receive_count  = 3
+    }
     notifications = {
       visibility_timeout = 180
       max_receive_count  = 5
@@ -44,6 +58,7 @@ locals {
   # Route of the API => function that answers it.
   routes = {
     "POST /orders"     = "orders"
+    "POST /refunds"    = "refund"
   }
 
   # Functions the daily rule calls.
