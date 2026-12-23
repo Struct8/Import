@@ -10,6 +10,7 @@ resource "aws_sqs_queue" "main" {
   for_each = local.queues
 
   name                       = "${local.prefix}-${each.key}"
+  kms_master_key_id          = aws_kms_key.orders.arn
   visibility_timeout_seconds = each.value.visibility_timeout
   tags                       = local.tags
 
