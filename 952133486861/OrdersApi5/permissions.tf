@@ -36,25 +36,6 @@ resource "aws_iam_role_policy_attachment" "notify_notifications" {
   policy_arn = aws_iam_policy.notify_notifications.arn
 }
 
-resource "aws_iam_policy" "report_table" {
-  name = "${local.prefix}-report-orders"
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Sid      = "ReadOrders"
-      Effect   = "Allow"
-      Action   = ["dynamodb:GetItem", "dynamodb:Query"]
-      Resource = aws_dynamodb_table.orders.arn
-    }]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "report_table" {
-  role       = aws_iam_role.function["report"].name
-  policy_arn = aws_iam_policy.report_table.arn
-}
-
 resource "aws_iam_policy" "orders_events" {
   name = "${local.prefix}-orders-events"
 

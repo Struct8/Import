@@ -31,16 +31,6 @@ locals {
       timeout     = 30
       environment = {}
     }
-    report = {
-      name        = "report"
-      description = "Writes the daily report"
-      handler     = "report.handler"
-      memory      = 512
-      timeout     = 60
-      environment = {
-        TABLE_NAME = aws_dynamodb_table.orders.name
-      }
-    }
   }
 
   # Each queue has a dead letter queue.
@@ -58,5 +48,5 @@ locals {
   }
 
   # Functions the daily rule calls.
-  daily = toset(["notify", "report"])
+  daily = toset(["notify"])
 }
