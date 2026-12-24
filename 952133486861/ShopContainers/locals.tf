@@ -32,16 +32,8 @@ locals {
       desired_count = 1
       command       = ["python", "-c", local.server, "9000", "api"]
       route         = { port = 9000, path = "/api/*", priority = 100 }
-      environment   = { LOG_LEVEL = "info" }
+      environment   = { LOG_LEVEL = "warn", FEATURE_REFUNDS = var.refunds ? "on" : "off" }
       scaling       = { min = 1, max = 3, cpu_target = 60 }
-    }
-    reports = {
-      cpu           = 256
-      memory        = 512
-      desired_count = 1
-      command       = ["python", "-c", local.server, "7000", "reports"]
-      route         = { port = 7000, path = "/reports/*", priority = 150 }
-      environment   = { LOG_LEVEL = "debug" }
     }
     worker = {
       cpu           = 256

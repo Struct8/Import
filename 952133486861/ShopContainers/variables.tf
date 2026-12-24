@@ -26,3 +26,9 @@ variable "log_retention_days" {
   type        = number
   default     = 14
 }
+
+variable "refunds" {
+  description = "Whether the API accepts refunds."
+  type        = bool
+  default     = true
+}
