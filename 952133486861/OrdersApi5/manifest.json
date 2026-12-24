@@ -11,8 +11,8 @@
       "commit": "9902e302f8932b7cec4c8ab1253bdbe2173037f3"
     }
   ],
-  "action": "apply",
-  "trigger_id": "1798077917605",
+  "action": "destroy",
+  "trigger_id": "1798078095002",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -100,31 +100,7 @@
                 }
               ]
             }
-          ],
-          "code": {
-            "files": {
-              "api.tf": "a1aa13de2f7b4899e181056832502e31fda1c65d74563f1c8fe614eb73acee81",
-              "archive.tf": "896ab1364fe62621e53fa8be89a62d71ffda7846725a3e0b6a4006dc1fa6a3d0",
-              "artifacts.tf": "fc3194686f8745a25bb4f5c5f8333f143d49974b49febb9029775aae4218aced",
-              "encryption.tf": "9846aa28f807807a654c5e6b4707ffc707d3b6f23c4a3e9a8f7a999cde49c1a7",
-              "events.tf": "8d60132983d66f63e3af2468e593e3fa26b8daa203e5fc78cd2297479bf60ae4",
-              "functions.tf": "293816eba6a945b09c294452ce7c89dd2c71c3853008a9582774bbf69676d00b",
-              "locals.tf": "2b759502d1a807b3e3e70dae2358621de87c6f22d6d2373caab2239b14e208b0",
-              "modules/archive/main.tf": "62542a6bf02c0dd0ed4f3df476f60fea83dda40ca15cfdd24a1e218400418f48",
-              "modules/archive/variables.tf": "59af05ce44066439c4761d451bf1c46cec0f1f3fd2d8a3386beb20d71cfaa72a",
-              "outputs.tf": "309af3398ef48e674185248e248d96b613d782c3e580839d47300ddde51ec7d2",
-              "permissions.tf": "1503252540c3c98a26b0c684dcc095a3215c70c2865b5f6db86b3947a9e8f1b8",
-              "queues.tf": "4b83117073aed4dd65d432d7eff4de982c53038b7f3226d8983a8ab191c31391",
-              "refunds.tf": "c915baa0c9e484a151fbd4c86299e15dbd37c7dac0fa199b4d59f60ad1c3fe95",
-              "struct8_backend.tf": "8c5ac75fe125c65f2b0037ae1cd3795afa454f86f4245aa370c525dba6f47ee5",
-              "table.tf": "43ff4ccf373557a5aba141eb7fdce6f133115d9ba153ecf9a89e48e779fda098",
-              "terraform.tfvars": "99d804ad9c627f6abe43ce21514a62bdb7197efd25c21d8512e4d8472bae876b",
-              "topics.tf": "5b23cde656862f4b7e41b585e4a413a6f1ad6fd43220644b851a3e2a4a8c53ae",
-              "tracing.tf": "b11623bb25213a402fd4cca110b689aec3171315e903f009d776ced82334816c",
-              "variables.tf": "592f18a39cbc1689bfb9f3067acc7c8f51c81dd7317f26d6e3caa18fb4106e02",
-              "versions.tf": "7feb0c3a81177a4eaa70b0d8f8ee7da3ffe9f5a5d45f4ae0b97b5013576e3847"
-            }
-          }
+          ]
         }
       ]
     }
