@@ -11,7 +11,7 @@ data "aws_iam_policy_document" "topic" {
 
     principals {
       type        = "Service"
-      identifiers = ["events.amazonaws.com", "cloudwatch.amazonaws.com"]
+      identifiers = ["events.amazonaws.com", "cloudwatch.amazonaws.com", "backup.amazonaws.com"]
     }
 
     condition {
@@ -35,6 +35,7 @@ resource "aws_sqs_queue" "findings_dlq" {
 resource "aws_sqs_queue" "findings" {
   name                              = "${local.name}-findings"
   message_retention_seconds         = 1209600
+  visibility_timeout_seconds        = 120
   kms_master_key_id                 = aws_kms_key.security.id
   kms_data_key_reuse_period_seconds = 300
 
@@ -51,7 +52,7 @@ resource "aws_sqs_queue" "findings" {
 data "aws_iam_policy_document" "queue" {
   statement {
     sid       = "TopicSends"
-    actions   = ["sqs:SendMessage"]
+    actions   = ["sqs:SendMessage", "sqs:GetQueueAttributes"]
     resources = [aws_sqs_queue.findings.arn]
 
     principals {

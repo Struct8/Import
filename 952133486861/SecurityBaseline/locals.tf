@@ -13,6 +13,7 @@ locals {
   tags = {
     Project    = local.name
     Compliance = "baseline"
+    Owner      = "security"
   }
 
   # What the account must hear about: a metric filter and an alarm for each.
@@ -26,6 +27,11 @@ locals {
       pattern     = "{ ($.errorCode = \"*UnauthorizedOperation\") || ($.errorCode = \"AccessDenied*\") }"
       description = "Many calls were denied in five minutes"
       threshold   = 20
+    }
+    trail-stopped = {
+      pattern     = "{ ($.eventName = StopLogging) || ($.eventName = DeleteTrail) }"
+      description = "Somebody stopped the trail"
+      threshold   = 1
     }
     key-disabled = {
       pattern     = "{ ($.eventSource = kms.amazonaws.com) && (($.eventName = DisableKey) || ($.eventName = ScheduleKeyDeletion)) }"

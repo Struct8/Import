@@ -37,8 +37,10 @@ resource "aws_cloudwatch_metric_alarm" "findings_waiting" {
   statistic           = "Maximum"
   period              = 300
   evaluation_periods  = 1
-  threshold           = 3600
+  threshold           = 1800
   comparison_operator = "GreaterThanThreshold"
+  alarm_actions       = [aws_sns_topic.security.arn]
+  ok_actions          = [aws_sns_topic.security.arn]
 }
 
 resource "aws_cloudwatch_event_rule" "policy_change" {

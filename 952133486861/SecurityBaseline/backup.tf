@@ -69,3 +69,9 @@ resource "aws_backup_selection" "tagged" {
     value = "s8a8-daily"
   }
 }
+
+resource "aws_backup_vault_notifications" "main" {
+  backup_vault_name   = aws_backup_vault.main.name
+  sns_topic_arn       = aws_sns_topic.security.arn
+  backup_vault_events = ["BACKUP_JOB_COMPLETED", "RESTORE_JOB_COMPLETED"]
+}

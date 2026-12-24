@@ -37,6 +37,12 @@ data "aws_iam_policy_document" "key" {
       variable = "aws:SourceArn"
       values   = [local.trail_arn]
     }
+
+    condition {
+      test     = "StringLike"
+      variable = "kms:EncryptionContext:aws:cloudtrail:arn"
+      values   = ["arn:${data.aws_partition.current.partition}:cloudtrail:*:${local.account_id}:trail/*"]
+    }
   }
 
   statement {
