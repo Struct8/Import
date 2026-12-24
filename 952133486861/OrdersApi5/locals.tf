@@ -35,7 +35,7 @@ locals {
       name        = "refund"
       description = "Refunds an order"
       handler     = "refund.handler"
-      memory      = 384
+      memory      = 256
       timeout     = 20
       environment = {
         TABLE_NAME = aws_dynamodb_table.orders.name
