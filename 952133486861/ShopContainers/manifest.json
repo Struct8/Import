@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "plan",
-  "trigger_id": "1798078672587",
+  "action": "apply",
+  "trigger_id": "1798078761137",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -89,7 +89,29 @@
                 }
               ]
             }
-          ]
+          ],
+          "code": {
+            "files": {
+              "alb.tf": "db5f020d13a80f0000285e3efd27c4e63ff7184c9a67909870491ca7075c9f35",
+              "cluster.tf": "88a72d46e5b0167029516e65543c6ceb5789761bc1c5212c8b6559c97fa44557",
+              "locals.tf": "c217a9fece4d647f41eba1316f62a1b75f193d0ec8247bebf79f75aabbfe4345",
+              "modules/service/iam.tf": "08f7ec6054672586159f55e251bc2fff6dd0c3b9aa346aa9e724f0671a5faa65",
+              "modules/service/main.tf": "98a6fef2b100c46e69c624c2aa314ec39ac5fb3b038d8db5313c47e78714e250",
+              "modules/service/network.tf": "80263e7b09ecf5287735a1b4443d9046afe03cb4666571c5482a45f1a12b34d3",
+              "modules/service/outputs.tf": "8b5ba8068d2e722c47089b08070f5f7b2cd3491cf74cab948715178ac0a1f67e",
+              "modules/service/registry.tf": "eabd3cc5e0ad695d5a4f0fb7c258cfe587c766aab43804fea6e875f28f50eae1",
+              "modules/service/scaling.tf": "a7d39945d86be2637475f9c57c0e0ee7a3cc4d8e43e5722c9396985de174aa13",
+              "modules/service/variables.tf": "285cc511c984bf0934aaf6d0d6efb9461ffc3e83014a6baeabaad0e10f055e49",
+              "network.tf": "d5b73d02969c37bf1b3ac58b1b52959161e9209dd13c748224eea8e8a9d333ce",
+              "outputs.tf": "c2f600fc6682b5581f713f0dc7da3763b2cd9a636bebe0a0dde594e42b154390",
+              "permissions.tf": "f9d016b9aee3bf8cae209382342be041259fa83810ff2faf64f3799c8a116c46",
+              "services.tf": "9419a944e356a4939dfacdd600ffe122ad76b11a78f596a5c1c004720bc1d9af",
+              "storage.tf": "94395e26bd6e451024d415b98554622c0f63ab3695697aa6134c173868738023",
+              "struct8_backend.tf": "a7a1313b655adcfcd7b17aedecab239b90a6e0b417a29afed8d4cfe3cadaf403",
+              "variables.tf": "8f0de115f69111a19acebceb8ccd9c431d6cdb47dfaa483d6bc3e357b704ddfe",
+              "versions.tf": "4cb097ed50528e72b65b8a5cbcdd24d1e3c15ab2451d7157d31e0a216d123437"
+            }
+          }
         }
       ]
     }
