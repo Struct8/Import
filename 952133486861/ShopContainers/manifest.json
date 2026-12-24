@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "destroy",
-  "trigger_id": "1798079472445",
+  "action": "code_import",
+  "trigger_id": "1798110683086",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: ShopContainers",
+      "stage_name": "Code import: ShopContainers",
       "parallel_execution": false,
       "states": [
         {
@@ -89,7 +89,10 @@
                 }
               ]
             }
-          ]
+          ],
+          "code": {
+            "base": "781a31a59ebe4fb6254dc12080b8f88c0d4583ef"
+          }
         }
       ]
     }
