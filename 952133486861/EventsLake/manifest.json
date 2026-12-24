@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "apply",
-  "trigger_id": "1798080517086",
+  "action": "plan",
+  "trigger_id": "1798080657049",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -89,25 +89,7 @@
                 }
               ]
             }
-          ],
-          "code": {
-            "files": {
-              "catalog.tf": "8fc894cf540f56dd8b033c35ed665d62f0fb46397ab73977fb2afa6fd7409a8c",
-              "daily.tf": "fc13af184bb695098a82469daa74a210cae34f77a7d2c67941e63545f0967e9b",
-              "definitions/daily.asl.json.tftpl": "a0ad314553a29eee292c83408028edce1e199784ab951bb9133813cf6a02f682",
-              "lake.tf": "95841c229238778d3589ef41c8081dae32141a36325ad9b96d3eeafc876c5662",
-              "locals.tf": "db3e3c5b54b575e4120f2f740e4253b09bd2df1442375780a1dc21e0041f26c3",
-              "outputs.tf": "971f536247fecabcea691f8861a07276b26f75373fa213e6c32f9fa897b009c4",
-              "permissions.tf": "9a1ef4319566554e829080754c2c5854cb60ed5a365b91199bbcf42629744567",
-              "src/jobs/curate.py": "c8b595c0892bbf7f767ce28acd2ea55968dfecaa894360fadc97ec869c5e0d14",
-              "src/transform/handler.py": "14d0b880814bc9c51ac9cc650dc908eae2d05e3ecf08eee5d4ec0624cbfbde67",
-              "stream.tf": "e56f9ddc7a7992dc85ae9e47799d4569372c796acd54964fd1abf2cb207150e8",
-              "struct8_backend.tf": "9fcf68e3facb51d32c5f91091a9f2f9cfced47b852181c6f9aed9cf13621b69d",
-              "transform.tf": "46ea72ee509729f56e3c6e9a0276263007eef3592fb110b3005c6ec1546dc422",
-              "variables.tf": "bf986ee2a441e2d2e2f7f87ce34ac5b292750ee65874e26d11848ec49a75af67",
-              "versions.tf": "4249cf9bb389da1df514eba91a571206062647de5290ecd6712fb63dadc4d4e6"
-            }
-          }
+          ]
         }
       ]
     }
