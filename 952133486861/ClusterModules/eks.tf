@@ -36,8 +36,9 @@ module "eks" {
     vpc-cni = {
       before_compute = true
     }
-    kube-proxy = {}
-    coredns    = {}
+    kube-proxy             = {}
+    coredns                = {}
+    eks-pod-identity-agent = {}
   }
 
   eks_managed_node_groups = {
@@ -48,6 +49,19 @@ module "eks" {
       min_size     = 2
       max_size     = 3
       desired_size = 2
+    }
+
+    jobs = {
+      ami_type       = "AL2023_ARM_64_STANDARD"
+      instance_types = ["t4g.medium"]
+      capacity_type  = "SPOT"
+
+      min_size     = 0
+      max_size     = 4
+      desired_size = 0
+
+      labels = { work = "jobs" }
+      taints = { jobs = { key = "work", value = "jobs", effect = "NO_SCHEDULE" } }
     }
   }
 }

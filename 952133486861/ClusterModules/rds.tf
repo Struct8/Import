@@ -18,7 +18,7 @@ module "rds_sg" {
 }
 
 module "rds" {
-  source  = "terraform-aws-modules/rds/aws"
+  source = "terraform-aws-modules/rds/aws"
   # 7.x requires Terraform 1.11.1; the Struct8 engine runs 1.5.7.
   version = "6.13.1"
 
