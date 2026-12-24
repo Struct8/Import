@@ -15,6 +15,7 @@ locals {
       memory      = 512
       timeout     = 20
       environment = {
+        NAME                          = "${var.name_prefix}-${var.environment}-orders"
         AWS_SNS_TOPIC_TARGET_NAME_0   = aws_sns_topic.order_events.name
         AWS_SNS_TOPIC_TARGET_REGION_0 = var.aws_region
         AWS_SNS_TOPIC_TARGET_ARN_0    = aws_sns_topic.order_events.arn

@@ -64,6 +64,10 @@ resource "aws_lambda_function" "this" {
 
   source_code_hash = data.archive_file.package[each.key].output_base64sha256
 
+  tracing_config {
+    mode = "Active"
+  }
+
   dynamic "environment" {
     for_each = length(each.value.environment) > 0 ? [each.value.environment] : []
     content {
