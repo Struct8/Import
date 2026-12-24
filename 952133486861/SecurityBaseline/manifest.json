@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "code_import",
-  "trigger_id": "1798081384984",
+  "action": "plan",
+  "trigger_id": "1798081505244",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Code import: SecurityBaseline",
+      "stage_name": "Manual Trigger: SecurityBaseline",
       "parallel_execution": false,
       "states": [
         {
@@ -89,10 +89,7 @@
                 }
               ]
             }
-          ],
-          "code": {
-            "base": "18c83604f3c4adebfec0388d36580470c6bd8546"
-          }
+          ]
         }
       ]
     }
