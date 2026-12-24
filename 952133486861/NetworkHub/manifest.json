@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
   "action": "code_import",
-  "trigger_id": "1798110633095",
+  "trigger_id": "1798111872439",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -91,7 +91,7 @@
             }
           ],
           "code": {
-            "base": "d92956c293d4ca87af0e26e2048e54ab5a8867e1"
+            "base": "10346614adb0915c02f057dce8902d8427569745"
           }
         }
       ]
