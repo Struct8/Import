@@ -45,7 +45,7 @@ resource "aws_iam_policy" "orders_events" {
       Sid      = "PublishEvents"
       Effect   = "Allow"
       Action   = ["sns:Publish"]
-      Resource = aws_sns_topic.order_events.arn
+      Resource = aws_sns_topic.events.arn
     }]
   })
 }

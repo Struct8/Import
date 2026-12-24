@@ -1,6 +1,6 @@
 # The refunds queue takes only the refund events of the topic.
 resource "aws_sns_topic_subscription" "refunds" {
-  topic_arn            = aws_sns_topic.order_events.arn
+  topic_arn            = aws_sns_topic.events.arn
   protocol             = "sqs"
   endpoint             = aws_sqs_queue.main["refunds"].arn
   raw_message_delivery = true
@@ -18,7 +18,7 @@ resource "aws_sqs_queue_policy" "refunds" {
       Principal = { Service = "sns.amazonaws.com" }
       Action    = "sqs:SendMessage"
       Resource  = aws_sqs_queue.main["refunds"].arn
-      Condition = { ArnEquals = { "aws:SourceArn" = aws_sns_topic.order_events.arn } }
+      Condition = { ArnEquals = { "aws:SourceArn" = aws_sns_topic.events.arn } }
     }]
   })
 }
