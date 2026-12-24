@@ -11,8 +11,8 @@
       "commit": "9902e302f8932b7cec4c8ab1253bdbe2173037f3"
     }
   ],
-  "action": "apply",
-  "trigger_id": "1798077449877",
+  "action": "code_import",
+  "trigger_id": "1798077566449",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -24,7 +24,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: OrdersApi5",
+      "stage_name": "Code import: OrdersApi5",
       "parallel_execution": false,
       "states": [
         {
@@ -102,28 +102,7 @@
             }
           ],
           "code": {
-            "files": {
-              "api.tf": "a1aa13de2f7b4899e181056832502e31fda1c65d74563f1c8fe614eb73acee81",
-              "archive.tf": "896ab1364fe62621e53fa8be89a62d71ffda7846725a3e0b6a4006dc1fa6a3d0",
-              "artifacts.tf": "fc3194686f8745a25bb4f5c5f8333f143d49974b49febb9029775aae4218aced",
-              "encryption.tf": "9846aa28f807807a654c5e6b4707ffc707d3b6f23c4a3e9a8f7a999cde49c1a7",
-              "events.tf": "8d60132983d66f63e3af2468e593e3fa26b8daa203e5fc78cd2297479bf60ae4",
-              "functions.tf": "293816eba6a945b09c294452ce7c89dd2c71c3853008a9582774bbf69676d00b",
-              "locals.tf": "06677ddd89720ddf90014935e0a98306ed8bf68b90d2fdb767adcca761f55114",
-              "modules/archive/main.tf": "62542a6bf02c0dd0ed4f3df476f60fea83dda40ca15cfdd24a1e218400418f48",
-              "modules/archive/variables.tf": "59af05ce44066439c4761d451bf1c46cec0f1f3fd2d8a3386beb20d71cfaa72a",
-              "outputs.tf": "309af3398ef48e674185248e248d96b613d782c3e580839d47300ddde51ec7d2",
-              "permissions.tf": "a63d78133405f2afea60fe8a239448f30c8713c82e834295de7848eb3e7dcfc6",
-              "queues.tf": "ce65ce88d99496bcbd2a96ce0a9b040143fd45d7ff0bf2c4499eb1a64d973c48",
-              "refunds.tf": "f9a3cc59779e5102fbc04f09d159ca1740ff8aefa529e1fb7bcb4e57f7d14942",
-              "struct8_backend.tf": "8c5ac75fe125c65f2b0037ae1cd3795afa454f86f4245aa370c525dba6f47ee5",
-              "table.tf": "43ff4ccf373557a5aba141eb7fdce6f133115d9ba153ecf9a89e48e779fda098",
-              "terraform.tfvars": "99d804ad9c627f6abe43ce21514a62bdb7197efd25c21d8512e4d8472bae876b",
-              "topics.tf": "50e3242392cecde7bdc233aeace9e0585c631581f7c17279d152c3d0925c226b",
-              "tracing.tf": "b11623bb25213a402fd4cca110b689aec3171315e903f009d776ced82334816c",
-              "variables.tf": "592f18a39cbc1689bfb9f3067acc7c8f51c81dd7317f26d6e3caa18fb4106e02",
-              "versions.tf": "7feb0c3a81177a4eaa70b0d8f8ee7da3ffe9f5a5d45f4ae0b97b5013576e3847"
-            }
+            "base": "5e06586ad0f0f7fdce44b4b619d47a75170c3895"
           }
         }
       ]
