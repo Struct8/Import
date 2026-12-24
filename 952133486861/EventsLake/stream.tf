@@ -35,7 +35,7 @@ resource "aws_kinesis_firehose_delivery_stream" "events" {
     prefix              = "events/day=!{timestamp:yyyy-MM-dd}/"
     error_output_prefix = "errors/!{firehose:error-output-type}/"
     buffering_size      = var.buffer.size_mb
-    buffering_interval  = var.buffer.interval
+    buffering_interval  = var.buffers.interval
     compression_format  = "GZIP"
 
     cloudwatch_logging_options {
