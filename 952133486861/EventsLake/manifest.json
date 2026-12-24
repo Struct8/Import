@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "plan",
-  "trigger_id": "1798080657049",
+  "action": "code_import",
+  "trigger_id": "1798080745671",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: EventsLake",
+      "stage_name": "Code import: EventsLake",
       "parallel_execution": false,
       "states": [
         {
@@ -89,7 +89,10 @@
                 }
               ]
             }
-          ]
+          ],
+          "code": {
+            "base": "e91e0debdf25c7ad4dc6bc1e02ab585bdfdeee85"
+          }
         }
       ]
     }
