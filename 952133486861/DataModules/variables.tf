@@ -27,9 +27,9 @@ variable "queues" {
       visibility_timeout_seconds = 60
       max_receive_count          = 5
     }
-    emails = {
-      visibility_timeout_seconds = 30
-      max_receive_count          = 3
+    invoices = {
+      visibility_timeout_seconds = 120
+      max_receive_count          = 2
     }
   }
 }

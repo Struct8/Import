@@ -30,7 +30,7 @@ module "files_bucket" {
       filter  = {}
 
       noncurrent_version_expiration = {
-        noncurrent_days = 30
+        noncurrent_days = 60
       }
     }
   ]
