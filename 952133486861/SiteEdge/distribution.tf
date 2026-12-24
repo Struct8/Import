@@ -5,17 +5,9 @@ resource "aws_cloudfront_origin_access_control" "site" {
   signing_protocol                  = "sigv4"
 }
 
-resource "aws_cloudfront_function" "rewrite" {
-  name    = "${local.name}-rewrite"
-  runtime = "cloudfront-js-2.0"
-  comment = "A folder answers with its index.html"
-  publish = true
-  code    = file("${path.module}/functions/rewrite.js")
-}
-
 resource "aws_cloudfront_cache_policy" "pages" {
   name        = "${local.name}-pages"
-  default_ttl = 300
+  default_ttl = 600
   max_ttl     = 3600
   min_ttl     = 0
 
@@ -52,7 +44,7 @@ resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   comment             = "The site of ${var.domain}"
   default_root_object = "index.html"
-  price_class         = "PriceClass_100"
+  price_class         = "PriceClass_200"
   aliases             = [var.domain]
   web_acl_id          = aws_wafv2_web_acl.site.arn
 
@@ -60,6 +52,21 @@ resource "aws_cloudfront_distribution" "site" {
     origin_id                = "site"
     domain_name              = aws_s3_bucket.this["site"].bucket_regional_domain_name
     origin_access_control_id = aws_cloudfront_origin_access_control.site.id
+  }
+
+  origin {
+    origin_id                = "images"
+    domain_name              = aws_s3_bucket.this["images"].bucket_regional_domain_name
+    origin_access_control_id = aws_cloudfront_origin_access_control.site.id
+  }
+
+  ordered_cache_behavior {
+    path_pattern           = "/images/*"
+    target_origin_id       = "images"
+    viewer_protocol_policy = "redirect-to-https"
+    allowed_methods        = ["GET", "HEAD"]
+    cached_methods         = ["GET", "HEAD"]
+    cache_policy_id        = aws_cloudfront_cache_policy.pages.id
   }
 
   default_cache_behavior {
@@ -70,11 +77,6 @@ resource "aws_cloudfront_distribution" "site" {
     compress                   = true
     cache_policy_id            = aws_cloudfront_cache_policy.pages.id
     response_headers_policy_id = aws_cloudfront_response_headers_policy.safe.id
-
-    function_association {
-      event_type   = "viewer-request"
-      function_arn = aws_cloudfront_function.rewrite.arn
-    }
   }
 
   custom_error_response {

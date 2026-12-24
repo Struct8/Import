@@ -3,8 +3,9 @@ data "aws_caller_identity" "current" {}
 locals {
   name = "s8a5"
   buckets = {
-    site = "${local.name}-site-${data.aws_caller_identity.current.account_id}"
-    logs = "${local.name}-logs-${data.aws_caller_identity.current.account_id}"
+    site   = "${local.name}-site-${data.aws_caller_identity.current.account_id}"
+    logs   = "${local.name}-logs-${data.aws_caller_identity.current.account_id}"
+    images = "${local.name}-images-${data.aws_caller_identity.current.account_id}"
   }
   pages = {
     "index.html" = "text/html"
