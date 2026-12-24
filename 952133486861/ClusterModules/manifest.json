@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "code_import",
-  "trigger_id": "1798082494323",
+  "action": "plan",
+  "trigger_id": "1798082658069",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Code import: ClusterModules",
+      "stage_name": "Manual Trigger: ClusterModules",
       "parallel_execution": false,
       "states": [
         {
