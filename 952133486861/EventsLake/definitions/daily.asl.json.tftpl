@@ -15,6 +15,15 @@
         "QueryString": "MSCK REPAIR TABLE ${database}.${table}",
         "WorkGroup": "${workgroup}"
       },
+      "Next": "Count"
+    },
+    "Count": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::athena:startQueryExecution.sync",
+      "Parameters": {
+        "QueryString": "SELECT type, count(*) FROM ${database}.${table} GROUP BY type",
+        "WorkGroup": "${workgroup}"
+      },
       "Next": "Tell"
     },
     "Tell": {

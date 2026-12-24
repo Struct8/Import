@@ -8,6 +8,7 @@ locals {
     raw     = { expiration = var.raw_retention_days }
     curated = { expiration = null }
     results = { expiration = 7 }
+    audit   = { expiration = 90 }
   }
 
   event_columns = {

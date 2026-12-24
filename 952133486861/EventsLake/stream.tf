@@ -60,3 +60,24 @@ resource "aws_kinesis_firehose_delivery_stream" "events" {
 
   depends_on = [aws_iam_role_policy.delivery]
 }
+
+# The same events, as they came, for the audit.
+resource "aws_kinesis_firehose_delivery_stream" "audit" {
+  name        = "${var.name}-audit"
+  destination = "extended_s3"
+
+  kinesis_source_configuration {
+    kinesis_stream_arn = aws_kinesis_stream.events.arn
+    role_arn           = aws_iam_role.delivery.arn
+  }
+
+  extended_s3_configuration {
+    role_arn           = aws_iam_role.delivery.arn
+    bucket_arn         = aws_s3_bucket.zone["audit"].arn
+    buffering_size     = 5
+    buffering_interval = 60
+    compression_format = "GZIP"
+  }
+
+  depends_on = [aws_iam_role_policy.delivery]
+}

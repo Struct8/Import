@@ -16,7 +16,7 @@ variable "buffer" {
     size_mb  = number
     interval = number
   })
-  default = { size_mb = 64, interval = 60 }
+  default = { size_mb = 128, interval = 60 }
 }
 
 variable "raw_retention_days" {

@@ -60,7 +60,7 @@ data "aws_iam_policy_document" "delivery" {
   statement {
     sid       = "WriteRaw"
     actions   = ["s3:AbortMultipartUpload", "s3:GetBucketLocation", "s3:GetObject", "s3:ListBucket", "s3:ListBucketMultipartUploads", "s3:PutObject"]
-    resources = [aws_s3_bucket.zone["raw"].arn, "${aws_s3_bucket.zone["raw"].arn}/*"]
+    resources = flatten([for zone in ["raw", "audit"] : [aws_s3_bucket.zone[zone].arn, "${aws_s3_bucket.zone[zone].arn}/*"]])
   }
 
   statement {
@@ -108,7 +108,7 @@ data "aws_iam_policy_document" "glue" {
   statement {
     sid       = "WriteCurated"
     actions   = ["s3:PutObject", "s3:DeleteObject"]
-    resources = ["${aws_s3_bucket.zone["curated"].arn}/*"]
+    resources = ["${aws_s3_bucket.zone["curated"].arn}/*", "${aws_s3_bucket.zone["raw"].arn}/*"]
   }
 }
 
