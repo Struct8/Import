@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "plan",
-  "trigger_id": "1798083176165",
+  "action": "code_import",
+  "trigger_id": "1798110648144",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: WebApp",
+      "stage_name": "Code import: WebApp",
       "parallel_execution": false,
       "states": [
         {
@@ -89,7 +89,10 @@
                 }
               ]
             }
-          ]
+          ],
+          "code": {
+            "base": "29d86c5cf1125d9ca2aca152a3c5e992ce56d939"
+          }
         }
       ]
     }
