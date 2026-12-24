@@ -1,0 +1,27 @@
+{
+  "Comment": "Curates the events of the day and counts them",
+  "StartAt": "Curate",
+  "States": {
+    "Curate": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": { "JobName": "${job}" },
+      "Next": "Partitions"
+    },
+    "Partitions": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::athena:startQueryExecution.sync",
+      "Parameters": {
+        "QueryString": "MSCK REPAIR TABLE ${database}.${table}",
+        "WorkGroup": "${workgroup}"
+      },
+      "Next": "Tell"
+    },
+    "Tell": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": { "TopicArn": "${topic}", "Message": "The events of the day are ready" },
+      "End": true
+    }
+  }
+}
