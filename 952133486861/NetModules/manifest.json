@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "code_import",
-  "trigger_id": "1798082379280",
+  "action": "plan",
+  "trigger_id": "1798082484968",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Code import: NetModules",
+      "stage_name": "Manual Trigger: NetModules",
       "parallel_execution": false,
       "states": [
         {
