@@ -1,6 +1,7 @@
 variable "region" { type = string }
 variable "name" { type = string }
 variable "image" { type = string }
+variable "repository_name" { type = string }
 variable "cpu" { type = number }
 variable "memory" { type = number }
 variable "desired_count" { type = number }

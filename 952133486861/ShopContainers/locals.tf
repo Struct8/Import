@@ -19,8 +19,8 @@ locals {
   # One item per service. The module creates everything a service needs from it.
   services = {
     web = {
-      cpu           = 256
-      memory        = 512
+      cpu           = 512
+      memory        = 1024
       desired_count = 1
       command       = ["python", "-c", local.server, "8080", "web"]
       route         = { port = 8080, path = "/*", priority = 200 }
@@ -35,12 +35,20 @@ locals {
       environment   = { LOG_LEVEL = "info" }
       scaling       = { min = 1, max = 3, cpu_target = 60 }
     }
+    reports = {
+      cpu           = 256
+      memory        = 512
+      desired_count = 1
+      command       = ["python", "-c", local.server, "7000", "reports"]
+      route         = { port = 7000, path = "/reports/*", priority = 150 }
+      environment   = { LOG_LEVEL = "debug" }
+    }
     worker = {
       cpu           = 256
       memory        = 512
       desired_count = 1
       command       = ["sh", "-c", "while true; do echo working; sleep 30; done"]
-      environment   = { CONCURRENCY = "4" }
+      environment   = { CONCURRENCY = "4", QUEUE_URL = aws_sqs_queue.jobs.url }
     }
   }
 }
