@@ -1,7 +1,7 @@
 locals {
   data_rules = [
     { number = 100, port = 5432, cidr = "10.71.0.0/20" },
-    { number = 110, port = 6379, cidr = "10.71.0.0/20" },
+    { number = 110, port = 6380, cidr = "10.71.0.0/20" },
     { number = 120, port = 5432, cidr = "10.70.16.0/20" },
   ]
 }

@@ -1,7 +1,7 @@
 variable "zones" {
   description = "How many Availability Zones each network uses."
   type        = number
-  default     = 2
+  default     = 3
 }
 
 variable "networks" {
