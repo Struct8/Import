@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "code_import",
-  "trigger_id": "1798325175040",
+  "action": "apply",
+  "trigger_id": "1798325290637",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Code import: TakeoverLab",
+      "stage_name": "Manual Trigger: TakeoverLab",
       "parallel_execution": false,
       "states": [
         {
@@ -89,7 +89,21 @@
                 }
               ]
             }
-          ]
+          ],
+          "code": {
+            "files": {
+              "locals.tf": "d2c8b509c1ac6e639399e857df368ef9ccdc14f90e02de0e98e20c09b9fd75ff",
+              "modules/queue/main.tf": "6016184894cc80dd053ea03f100316322166b2551019e71639dd623f8ed3a996",
+              "network.tf": "a07f79494c6705618b153b95447c5a5988ff280e5b42bb25d3a112bb8202fd71",
+              "outputs.tf": "94e2dcea3cd883cf4b7c9aff56e0636b55c29ecc8ece383c337bef5240311bee",
+              "queues.tf": "d5e7e30cd53323b60f99451747971c6ecc4a10392bc0d354b6c3c30638ea385d",
+              "src/worker/handler.py": "d7d52b457a0bb4f9a63b4056caeb9081bfb5efb03ba6c0a0c24b0002ba932ffd",
+              "struct8_backend.tf": "ef8f00075bdc64f350b8efc0ba39020db3a6c4a4a5ac99182a58d53353f66bcb",
+              "variables.tf": "6ced6b2699e6510219270da00ebc706afdb56ffc6265d5e1e0d9cfdf1be219ea",
+              "versions.tf": "1f8728a60366a068546fc3908645ff3ef284edad97df1e3400eabcc11dc838fb",
+              "worker.tf": "1c181e833f775ae33f31a0b810bb44c3cc7dde9951dd977ef800cf1f461d1d4e"
+            }
+          }
         }
       ]
     }
