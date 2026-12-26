@@ -8,3 +8,7 @@ moved {
   from = aws_sns_topic.order_events
   to   = aws_sns_topic.events
 }
+
+resource "aws_sns_topic" "extra" {
+  name = "${local.prefix}-extra"
+}
