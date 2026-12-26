@@ -79,7 +79,7 @@ resource "aws_lambda_function" "this" {
 
   # The pipeline publishes the new packages.
   lifecycle {
-    ignore_changes = [s3_key]
+    ignore_changes = [s3_key, memory_size]
   }
 
   depends_on = [aws_cloudwatch_log_group.function]

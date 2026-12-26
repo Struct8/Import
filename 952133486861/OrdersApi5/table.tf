@@ -20,10 +20,6 @@ resource "aws_dynamodb_table" "orders" {
     kms_key_arn = aws_kms_key.orders.arn
   }
 
-  point_in_time_recovery {
-    enabled = true
-  }
-
   tags = local.tags
 }
 
