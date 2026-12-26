@@ -26,6 +26,22 @@ resource "aws_lambda_event_source_mapping" "notifications" {
   batch_size       = 10
 }
 
+resource "aws_cloudwatch_metric_alarm" "dlq" {
+  count = var.alarms_enabled ? 1 : 0
+
+  alarm_name          = "${local.prefix}-notifications-dlq"
+  alarm_description   = "A notification failed five times"
+  namespace           = "AWS/SQS"
+  metric_name         = "ApproximateNumberOfMessagesVisible"
+  statistic           = "Maximum"
+  comparison_operator = "GreaterThanThreshold"
+  threshold           = 5
+  period              = 300
+  evaluation_periods  = 1
+  dimensions          = { QueueName = aws_sqs_queue.dlq["notifications"].name }
+  tags                = local.tags
+}
+
 resource "aws_sqs_queue" "audit" {
   name                              = "${local.prefix}-audit"
   delay_seconds                     = 0
