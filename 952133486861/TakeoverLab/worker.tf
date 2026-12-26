@@ -17,7 +17,7 @@ data "archive_file" "worker" {
 
 resource "aws_cloudwatch_log_group" "worker" {
   name              = "/aws/lambda/${local.name}-worker"
-  retention_in_days = 3
+  retention_in_days = 7
 }
 
 data "aws_iam_policy_document" "assume" {
@@ -73,7 +73,7 @@ resource "aws_lambda_function" "worker" {
   handler          = "handler.handler"
   filename         = data.archive_file.worker.output_path
   source_code_hash = data.archive_file.worker.output_base64sha256
-  timeout          = 10
+  timeout          = 20
 
   environment {
     variables = {

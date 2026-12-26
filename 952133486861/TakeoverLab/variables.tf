@@ -14,5 +14,5 @@ variable "queues" {
 
 variable "keep_audit_topic" {
   type    = bool
-  default = true
+  default = false
 }
