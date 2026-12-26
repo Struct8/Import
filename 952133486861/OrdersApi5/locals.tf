@@ -12,7 +12,7 @@ locals {
       name        = "orders"
       description = "Receives the orders of the API"
       handler     = "LambdaHub.lambda_handler"
-      memory      = 512
+      memory      = 1024
       timeout     = 20
       environment = {
         NAME                          = "${var.name_prefix}-${var.environment}-orders"
@@ -29,7 +29,7 @@ locals {
       description = "Sends the notifications of the queue"
       handler     = "LambdaHub.lambda_handler"
       memory      = 256
-      timeout     = 30
+      timeout     = 45
       environment = {}
     }
     refund = {
@@ -49,10 +49,12 @@ locals {
     refunds = {
       visibility_timeout = 120
       max_receive_count  = 3
+      dlq_retention      = 604800
     }
     notifications = {
-      visibility_timeout = 180
+      visibility_timeout = 270
       max_receive_count  = 5
+      dlq_retention      = 1209600
     }
   }
 
