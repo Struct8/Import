@@ -1,18 +1,3 @@
-data "aws_iam_policy_document" "lambda_function_takeover-lab-worker_st_TakeoverLab_doc" {
-  statement {
-    sid       = "AllowSQSActions"
-    effect    = "Allow"
-    actions   = ["sqs:DeleteMessage", "sqs:GetQueueAttributes", "sqs:ReceiveMessage", "sqs:SendMessage"]
-    resources = [aws_sqs_queue.shipping.arn]
-  }
-}
-
-resource "aws_iam_policy" "lambda_function_takeover-lab-worker_st_TakeoverLab" {
-  name        = "lambda_function_takeover-lab-worker_st_TakeoverLab"
-  description = "Access Policy for takeover-lab-worker"
-  policy      = data.aws_iam_policy_document.lambda_function_takeover-lab-worker_st_TakeoverLab_doc.json
-}
-
 resource "aws_iam_policy" "takeover-lab-worker" {
   name = "takeover-lab-worker"
   policy = jsonencode({
@@ -73,11 +58,6 @@ resource "aws_iam_role" "worker" {
     State          = "TakeoverLab"
     Struct8Creator = "Contato Struct"
   }
-}
-
-resource "aws_iam_role_policy_attachment" "lambda_function_takeover-lab-worker_st_TakeoverLab_attach" {
-  policy_arn = aws_iam_policy.lambda_function_takeover-lab-worker_st_TakeoverLab.arn
-  role       = aws_iam_role.worker.name
 }
 
 resource "aws_iam_role_policy_attachment" "takeover-lab-worker_attach_takeover-lab-worker" {
