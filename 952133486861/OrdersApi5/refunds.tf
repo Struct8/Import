@@ -23,16 +23,11 @@ resource "aws_sqs_queue_policy" "refunds" {
   })
 }
 
-resource "aws_lambda_event_source_mapping" "refunds_worker" {
+resource "aws_lambda_event_source_mapping" "refunds" {
   event_source_arn        = aws_sqs_queue.main["refunds"].arn
   function_name           = aws_lambda_function.this["refund"].arn
-  batch_size              = 10
+  batch_size              = 5
   function_response_types = ["ReportBatchItemFailures"]
-}
-
-moved {
-  from = aws_lambda_event_source_mapping.refunds
-  to   = aws_lambda_event_source_mapping.refunds_worker
 }
 
 resource "aws_iam_policy" "refund_access" {
@@ -50,14 +45,8 @@ resource "aws_iam_policy" "refund_access" {
       {
         Sid      = "WriteOrder"
         Effect   = "Allow"
-        Action   = ["dynamodb:GetItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem"]
+        Action   = ["dynamodb:GetItem", "dynamodb:UpdateItem"]
         Resource = aws_dynamodb_table.orders.arn
-      },
-      {
-        Sid      = "SendAudit"
-        Effect   = "Allow"
-        Action   = ["sqs:SendMessage"]
-        Resource = aws_sqs_queue.audit.arn
       }
     ]
   })

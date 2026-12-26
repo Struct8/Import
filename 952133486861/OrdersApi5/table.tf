@@ -3,11 +3,20 @@ resource "aws_dynamodb_table" "orders" {
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "order_id"
 
-  deletion_protection_enabled = true
-
   attribute {
     name = "order_id"
     type = "S"
+  }
+
+  attribute {
+    name = "customer_id"
+    type = "S"
+  }
+
+  global_secondary_index {
+    name            = "by-customer"
+    hash_key        = "customer_id"
+    projection_type = "ALL"
   }
 
   ttl {
@@ -25,24 +34,4 @@ resource "aws_dynamodb_table" "orders" {
   }
 
   tags = local.tags
-}
-
-resource "aws_dynamodb_table" "refund-history" {
-  name         = "${local.prefix}-refund-history"
-  billing_mode = "PAY_PER_REQUEST"
-  hash_key     = "refund_id"
-  table_class  = "STANDARD"
-
-  deletion_protection_enabled = false
-
-  attribute {
-    name = "refund_id"
-    type = "S"
-  }
-
-  point_in_time_recovery {
-    enabled = true
-  }
-
-  tags = merge(local.tags, { Name = "refund-history" })
 }

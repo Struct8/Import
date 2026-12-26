@@ -1,7 +1,7 @@
 resource "aws_cloudwatch_event_rule" "daily" {
   name                = "${local.prefix}-daily"
   description         = "Every day at 6h UTC"
-  schedule_expression = "cron(0 8 * * ? *)"
+  schedule_expression = "cron(0 6 * * ? *)"
   tags                = local.tags
 }
 
