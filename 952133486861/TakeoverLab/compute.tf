@@ -20,7 +20,7 @@ resource "aws_lambda_function" "takeover-lab-worker" {
   role                           = aws_iam_role.worker.arn
   runtime                        = "python3.12"
   source_code_hash               = data.archive_file.worker.output_base64sha256
-  timeout                        = 10
+  timeout                        = 20
   environment {
     variables = {
       AWS_SQS_QUEUE_NAME_0 = "shipping"
