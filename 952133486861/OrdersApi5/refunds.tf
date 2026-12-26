@@ -18,6 +18,7 @@ resource "aws_sqs_queue_policy" "refunds" {
       Principal = { Service = "sns.amazonaws.com" }
       Action    = "sqs:SendMessage"
       Resource  = aws_sqs_queue.main["refunds"].arn
+      Condition = { ArnEquals = { "aws:SourceArn" = aws_sns_topic.events.arn } }
     }]
   })
 }
@@ -49,7 +50,7 @@ resource "aws_iam_policy" "refund_access" {
       {
         Sid      = "WriteOrder"
         Effect   = "Allow"
-        Action   = ["dynamodb:*"]
+        Action   = ["dynamodb:GetItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem"]
         Resource = aws_dynamodb_table.orders.arn
       },
       {

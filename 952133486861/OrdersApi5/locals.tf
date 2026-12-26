@@ -49,7 +49,7 @@ locals {
       dlq_retention      = 604800
     }
     notifications = {
-      visibility_timeout = 2700
+      visibility_timeout = 270
       max_receive_count  = 5
       dlq_retention      = 1209600
     }
