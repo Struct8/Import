@@ -68,6 +68,23 @@ resource "aws_sqs_queue" "queue_orders_this_2" {
   }
 }
 
+resource "aws_sqs_queue" "shipping" {
+  name                              = "shipping"
+  delay_seconds                     = 0
+  fifo_queue                        = false
+  kms_data_key_reuse_period_seconds = 300
+  max_message_size                  = 262144
+  message_retention_seconds         = 345600
+  receive_wait_time_seconds         = 0
+  sqs_managed_sse_enabled           = true
+  visibility_timeout_seconds        = 30
+  tags = {
+    Name           = "shipping"
+    State          = "TakeoverLab"
+    Struct8Creator = "Contato Struct"
+  }
+}
+
 data "aws_iam_policy_document" "aws_sqs_queue_policy_queue_orders_this_2_st_TakeoverLab_doc" {
   statement {
     sid    = "EventsTopic"
@@ -89,6 +106,29 @@ data "aws_iam_policy_document" "aws_sqs_queue_policy_queue_orders_this_2_st_Take
 resource "aws_sqs_queue_policy" "aws_sqs_queue_policy_queue_orders_this_2_st_TakeoverLab" {
   policy    = data.aws_iam_policy_document.aws_sqs_queue_policy_queue_orders_this_2_st_TakeoverLab_doc.json
   queue_url = aws_sqs_queue.queue_orders_this_2.id
+}
+
+data "aws_iam_policy_document" "aws_sqs_queue_policy_shipping_st_TakeoverLab_doc" {
+  statement {
+    sid    = "DenyInsecureTransport"
+    effect = "Deny"
+    principals {
+      identifiers = ["*"]
+      type        = "*"
+    }
+    actions   = ["sqs:*"]
+    resources = [aws_sqs_queue.shipping.arn]
+    condition {
+      test     = "Bool"
+      values   = [false]
+      variable = "aws:SecureTransport"
+    }
+  }
+}
+
+resource "aws_sqs_queue_policy" "aws_sqs_queue_policy_shipping_st_TakeoverLab" {
+  policy    = data.aws_iam_policy_document.aws_sqs_queue_policy_shipping_st_TakeoverLab_doc.json
+  queue_url = aws_sqs_queue.shipping.id
 }
 
 resource "aws_sns_topic" "audit" {

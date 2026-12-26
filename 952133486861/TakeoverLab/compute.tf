@@ -23,7 +23,8 @@ resource "aws_lambda_function" "takeover-lab-worker" {
   timeout                        = 10
   environment {
     variables = {
-      TABLE_NAME = aws_dynamodb_table.takeover-lab-orders.name
+      AWS_SQS_QUEUE_NAME_0 = "shipping"
+      TABLE_NAME           = aws_dynamodb_table.takeover-lab-orders.name
     }
   }
   tags = {
@@ -32,5 +33,5 @@ resource "aws_lambda_function" "takeover-lab-worker" {
     State          = "TakeoverLab"
     Struct8Creator = "Contato Struct"
   }
-  depends_on = [aws_iam_role_policy_attachment.takeover-lab-worker_attach_takeover-lab-worker]
+  depends_on = [aws_iam_role_policy_attachment.lambda_function_takeover-lab-worker_st_TakeoverLab_attach, aws_iam_role_policy_attachment.takeover-lab-worker_attach_takeover-lab-worker]
 }
