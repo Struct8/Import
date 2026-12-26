@@ -2,7 +2,7 @@ resource "aws_sqs_queue" "dlq" {
   for_each = local.queues
 
   name                      = "${local.prefix}-${each.key}-dlq"
-  message_retention_seconds = each.value.dlq_retention
+  message_retention_seconds = 1209600
   tags                      = local.tags
 }
 
@@ -26,9 +26,11 @@ resource "aws_lambda_event_source_mapping" "notifications" {
   batch_size       = 10
 }
 
-resource "aws_cloudwatch_metric_alarm" "refunds-dlq" {
-  alarm_name          = "${local.prefix}-refunds-dlq"
-  alarm_description   = "A refund failed three times"
+resource "aws_cloudwatch_metric_alarm" "dlq" {
+  count = var.alarms_enabled ? 1 : 0
+
+  alarm_name          = "${local.prefix}-notifications-dlq"
+  alarm_description   = "A notification failed five times"
   namespace           = "AWS/SQS"
   metric_name         = "ApproximateNumberOfMessagesVisible"
   statistic           = "Maximum"
@@ -36,37 +38,6 @@ resource "aws_cloudwatch_metric_alarm" "refunds-dlq" {
   threshold           = 0
   period              = 300
   evaluation_periods  = 1
-  actions_enabled     = true
-  treat_missing_data  = "missing"
-  dimensions          = { QueueName = aws_sqs_queue.dlq["refunds"].name }
-  tags                = { Name = "refunds-dlq" }
-}
-
-resource "aws_sqs_queue" "audit" {
-  name                              = "${local.prefix}-audit"
-  delay_seconds                     = 0
-  fifo_queue                        = false
-  kms_data_key_reuse_period_seconds = 300
-  max_message_size                  = 262144
-  message_retention_seconds         = 1209600
-  receive_wait_time_seconds         = 0
-  sqs_managed_sse_enabled           = true
-  visibility_timeout_seconds        = 30
-  tags                              = { Name = "audit" }
-}
-
-resource "aws_sqs_queue_policy" "audit" {
-  queue_url = aws_sqs_queue.audit.id
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Sid       = "DenyInsecureTransport"
-      Effect    = "Deny"
-      Principal = "*"
-      Action    = "sqs:*"
-      Resource  = aws_sqs_queue.audit.arn
-      Condition = { Bool = { "aws:SecureTransport" = "false" } }
-    }]
-  })
+  dimensions          = { QueueName = aws_sqs_queue.dlq["notifications"].name }
+  tags                = local.tags
 }

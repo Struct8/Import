@@ -7,7 +7,7 @@ resource "aws_apigatewayv2_api" "http" {
     allow_origins = ["https://shop.example.com"]
     allow_methods = ["GET", "POST"]
     allow_headers = ["content-type", "authorization"]
-    max_age       = 600
+    max_age       = 300
   }
 
   tags = local.tags
@@ -15,7 +15,7 @@ resource "aws_apigatewayv2_api" "http" {
 
 resource "aws_cloudwatch_log_group" "api" {
   name              = "/aws/apigateway/${local.prefix}-http"
-  retention_in_days = 90
+  retention_in_days = var.log_retention_days
   tags              = local.tags
 }
 

@@ -36,22 +36,21 @@ resource "aws_iam_role_policy_attachment" "notify_notifications" {
   policy_arn = aws_iam_policy.notify_notifications.arn
 }
 
-resource "aws_iam_policy" "notify_orders" {
-  name = "${local.prefix}-notify-orders"
-  tags = { Name = "notify-orders" }
+resource "aws_iam_policy" "orders_events" {
+  name = "${local.prefix}-orders-events"
 
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Sid      = "ReadOrder"
+      Sid      = "PublishEvents"
       Effect   = "Allow"
-      Action   = ["dynamodb:GetItem"]
-      Resource = aws_dynamodb_table.orders.arn
+      Action   = ["sns:Publish"]
+      Resource = aws_sns_topic.events.arn
     }]
   })
 }
 
-resource "aws_iam_role_policy_attachment" "notify_orders" {
-  role       = aws_iam_role.function["notify"].name
-  policy_arn = aws_iam_policy.notify_orders.arn
+resource "aws_iam_role_policy_attachment" "orders_events" {
+  role       = aws_iam_role.function["orders"].name
+  policy_arn = aws_iam_policy.orders_events.arn
 }
