@@ -1,24 +1,17 @@
 terraform {
-  required_version = ">= 1.5"
-
   required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6.0"
-    }
     archive = {
-      source  = "hashicorp/archive"
-      version = "~> 2.4"
+      source = "hashicorp/archive"
+    }
+    aws = {
+      source = "hashicorp/aws"
     }
   }
-}
 
-provider "aws" {
-  region = var.region
-
-  default_tags {
-    tags = {
-      Project = "takeover-lab"
-    }
+  backend "s3" {
+    bucket  = "struct8-import"
+    key     = "952133486861/TakeoverLab/main.tfstate"
+    region  = "us-west-2"
+    encrypt = true
   }
 }
