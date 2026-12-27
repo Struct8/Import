@@ -32,5 +32,5 @@ output "arn" {
 }
 
 output "url" {
-  value = aws_sqs_queue.this.url
+  value = aws_sqs_queue.this.id
 }
