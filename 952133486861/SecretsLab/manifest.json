@@ -1,8 +1,8 @@
 {
   "external_repositories": [],
-  "action": "code_import",
-  "trigger_id": "1798417655150",
-  "triggered_by": "assistant.Contato_Struct",
+  "action": "plan",
+  "trigger_id": "1798417806466",
+  "triggered_by": "Contato Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
   "backend_global_config": {
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Code comparison: SecretsLab",
+      "stage_name": "Manual Trigger: SecretsLab",
       "parallel_execution": false,
       "states": [
         {
@@ -89,15 +89,7 @@
                 }
               ]
             }
-          ],
-          "code": {
-            "generated": {
-              "files": {
-                "main.tf": "terraform {\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 6.0\"\n    }\n  }\n\n  backend \"s3\" {\n    bucket  = \"struct8-import\"\n    key     = \"952133486861/SecretsLab/main.tfstate\"\n    region  = \"us-west-2\"\n    encrypt = true\n  }\n}\n\n# --- Main Cloud Provider ---\nprovider \"aws\" {\n  region = \"us-west-2\"\n}\n\ndata \"aws_caller_identity\" \"current\" {}\ndata \"aws_region\" \"current\" {}\n\n### RENAMES ###\n\nmoved {\n  from = aws_secretsmanager_secret.partner\n  to   = aws_secretsmanager_secret.secrets-lab_partner-token\n}\n\n\n\n\n### CATEGORY: IAM ###\n\nresource \"aws_secretsmanager_secret\" \"secrets-lab_partner-token\" {\n  name                           = \"secrets-lab/partner-token\"\n  description                    = \"Token of the partner API\"\n  force_overwrite_replica_secret = false\n  recovery_window_in_days        = 0\n  tags = {\n    Project        = \"secrets-lab\"\n    Name           = \"secrets-lab/partner-token\"\n    State          = \"SecretsLab\"\n    Struct8Creator = \"Contato Struct\"\n  }\n}\n\nresource \"aws_secretsmanager_secret_version\" \"partner\" {\n  secret_id = aws_secretsmanager_secret.secrets-lab_partner-token.id\n  lifecycle {\n    ignore_changes = [secret_string]\n  }\n}\n\n\n\n\n### CATEGORY: CONFIG ###\n\nresource \"aws_ssm_parameter\" \"webhook\" {\n  name        = \"/secrets-lab/webhook-key\"\n  description = \"Key of the webhook\"\n  type        = \"SecureString\"\n  value       = \"imported_value_not_managed_here\"\n  lifecycle {\n    ignore_changes = [value]\n  }\n  tags = {\n    Project        = \"secrets-lab\"\n    Name           = \"webhook\"\n    State          = \"SecretsLab\"\n    Struct8Creator = \"Contato Struct\"\n  }\n}\n\n\n"
-              },
-              "on_state": true
-            }
-          }
+          ]
         }
       ]
     }
