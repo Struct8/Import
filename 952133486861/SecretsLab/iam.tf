@@ -1,6 +1,6 @@
 resource "aws_secretsmanager_secret" "secrets-lab_partner-token" {
   name                           = "secrets-lab/partner-token"
-  description                    = "Token of the partner API"
+  description                    = "Token of the partner API, changed on the diagram"
   force_overwrite_replica_secret = false
   recovery_window_in_days        = 0
   tags = {

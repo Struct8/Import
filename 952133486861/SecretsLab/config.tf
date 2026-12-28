@@ -1,6 +1,6 @@
 resource "aws_ssm_parameter" "webhook" {
   name        = "/secrets-lab/webhook-key"
-  description = "Key of the webhook"
+  description = "Key of the webhook, changed on the diagram"
   type        = "SecureString"
   value       = "imported_value_not_managed_here"
   lifecycle {
