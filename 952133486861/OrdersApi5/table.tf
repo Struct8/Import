@@ -35,3 +35,18 @@ resource "aws_dynamodb_table" "orders" {
 
   tags = local.tags
 }
+
+resource "aws_dynamodb_table" "refund-log" {
+  name                        = "${local.prefix}-refund-log"
+  billing_mode                = "PAY_PER_REQUEST"
+  table_class                 = "STANDARD"
+  deletion_protection_enabled = false
+  hash_key                    = "refund_id"
+
+  attribute {
+    name = "refund_id"
+    type = "S"
+  }
+
+  tags = merge(local.tags, { Name = "refund-log" })
+}

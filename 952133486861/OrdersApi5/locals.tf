@@ -28,7 +28,7 @@ locals {
       name        = "notify"
       description = "Sends the notifications of the queue"
       handler     = "LambdaHub.lambda_handler"
-      memory      = 256
+      memory      = 512
       timeout     = 30
       environment = {}
     }

@@ -47,6 +47,12 @@ resource "aws_iam_policy" "refund_access" {
         Effect   = "Allow"
         Action   = ["dynamodb:GetItem", "dynamodb:UpdateItem"]
         Resource = aws_dynamodb_table.orders.arn
+      },
+      {
+        Sid      = "WriteRefundLog"
+        Effect   = "Allow"
+        Action   = ["dynamodb:PutItem"]
+        Resource = aws_dynamodb_table.refund-log.arn
       }
     ]
   })

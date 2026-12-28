@@ -66,7 +66,7 @@ resource "aws_lambda_function" "archive" {
   runtime       = var.runtime
   handler       = "archive.handler"
   memory_size   = 256
-  timeout       = 15
+  timeout       = 30
   s3_bucket     = var.package.bucket
   s3_key        = var.package.key
 
