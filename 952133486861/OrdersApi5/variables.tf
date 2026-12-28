@@ -38,3 +38,9 @@ variable "runtime" {
   type        = string
   default     = "python3.12"
 }
+
+variable "alarms_enabled" {
+  description = "Whether the alarm of the dead letter queue exists"
+  type        = bool
+  default     = true
+}

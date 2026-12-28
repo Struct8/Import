@@ -47,7 +47,7 @@ locals {
   # Each queue has a dead letter queue.
   queues = {
     refunds = {
-      visibility_timeout = 60
+      visibility_timeout = 120
       max_receive_count  = 3
     }
     notifications = {
