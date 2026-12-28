@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "apply",
-  "trigger_id": "1798418471115",
+  "action": "destroy",
+  "trigger_id": "1798418576038",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -89,17 +89,7 @@
                 }
               ]
             }
-          ],
-          "code": {
-            "files": {
-              "main.tf": "6b52c6351ff1149f593f21cfe9f42c8f79782ba43b7257e895cba79c705344bc",
-              "struct8_backend.tf": "9127a01c2286a576378a567c3364c4eb6825f7a228804daecf8bdb4a62038acf",
-              "struct8_moved.tf": "0d03a08493a393815a1121a5e89a7dc04b35e4b1f4b2cdfe08025e104b79c39a",
-              "terraform.tfvars": "9aaf0778a741f592d0bf02b643ae60e52e2b1e993d5d7dbcab4b7b9210382ec0",
-              "variables.tf": "d3739f23ce0e8c1f2ba0331aaaac736fbd6a32bbb95f597a48352c2412b268c5",
-              "versions.tf": "a8e33b2f222942d93d511a597a10c8aecbd0d6d87f53ae660c7ac0a49066ed0b"
-            }
-          }
+          ]
         }
       ]
     }
