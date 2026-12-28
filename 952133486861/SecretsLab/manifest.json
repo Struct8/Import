@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "apply",
-  "trigger_id": "1798417107224",
+  "action": "code_import",
+  "trigger_id": "1798417551250",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: SecretsLab",
+      "stage_name": "Code comparison: SecretsLab",
       "parallel_execution": false,
       "states": [
         {
@@ -91,12 +91,10 @@
             }
           ],
           "code": {
-            "files": {
-              "main.tf": "54aab3d1aa024309d2e57640001b1d4ffee813d08822017f0c0c21b0ff25e385",
-              "struct8_backend.tf": "9127a01c2286a576378a567c3364c4eb6825f7a228804daecf8bdb4a62038acf",
-              "terraform.tfvars": "9aaf0778a741f592d0bf02b643ae60e52e2b1e993d5d7dbcab4b7b9210382ec0",
-              "variables.tf": "d3739f23ce0e8c1f2ba0331aaaac736fbd6a32bbb95f597a48352c2412b268c5",
-              "versions.tf": "a8e33b2f222942d93d511a597a10c8aecbd0d6d87f53ae660c7ac0a49066ed0b"
+            "generated": {
+              "files": {
+                "main.tf": "terraform {\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 6.0\"\n    }\n  }\n\n  backend \"s3\" {\n    bucket  = \"struct8-import\"\n    key     = \"952133486861/SecretsLab/main.tfstate\"\n    region  = \"us-west-2\"\n    encrypt = true\n  }\n}\n\n# --- Main Cloud Provider ---\nprovider \"aws\" {\n  region = \"us-west-2\"\n}\n\ndata \"aws_caller_identity\" \"current\" {}\ndata \"aws_region\" \"current\" {}\n\n### CATEGORY: IAM ###\n\nresource \"aws_secretsmanager_secret\" \"secrets-lab_partner-token\" {\n  name                           = \"secrets-lab/partner-token\"\n  description                    = \"Token of the partner API\"\n  force_overwrite_replica_secret = false\n  recovery_window_in_days        = 0\n  tags = {\n    Project        = \"secrets-lab\"\n    Name           = \"secrets-lab/partner-token\"\n    State          = \"SecretsLab\"\n    Struct8Creator = \"Contato Struct\"\n  }\n}\n\nresource \"aws_secretsmanager_secret_version\" \"partner\" {\n  secret_id = aws_secretsmanager_secret.secrets-lab_partner-token.id\n  lifecycle {\n    ignore_changes = [secret_string]\n  }\n}\n\n\n\n\n### CATEGORY: CONFIG ###\n\nresource \"aws_ssm_parameter\" \"webhook\" {\n  name        = \"/secrets-lab/webhook-key\"\n  description = \"Key of the webhook\"\n  type        = \"SecureString\"\n  value       = \"imported_value_not_managed_here\"\n  lifecycle {\n    ignore_changes = [value]\n  }\n  tags = {\n    Project        = \"secrets-lab\"\n    Name           = \"webhook\"\n    State          = \"SecretsLab\"\n    Struct8Creator = \"Contato Struct\"\n  }\n}\n\n\n"
+              }
             }
           }
         }
