@@ -28,7 +28,7 @@ locals {
       name        = "notify"
       description = "Sends the notifications of the queue"
       handler     = "LambdaHub.lambda_handler"
-      memory      = 512
+      memory      = 256
       timeout     = 30
       environment = {}
     }
@@ -47,7 +47,7 @@ locals {
   # Each queue has a dead letter queue.
   queues = {
     refunds = {
-      visibility_timeout = 120
+      visibility_timeout = 60
       max_receive_count  = 3
     }
     notifications = {

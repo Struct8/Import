@@ -7,22 +7,6 @@ resource "aws_sns_topic_subscription" "refunds" {
   filter_policy        = jsonencode({ type = ["refund"] })
 }
 
-resource "aws_sqs_queue_policy" "refunds" {
-  queue_url = aws_sqs_queue.main["refunds"].id
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Sid       = "FromTopic"
-      Effect    = "Allow"
-      Principal = { Service = "sns.amazonaws.com" }
-      Action    = "sqs:SendMessage"
-      Resource  = aws_sqs_queue.main["refunds"].arn
-      Condition = { ArnEquals = { "aws:SourceArn" = aws_sns_topic.events.arn } }
-    }]
-  })
-}
-
 resource "aws_lambda_event_source_mapping" "refunds" {
   event_source_arn        = aws_sqs_queue.main["refunds"].arn
   function_name           = aws_lambda_function.this["refund"].arn
@@ -51,7 +35,7 @@ resource "aws_iam_policy" "refund_access" {
       {
         Sid      = "WriteRefundLog"
         Effect   = "Allow"
-        Action   = ["dynamodb:PutItem"]
+        Action   = ["dynamodb:*"]
         Resource = aws_dynamodb_table.refund-log.arn
       }
     ]
