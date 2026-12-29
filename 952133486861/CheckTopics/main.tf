@@ -215,7 +215,7 @@ module "sqs" {
 
   redrive_policy = {
     deadLetterTargetArn = aws_sqs_queue.undelivered.arn
-    maxReceiveCount     = 3
+    maxReceiveCount     = 4
   }
 
   create_queue_policy = true
@@ -254,7 +254,7 @@ resource "aws_sqs_queue" "undelivered" {
   fifo_throughput_limit             = "perQueue"
   kms_data_key_reuse_period_seconds = 300
   max_message_size                  = 262144
-  message_retention_seconds         = 345600
+  message_retention_seconds         = 1209600
   receive_wait_time_seconds         = 0
   sqs_managed_sse_enabled           = true
   visibility_timeout_seconds        = 30
