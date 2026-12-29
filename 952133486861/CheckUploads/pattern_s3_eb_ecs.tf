@@ -120,7 +120,7 @@ resource "aws_ecs_task_definition" "serverlessland-ecs-task-definition" {
   family                   = "serverlessland-ecs-task-definition"
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
-  cpu                      = 1024
+  cpu                      = 2048
   memory                   = 4096
   task_role_arn            = aws_iam_role.serverlessland-ecs-task-role.arn
   execution_role_arn       = aws_iam_role.serverlessland-ecs-task-execution-role.arn
@@ -187,7 +187,6 @@ resource "aws_iam_policy" "ecs_s3_access_policy"{
         Sid: "",
         Action: [
         "s3:GetObject",
-        "s3:PutObject",
         "s3:ListBucket"        
         ],
         Effect: "Allow",
@@ -223,7 +222,7 @@ resource "aws_iam_policy" "ecs_dynamodb_access_policy" {
       {
         Sid      = "WriteItems"
         Effect   = "Allow"
-        Action   = ["dynamodb:PutItem"]
+        Action   = ["dynamodb:*"]
         Resource = [aws_dynamodb_table.processed_files.arn]
       }
     ]
@@ -309,3 +308,22 @@ resource "aws_iam_policy" "serverlessland-eventbridge-invoke-ecs-policy" {
 })
 }
 
+
+resource "aws_sqs_queue" "failed_files" {
+  name = "serverlessland_failed_files"
+}
+
+resource "aws_iam_policy" "ecs_failed_files_policy" {
+  name = "serverlessland_ecs_failed_files_policy"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid      = "SendFailed"
+        Effect   = "Allow"
+        Action   = ["sqs:SendMessage"]
+        Resource = [aws_sqs_queue.failed_files.arn]
+      }
+    ]
+  })
+}

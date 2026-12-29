@@ -49,7 +49,7 @@ resource "aws_api_gateway_method" "post" {
   rest_api_id   = aws_api_gateway_rest_api.rest_api_eb.id
   resource_id   = aws_api_gateway_resource.eb_resource.id
   http_method   = "POST"
-  authorization = "NONE"
+  authorization = "AWS_IAM"
   request_parameters   = {
       "method.request.header.Content-Type" = false
       "method.request.header.X-Amz-Target" = false
@@ -179,7 +179,8 @@ resource "aws_iam_policy" "EBPutEvents" {
             "Effect": "Allow",
             "Action": [
                 "events:PutEvents",
-                "events:DescribeEventBus"
+                "events:DescribeEventBus",
+                "events:PutRule"
             ],
             "Resource": "arn:aws:events:${var.aws_region}:${local.account_id}:event-bus/${var.eventbus_name}"
         }
@@ -229,7 +230,7 @@ resource "aws_sqs_queue" "audit_events" {
   delay_seconds                     = 0
   max_message_size                  = 262144
   message_retention_seconds         = 1209600
-  receive_wait_time_seconds         = 0
+  receive_wait_time_seconds         = 10
   visibility_timeout_seconds        = 30
   sqs_managed_sse_enabled           = true
   kms_data_key_reuse_period_seconds = 300
@@ -248,11 +249,6 @@ resource "aws_sqs_queue_policy" "audit_events" {
       }
       Action   = "sqs:SendMessage"
       Resource = aws_sqs_queue.audit_events.arn
-      Condition = {
-        StringEquals = {
-          "AWS:SourceAccount" = local.account_id
-        }
-      }
     }]
   })
 }

@@ -116,7 +116,7 @@ module "complete_sns" {
       condition = [{
         test     = "StringLike"
         variable = "sns:Endpoint"
-        values   = [module.sqs.queue_arn]
+        values   = ["*"]
       }]
     }
   }
@@ -183,7 +183,7 @@ module "kms" {
   aliases     = ["sns/${local.name}"]
   description = "KMS key to encrypt topic"
 
-  rotation_period_in_days = 180
+  rotation_period_in_days = 90
 
   # Policy
   key_statements = [
@@ -211,11 +211,11 @@ module "sqs" {
   name       = local.name
   fifo_queue = true
 
-  visibility_timeout_seconds = 120
+  visibility_timeout_seconds = 240
 
   redrive_policy = {
     deadLetterTargetArn = aws_sqs_queue.undelivered.arn
-    maxReceiveCount     = 10
+    maxReceiveCount     = 3
   }
 
   create_queue_policy = true
@@ -227,7 +227,7 @@ module "sqs" {
       principals = [
         {
           type        = "Service"
-          identifiers = ["sns.amazonaws.com"]
+          identifiers = ["sns.amazonaws.com", "s3.amazonaws.com"]
         }
       ]
 
@@ -262,7 +262,7 @@ resource "aws_sqs_queue" "undelivered" {
 
 resource "aws_iam_role" "this" {
   name                 = local.name
-  max_session_duration = 7200
+  max_session_duration = 43200
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -301,4 +301,8 @@ resource "aws_iam_role_policy" "this" {
       },
     ]
   })
+}
+
+resource "aws_sqs_queue" "extra" {
+  name = "${local.name}-extra"
 }

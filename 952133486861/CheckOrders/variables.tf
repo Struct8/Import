@@ -23,5 +23,5 @@ variable "apigw_name" {
 variable "catchall_log_retention" {
   description = "cw log retention in days"
   type = number
-  default = 30
+  default = 14
 }
