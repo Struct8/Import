@@ -123,8 +123,9 @@ module "complete_sns" {
 
   subscriptions = {
     sqs = {
-      protocol = "sqs"
-      endpoint = module.sqs.queue_arn
+      protocol             = "sqs"
+      endpoint             = module.sqs.queue_arn
+      raw_message_delivery = true
 
       # # example of replay_policy for SNS FIFO message replay
       # # https://docs.aws.amazon.com/sns/latest/dg/message-archiving-and-replay-subscriber.html
@@ -182,6 +183,8 @@ module "kms" {
   aliases     = ["sns/${local.name}"]
   description = "KMS key to encrypt topic"
 
+  rotation_period_in_days = 180
+
   # Policy
   key_statements = [
     {
@@ -207,6 +210,13 @@ module "sqs" {
 
   name       = local.name
   fifo_queue = true
+
+  visibility_timeout_seconds = 120
+
+  redrive_policy = {
+    deadLetterTargetArn = aws_sqs_queue.undelivered.arn
+    maxReceiveCount     = 10
+  }
 
   create_queue_policy = true
   queue_policy_statements = {
@@ -234,8 +244,25 @@ module "sqs" {
   tags = local.tags
 }
 
+resource "aws_sqs_queue" "undelivered" {
+  name = "${local.name}-undelivered.fifo"
+
+  content_based_deduplication       = false
+  deduplication_scope               = "queue"
+  delay_seconds                     = 0
+  fifo_queue                        = true
+  fifo_throughput_limit             = "perQueue"
+  kms_data_key_reuse_period_seconds = 300
+  max_message_size                  = 262144
+  message_retention_seconds         = 345600
+  receive_wait_time_seconds         = 0
+  sqs_managed_sse_enabled           = true
+  visibility_timeout_seconds        = 30
+}
+
 resource "aws_iam_role" "this" {
-  name = local.name
+  name                 = local.name
+  max_session_duration = 7200
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"

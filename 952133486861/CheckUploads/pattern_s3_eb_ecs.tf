@@ -121,7 +121,7 @@ resource "aws_ecs_task_definition" "serverlessland-ecs-task-definition" {
   requires_compatibilities = ["FARGATE"]
   network_mode             = "awsvpc"
   cpu                      = 1024
-  memory                   = 2048
+  memory                   = 4096
   task_role_arn            = aws_iam_role.serverlessland-ecs-task-role.arn
   execution_role_arn       = aws_iam_role.serverlessland-ecs-task-execution-role.arn
   container_definitions    = <<TASK_DEFINITION
@@ -152,7 +152,8 @@ TASK_DEFINITION
 
 ### CloudWatch Log Group ###
 resource "aws_cloudwatch_log_group" "serverlessland-cw-log-grp-dump-env-vars" {
-  name = "/ecs/serverlessland-dump-env-vars"
+  name              = "/ecs/serverlessland-dump-env-vars"
+  retention_in_days = 30
 }
 
 ### ECS Task Execution Role ###
@@ -186,6 +187,7 @@ resource "aws_iam_policy" "ecs_s3_access_policy"{
         Sid: "",
         Action: [
         "s3:GetObject",
+        "s3:PutObject",
         "s3:ListBucket"        
         ],
         Effect: "Allow",
@@ -198,12 +200,43 @@ resource "aws_iam_policy" "ecs_s3_access_policy"{
   })
 }
 
+### DynamoDB table of processed files ###
+resource "aws_dynamodb_table" "processed_files" {
+  name                        = "serverlessland_processed_files"
+  billing_mode                = "PAY_PER_REQUEST"
+  table_class                 = "STANDARD"
+  deletion_protection_enabled = false
+  hash_key                    = "object_key"
+
+  attribute {
+    name = "object_key"
+    type = "S"
+  }
+}
+
+### Create a policy to write to the DynamoDB table ###
+resource "aws_iam_policy" "ecs_dynamodb_access_policy" {
+  name = "serverlessland_ecs_dynamodb_access_policy"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid      = "WriteItems"
+        Effect   = "Allow"
+        Action   = ["dynamodb:PutItem"]
+        Resource = [aws_dynamodb_table.processed_files.arn]
+      }
+    ]
+  })
+}
+
 ### ECS Task Role ###
 resource "aws_iam_role" "serverlessland-ecs-task-role" {
   name                = "serverlessland-ecs-task-role"
   managed_policy_arns = [
           "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
-           aws_iam_policy.ecs_s3_access_policy.arn]
+           aws_iam_policy.ecs_s3_access_policy.arn,
+           aws_iam_policy.ecs_dynamodb_access_policy.arn]
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [

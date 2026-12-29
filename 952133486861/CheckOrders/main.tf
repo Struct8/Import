@@ -177,7 +177,10 @@ resource "aws_iam_policy" "EBPutEvents" {
     "Statement": [
         {
             "Effect": "Allow",
-            "Action": "events:PutEvents",
+            "Action": [
+                "events:PutEvents",
+                "events:DescribeEventBus"
+            ],
             "Resource": "arn:aws:events:${var.aws_region}:${local.account_id}:event-bus/${var.eventbus_name}"
         }
     ]
@@ -196,7 +199,7 @@ resource "aws_cloudwatch_event_bus" "integration" {
 
 resource "aws_cloudwatch_event_rule" "catch_all" {
     name           = "catch_all"
-    description    = "default catch all"
+    description    = "Every event of the account"
     event_bus_name = aws_cloudwatch_event_bus.integration.name
     event_pattern  = jsonencode(
         {
@@ -218,4 +221,45 @@ resource "aws_cloudwatch_event_target" "cw_log" {
   arn       = aws_cloudwatch_log_group.log.arn
   event_bus_name = aws_cloudwatch_event_bus.integration.name
   depends_on = [aws_cloudwatch_log_group.log]
+}
+
+resource "aws_sqs_queue" "audit_events" {
+  name                              = "audit_events"
+  fifo_queue                        = false
+  delay_seconds                     = 0
+  max_message_size                  = 262144
+  message_retention_seconds         = 1209600
+  receive_wait_time_seconds         = 0
+  visibility_timeout_seconds        = 30
+  sqs_managed_sse_enabled           = true
+  kms_data_key_reuse_period_seconds = 300
+}
+
+resource "aws_sqs_queue_policy" "audit_events" {
+  queue_url = aws_sqs_queue.audit_events.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid    = "AllowEventBridgeToSendMessageToSQS"
+      Effect = "Allow"
+      Principal = {
+        Service = "events.amazonaws.com"
+      }
+      Action   = "sqs:SendMessage"
+      Resource = aws_sqs_queue.audit_events.arn
+      Condition = {
+        StringEquals = {
+          "AWS:SourceAccount" = local.account_id
+        }
+      }
+    }]
+  })
+}
+
+resource "aws_cloudwatch_event_target" "Target" {
+  rule           = aws_cloudwatch_event_rule.catch_all.name
+  arn            = aws_sqs_queue.audit_events.arn
+  event_bus_name = aws_cloudwatch_event_bus.integration.name
+  depends_on     = [aws_sqs_queue_policy.audit_events]
 }
