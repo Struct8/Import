@@ -4,7 +4,7 @@ module "database" {
 
   name           = "${var.project}-db"
   engine         = "aurora-postgresql"
-  engine_version = "16.6"
+  engine_version = "16.8"
   instance_class = "db.t4g.medium"
 
   instances = merge(
