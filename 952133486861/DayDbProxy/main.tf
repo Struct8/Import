@@ -61,7 +61,7 @@ module "rds_proxy" {
   engine_family = "POSTGRESQL"
   debug_logging = true
 
-  idle_client_timeout = 1200
+  idle_client_timeout = 600
 
   # Target RDS instance
   target_db_instance     = true
@@ -206,28 +206,6 @@ resource "aws_secretsmanager_secret_version" "superuser" {
 ################################################################################
 # Monitoring
 ################################################################################
-
-resource "aws_cloudwatch_metric_alarm" "db-cpu-high" {
-  alarm_name          = "db-cpu-high"
-  namespace           = "AWS/RDS"
-  metric_name         = "CPUUtilization"
-  statistic           = "Average"
-  period              = 300
-  evaluation_periods  = 2
-  comparison_operator = "GreaterThanThreshold"
-  threshold           = 80
-  treat_missing_data  = "missing"
-  actions_enabled     = true
-  alarm_actions       = [aws_sns_topic.db-alerts.arn]
-
-  dimensions = {
-    DBInstanceIdentifier = module.rds.db_instance_identifier
-  }
-
-  tags = {
-    Name = "db-cpu-high"
-  }
-}
 
 resource "aws_sns_topic" "db-alerts" {
   name = "db-alerts"
