@@ -781,3 +781,19 @@ data "aws_iam_policy_document" "karpenter_controller" {
     resources = [module.eks_cluster.key_arn]
   }
 }
+
+data "aws_iam_policy_document" "telemetry_write" {
+  statement {
+    sid     = "WriteTelemetry"
+    actions = ["s3:PutObject"]
+
+    resources = ["${aws_s3_bucket.eks-us-dev-telemetry-952133486861.arn}/*"]
+  }
+
+  statement {
+    sid     = "ListTelemetry"
+    actions = ["s3:ListBucket"]
+
+    resources = [aws_s3_bucket.eks-us-dev-telemetry-952133486861.arn]
+  }
+}
