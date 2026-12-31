@@ -781,21 +781,3 @@ data "aws_iam_policy_document" "karpenter_controller" {
     resources = [module.eks_cluster.key_arn]
   }
 }
-
-# Temporary: goes away together with aws_iam_policy.telemetry-write.
-# The bucket is no longer in the code, so its ARN is written out to keep the policy unchanged.
-data "aws_iam_policy_document" "telemetry_write" {
-  statement {
-    sid     = "WriteTelemetry"
-    actions = ["s3:PutObject"]
-
-    resources = ["arn:aws:s3:::eks-us-dev-telemetry-952133486861-952133486861-us-east-2-an/*"]
-  }
-
-  statement {
-    sid     = "ListTelemetry"
-    actions = ["s3:ListBucket"]
-
-    resources = ["arn:aws:s3:::eks-us-dev-telemetry-952133486861-952133486861-us-east-2-an"]
-  }
-}

@@ -137,14 +137,6 @@ resource "aws_iam_role_policy_attachments_exclusive" "adot_collector" {
   ]
 }
 
-# Temporary: kept for one apply, so that the adot_collector role lets go of the
-# policy before it is deleted. Remove it in the next apply.
-resource "aws_iam_policy" "telemetry-write" {
-  name = "${var.name_prefix}-telemetry-write"
-
-  policy = data.aws_iam_policy_document.telemetry_write.json
-}
-
 # Used by EBS CSI addon
 resource "aws_iam_role" "ebs_csi_controller" {
   name = "${var.name_prefix}-ebs-csi-controller"
