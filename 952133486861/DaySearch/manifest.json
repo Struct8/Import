@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "code_import",
-  "trigger_id": "1798726187093",
+  "action": "apply",
+  "trigger_id": "1798726464928",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Code import: DaySearch",
+      "stage_name": "Manual Trigger: DaySearch",
       "parallel_execution": false,
       "states": [
         {
@@ -91,7 +91,22 @@
             }
           ],
           "code": {
-            "base": "cddc834ea2b0d2fa9d03e5146de1c29a779f28ff"
+            "files": {
+              "context.tf": "b9644bbd7706d9359fc27ad06c48aabd96a4d255815859c2906ce1b5a7d49d56",
+              "main.tf": "04be23b4d88115aa215357120d9cdda93dbf1dcd802950b4a42ba1b97ae45ffc",
+              "modules/elasticsearch/context.tf": "b9644bbd7706d9359fc27ad06c48aabd96a4d255815859c2906ce1b5a7d49d56",
+              "modules/elasticsearch/elasticsearch_domain.tf": "5564569b6afe94153d16f3920029a3a122e68f62c295a580e2fe2e1255211daf",
+              "modules/elasticsearch/main.tf": "2116240e71c84d89f98a1cb4cb1193f587c5855961768e87149d19f89fc673f9",
+              "modules/elasticsearch/opensearch_domain.tf": "ea6f9aa4daaa58ee95267a7137201ea2b864bdee2be202451367377e4538c50a",
+              "modules/elasticsearch/outputs.tf": "e1acefb6d31296ef65907cc06791456a4b8e375cae7b25b72483e889c13fa173",
+              "modules/elasticsearch/variables.tf": "20e5f58c9438ead6a55125e9a11986b435708a31837cac29112bf77ffccd6409",
+              "modules/elasticsearch/versions.tf": "cfce7266328172daf25397df7a22546c8907914748df6ec280e3a0b6f837b702",
+              "outputs.tf": "25933e522a9a48fb66d6744f4926d3f7b7cb0c346e94d71709756675dd982d76",
+              "struct8_backend.tf": "a65d4631acb7dfb1f766cc3327642c04304ea49594e7dc23ead9334dd8fab668",
+              "terraform.tfvars": "21842f7085acff346438fe942885ad54b3a56cfdf5e8d83cdcc59f15000760b3",
+              "variables.tf": "5a7f24a0f0de68455fa971d29e8ecc531958bc1531254a652d6dbcf1f37bed40",
+              "versions.tf": "fbe1601f97abcdf8e6a182062cdf414cb929368b5b1a5b031d9c36ab4386fe98"
+            }
           }
         }
       ]
