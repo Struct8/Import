@@ -134,14 +134,7 @@ resource "aws_iam_role_policy_attachments_exclusive" "adot_collector" {
     "arn:aws:iam::aws:policy/AmazonPrometheusRemoteWriteAccess",
     "arn:aws:iam::aws:policy/AWSXrayWriteOnlyAccess",
     "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy",
-    aws_iam_policy.telemetry-write.arn,
   ]
-}
-
-resource "aws_iam_policy" "telemetry-write" {
-  name = "${var.name_prefix}-telemetry-write"
-
-  policy = data.aws_iam_policy_document.telemetry_write.json
 }
 
 # Used by EBS CSI addon

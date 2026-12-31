@@ -40,7 +40,7 @@ resource "aws_eks_cluster" "cluster" {
 
 resource "aws_cloudwatch_log_group" "cluster" {
   name              = "/aws/eks/${var.name_prefix}/cluster"
-  retention_in_days = 14
+  retention_in_days = 30
 
   kms_key_id = module.eks_cluster.key_arn
 }
