@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "apply",
-  "trigger_id": "1798725322899",
+  "action": "plan",
+  "trigger_id": "1798725820175",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -89,38 +89,7 @@
                 }
               ]
             }
-          ],
-          "code": {
-            "files": {
-              "cloudwatch.tf": "26b0942dee1f2e1529f8d33423fea43e7e0051df6d1f373a30df92f34ce37404",
-              "configs/amazon-cloudwatch-observability.json": "ad0ddefb82517d1d161e6c04b2368daafb27d57320e57d67eea2b40fe348391a",
-              "configs/core-dns.json": "f8b81ceef1681ed6b43c6420187754d0543116c95c67300057887f27b1d3ffb3",
-              "configs/kube-state-metrics.json": "77b932e406ccb9da4cff0075455eb5d82c58d77caa4db650950cd104554873ba",
-              "configs/metrics-server.json": "08f34cf8377a197773971fb1d619dcf4ad1f7e373b505ffa7a8dc8178a094f8d",
-              "data-vpce.tf": "7fa47d6ae0e42c389d88ab89271133cf2b24c437c97b058edb7284dfaf288ba9",
-              "data.tf": "70e6d6b65813c81905a48d59aa40654a2fefbf4badf8e5f852d0d7663a0f1e58",
-              "eks-access-entry.tf": "35473eb45f4a2783cc6e7a661f4b7a199e3dd0d13d83bfacb730ce283bd92dea",
-              "eks-addon-coredns.tf": "dccb4a84f901a783a4203fc98aa4fb95a1a4a395caecd8dacae4893bfc7dc45a",
-              "eks-addons.tf": "0df92542f9c674b279521dd1757789a046ed0c4a17cd2f1c41478bfe7fcbd551",
-              "eks-cluster.tf": "94c38a24a61b552431f79ad974864adc4ba8f7afe683235bded42984a753c511",
-              "eks-managed-node-group-al2023.tf": "b51215466109fe8dc64b6a75abde1a4a3cfd9881889cca79e2c2d44ac522f716",
-              "eks-nodes-karpenter.tf": "66aa2141e48f0abcb35ef8440fd4ee1a623d3d4b6edc6715cd8a8f1032c81817",
-              "kms.tf": "d60594c87914285759dbca68f57e83c662a7487edaebb3a8e63a5a3aa19ff069",
-              "locals.tf": "07647e020b4b4948e8db5f814a8635473f2ff13d92cda923cc7277dab18f2da3",
-              "oidc-iam-policies.tf": "d93e4fa015380406ba43890f18c781c4854a649e797b9c8b0b197256fb362ede",
-              "oidc-iam-roles.tf": "b1894124b3f8dbf15dac820c19bcad6d1fa66791d043c24e6ba69d5202088dc1",
-              "openid-connect.tf": "7e4854e55764d284ad720cf607eeee311db2f9988a0289d47301daaf939e8209",
-              "policies/oidc_assume_role_policy.json": "586db99f5f273a2d2da5684bf4b8cceeabf0f1bb461f0c2c24fb1f8c91c17ed8",
-              "s3.tf": "2fa5c1123eb9e25acf95946f748abff4efc14353700d0f3081869bee592a3839",
-              "sqs.tf": "1c07085b843d32f1b2652bf7b3cea7d384586049976abd7410f914a11f4bc9cf",
-              "struct8_backend.tf": "aef96b0d32e58a38ada6760a4e1aa8951b15588406e46727297d4be7a1788862",
-              "terraform.tfvars": "cef148e0ff2bd31146d5b935921ec36e190a54eee619c3c0bfd1467dcef4547b",
-              "userdata_al2023.tpl": "5c065bd388078a90be1daa1df20b2cb5ffb9f66ce6d529ab47e0d5181644b888",
-              "variables.tf": "d9ceebff5eb278f9e08057632e56eb10a2c6fbed2cc36c06dd3117b55c15bd63",
-              "versions.tf": "5f863b4166d1e762ee67147778b092c01be930312cffd902f7dcfaa817c1e573",
-              "vpc.tf": "3b55cf89d5758c346727f8082a9c6be323343532605a85a2a7264b18aedfe5d1"
-            }
-          }
+          ]
         }
       ]
     }
