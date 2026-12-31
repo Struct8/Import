@@ -88,14 +88,21 @@ resource "aws_nat_gateway" "nat" {
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.lambda_managed_instances_vpc.id
 
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.igw.id
-  }
-
   tags = {
     Name = "lambda-managed-instances-public-rt"
   }
+}
+
+# Route from the public subnets to the Internet Gateway
+resource "aws_route" "route_public_to_igw_ipv4" {
+  route_table_id         = aws_route_table.public.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.igw.id
+}
+
+import {
+  to = aws_route.route_public_to_igw_ipv4
+  id = "rtb-0aa2f5bc8c9fef1b0_0.0.0.0/0"
 }
 
 # Route table associations for public subnets
@@ -112,14 +119,32 @@ resource "aws_route_table" "private" {
 
   vpc_id = aws_vpc.lambda_managed_instances_vpc.id
 
-  route {
-    cidr_block     = "0.0.0.0/0"
-    nat_gateway_id = aws_nat_gateway.nat[count.index].id
-  }
-
   tags = {
     Name = "lambda-managed-instances-private-rt-${count.index + 1}"
   }
+}
+
+# Routes from the private subnets to the NAT Gateways
+resource "aws_route" "route_private_to_nat_0_ipv4" {
+  route_table_id         = aws_route_table.private[0].id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.nat[0].id
+}
+
+import {
+  to = aws_route.route_private_to_nat_0_ipv4
+  id = "rtb-0fee729cb43a4f810_0.0.0.0/0"
+}
+
+resource "aws_route" "route_private_to_nat_1_ipv4" {
+  route_table_id         = aws_route_table.private[1].id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.nat[1].id
+}
+
+import {
+  to = aws_route.route_private_to_nat_1_ipv4
+  id = "rtb-00e1659b1feef73a2_0.0.0.0/0"
 }
 
 # Route table associations for private subnets
@@ -135,17 +160,21 @@ resource "aws_security_group" "lambda_managed_instances" {
   name_prefix = "lambda-managed-instances-"
   vpc_id      = aws_vpc.lambda_managed_instances_vpc.id
 
-  # Allow all outbound traffic
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
   tags = {
     Name = "lambda-managed-instances-sg"
   }
+}
+
+# Allow all outbound traffic
+resource "aws_vpc_security_group_egress_rule" "lambda_managed_instances_all_ipv4" {
+  security_group_id = aws_security_group.lambda_managed_instances.id
+  ip_protocol       = "-1"
+  cidr_ipv4         = "0.0.0.0/0"
+}
+
+import {
+  to = aws_vpc_security_group_egress_rule.lambda_managed_instances_all_ipv4
+  id = "sgr-0464155dddc353952"
 }
 
 # IAM role for Lambda function
@@ -170,6 +199,29 @@ resource "aws_iam_role" "lambda_role" {
 resource "aws_iam_role_policy_attachment" "lambda_basic_execution" {
   role       = aws_iam_role.lambda_role.name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
+
+# IAM policy for the Lambda function to count visits in DynamoDB
+resource "aws_iam_role_policy" "lambda_policy" {
+  name = "hello-world-managed-instances-policy"
+  role = aws_iam_role.lambda_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "CountVisits"
+        Effect = "Allow"
+        Action = [
+          "dynamodb:GetItem",
+          "dynamodb:UpdateItem"
+        ]
+        Resource = [
+          aws_dynamodb_table.hello-visits.arn
+        ]
+      }
+    ]
+  })
 }
 
 # IAM role for Lambda Capacity Provider Operator
@@ -276,7 +328,8 @@ resource "aws_lambda_function" "hello_world" {
   runtime          = "nodejs24.x"
   architectures    = ["arm64"]
   source_code_hash = data.archive_file.lambda_zip.output_base64sha256
-  memory_size      = 2048
+  memory_size      = 4096
+  timeout          = 10
   publish          = true
   publish_to       = "LATEST_PUBLISHED"
 
@@ -302,7 +355,27 @@ resource "aws_lambda_function" "hello_world" {
 # CloudWatch Log Group for Lambda function
 resource "aws_cloudwatch_log_group" "lambda_logs" {
   name              = "/aws/lambda/hello-world-managed-instances-tf"
-  retention_in_days = 14
+  retention_in_days = 7
+}
+
+# DynamoDB table for the visits
+resource "aws_dynamodb_table" "hello-visits" {
+  name                        = "hello-visits"
+  billing_mode                = "PROVISIONED"
+  read_capacity               = 1
+  write_capacity              = 1
+  table_class                 = "STANDARD"
+  deletion_protection_enabled = false
+  hash_key                    = "ID"
+
+  attribute {
+    name = "ID"
+    type = "S"
+  }
+
+  tags = {
+    Name = "hello-visits"
+  }
 }
 
 # Lambda Capacity Provider
