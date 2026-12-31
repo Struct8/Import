@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "apply",
-  "trigger_id": "1798723966287",
+  "action": "code_import",
+  "trigger_id": "1798724921997",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: DayDbProxy",
+      "stage_name": "Code import: DayDbProxy",
       "parallel_execution": false,
       "states": [
         {
@@ -91,13 +91,7 @@
             }
           ],
           "code": {
-            "files": {
-              "main.tf": "9c51bade743d9fa377621ae6e15333f314d63344b27b844be4ee1ccbb3bb4816",
-              "outputs.tf": "ee7482ee438578a9776886f887aa59d27ccaa91971307d5e2982eac3e0d340cc",
-              "struct8_backend.tf": "5f3883c76069bedfaeacbc7907f0a3911f0bab6dfe699d9aebbe5f49b56cc8e9",
-              "variables.tf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "versions.tf": "e7d2d71b5be0212b22c18259df9dfa0fe1d2c0c8773b755db627c270b419047e"
-            }
+            "base": "5e9af5ec3384e0ae67b157ca45f36b0d6bfd2ac5"
           }
         }
       ]
