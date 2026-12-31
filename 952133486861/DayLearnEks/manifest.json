@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "code_import",
-  "trigger_id": "1798724823172",
+  "action": "apply",
+  "trigger_id": "1798725007785",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Code import: DayLearnEks",
+      "stage_name": "Manual Trigger: DayLearnEks",
       "parallel_execution": false,
       "states": [
         {
@@ -91,7 +91,13 @@
             }
           ],
           "code": {
-            "base": "ec823bf86c30505964116749efed296a16edfe2f"
+            "files": {
+              "main.tf": "e205e7c76d4d48f1773a3070f2ca1f5aaa5d3c75710f0cd54d7bc5d055c672be",
+              "outputs.tf": "33dc13eeebec93df02c3463df41ad0b5a5452c1df44e1f15edfd75fe3fbb5390",
+              "struct8_backend.tf": "72f2b75eedcaf0b67cc7e22a09602dcef088ad86db0c1b6643de232460705369",
+              "terraform.tf": "0b735d92fa6bd42038ecf016321d8b7e2d2d4b894d07bd1a69a3afd05c526d19",
+              "variables.tf": "cfe1c39253b927a127da410528a215eef375d2d02f65d97f2e3393162a4c7a13"
+            }
           }
         }
       ]
