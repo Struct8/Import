@@ -4,6 +4,8 @@ provider "aws" {
 
 data "aws_availability_zones" "available" {}
 
+data "aws_caller_identity" "current" {}
+
 locals {
   name   = "day-db-proxy"
   region = "us-west-2"
@@ -59,6 +61,8 @@ module "rds_proxy" {
   engine_family = "POSTGRESQL"
   debug_logging = true
 
+  idle_client_timeout = 1200
+
   # Target RDS instance
   target_db_instance     = true
   db_instance_identifier = module.rds.db_instance_identifier
@@ -111,7 +115,7 @@ module "rds" {
   family               = "postgres14" # DB parameter group
   major_engine_version = "14"         # DB option group
   instance_class       = "db.t4g.large"
-  allocated_storage    = 20
+  allocated_storage    = 30
   port                 = 5432
   apply_immediately    = true
 
@@ -197,4 +201,90 @@ resource "aws_secretsmanager_secret_version" "superuser" {
     username = local.db_username
     password = local.db_password
   })
+}
+
+################################################################################
+# Monitoring
+################################################################################
+
+resource "aws_cloudwatch_metric_alarm" "db-cpu-high" {
+  alarm_name          = "db-cpu-high"
+  namespace           = "AWS/RDS"
+  metric_name         = "CPUUtilization"
+  statistic           = "Average"
+  period              = 300
+  evaluation_periods  = 2
+  comparison_operator = "GreaterThanThreshold"
+  threshold           = 80
+  treat_missing_data  = "missing"
+  actions_enabled     = true
+  alarm_actions       = [aws_sns_topic.db-alerts.arn]
+
+  dimensions = {
+    DBInstanceIdentifier = module.rds.db_instance_identifier
+  }
+
+  tags = {
+    Name = "db-cpu-high"
+  }
+}
+
+resource "aws_sns_topic" "db-alerts" {
+  name = "db-alerts"
+
+  tags = {
+    Name = "db-alerts"
+  }
+}
+
+data "aws_iam_policy_document" "db-alerts" {
+  statement {
+    sid    = "DefaultAccountAccess"
+    effect = "Allow"
+    actions = [
+      "SNS:AddPermission",
+      "SNS:DeleteTopic",
+      "SNS:GetTopicAttributes",
+      "SNS:ListSubscriptionsByTopic",
+      "SNS:Publish",
+      "SNS:RemovePermission",
+      "SNS:SetTopicAttributes",
+      "SNS:Subscribe",
+    ]
+    resources = [aws_sns_topic.db-alerts.arn]
+
+    principals {
+      type        = "AWS"
+      identifiers = ["*"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceOwner"
+      values   = [data.aws_caller_identity.current.account_id]
+    }
+  }
+
+  statement {
+    sid       = "DenyInsecureTransport"
+    effect    = "Deny"
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.db-alerts.arn]
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    condition {
+      test     = "Bool"
+      variable = "aws:SecureTransport"
+      values   = ["false"]
+    }
+  }
+}
+
+resource "aws_sns_topic_policy" "db-alerts" {
+  arn    = aws_sns_topic.db-alerts.arn
+  policy = data.aws_iam_policy_document.db-alerts.json
 }
