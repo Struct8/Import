@@ -43,6 +43,9 @@ module "dms_aurora_postgresql_aurora_mysql" {
     module.secrets_manager_postgresql.secret_arn,
     module.secrets_manager_mysql.secret_arn,
   ]
+  access_iam_role_policies = {
+    publish-events = aws_iam_policy.publish-events.arn
+  }
 
   # Endpoints
   endpoints = {
@@ -199,11 +202,13 @@ module "rds_aurora" {
       engine                          = "aurora-postgresql"
       engine_version                  = "14.22"
       enabled_cloudwatch_logs_exports = ["postgresql"]
+      backup_retention_period         = 7
     },
     mysql-destination = {
       engine                          = "aurora-mysql"
       engine_version                  = "8.0"
       enabled_cloudwatch_logs_exports = ["general", "error", "slowquery"]
+      backup_retention_period         = 5
     }
   }
 
@@ -220,6 +225,7 @@ module "rds_aurora" {
   instances                       = { 1 = {}, 2 = {} }
   storage_encrypted               = true
   skip_final_snapshot             = true
+  backup_retention_period         = each.value.backup_retention_period
   db_cluster_parameter_group_name = each.key == "postgresql-source" ? aws_rds_cluster_parameter_group.postgresql.id : null
 
   vpc_id                 = module.vpc.vpc_id
@@ -228,6 +234,76 @@ module "rds_aurora" {
   create_db_subnet_group = false
   create_security_group  = false
   vpc_security_group_ids = [module.security_group[each.key].security_group_id]
+
+  tags = local.tags
+}
+
+resource "aws_rds_cluster_instance" "mysql-destination-3" {
+  identifier            = "${local.name}-mysql-destination-3"
+  cluster_identifier    = module.rds_aurora["mysql-destination"].cluster_id
+  engine                = "aurora-mysql" # same as the cluster; the module has no output for it
+  instance_class        = "db.t3.medium"
+  promotion_tier        = 1
+  copy_tags_to_snapshot = true
+
+  tags = local.tags
+}
+
+resource "aws_sns_topic" "migration-events" {
+  name = "${local.name}-migration-events"
+
+  tags = local.tags
+}
+
+data "aws_iam_policy_document" "migration-events" {
+  statement {
+    sid       = "PublishEvents"
+    effect    = "Allow"
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.migration-events.arn]
+
+    principals {
+      type        = "AWS"
+      identifiers = [module.dms_aurora_postgresql_aurora_mysql.access_iam_role_arn]
+    }
+  }
+
+  statement {
+    sid       = "DenyInsecureTransport"
+    effect    = "Deny"
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.migration-events.arn]
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    condition {
+      test     = "Bool"
+      variable = "aws:SecureTransport"
+      values   = ["false"]
+    }
+  }
+}
+
+resource "aws_sns_topic_policy" "migration-events" {
+  arn    = aws_sns_topic.migration-events.arn
+  policy = data.aws_iam_policy_document.migration-events.json
+}
+
+data "aws_iam_policy_document" "publish-events" {
+  statement {
+    sid       = "PublishEvents"
+    effect    = "Allow"
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.migration-events.arn]
+  }
+}
+
+resource "aws_iam_policy" "publish-events" {
+  name   = "${local.name}-publish-events"
+  policy = data.aws_iam_policy_document.publish-events.json
 
   tags = local.tags
 }
