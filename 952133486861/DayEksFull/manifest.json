@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "plan",
-  "trigger_id": "1798728375125",
+  "action": "code_import",
+  "trigger_id": "1798728538265",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: DayEksFull",
+      "stage_name": "Code import: DayEksFull",
       "parallel_execution": false,
       "states": [
         {
@@ -89,7 +89,10 @@
                 }
               ]
             }
-          ]
+          ],
+          "code": {
+            "base": "68b8ac02c446a423ffcb03a773d0742453703e88"
+          }
         }
       ]
     }
