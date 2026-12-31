@@ -14,7 +14,7 @@ instance_type = "m6g.large.elasticsearch"
 
 elasticsearch_version = "7.10"
 
-instance_count = 4
+instance_count = 2
 
 zone_awareness_enabled = true
 

@@ -48,7 +48,7 @@ module "elasticsearch" {
   dns_zone_id                    = var.dns_zone_id
   kibana_hostname_enabled        = var.kibana_hostname_enabled
   domain_hostname_enabled        = var.domain_hostname_enabled
-  automated_snapshot_start_hour  = 3
+  automated_snapshot_start_hour  = 5
 
   advanced_options = {
     "rest.action.multi.allow_explicit_index" = "true"
@@ -116,21 +116,4 @@ data "aws_iam_policy_document" "search-alerts" {
 resource "aws_sns_topic_policy" "search-alerts" {
   arn    = aws_sns_topic.search-alerts.arn
   policy = data.aws_iam_policy_document.search-alerts.json
-}
-
-resource "aws_cloudwatch_metric_alarm" "search-storage-low" {
-  alarm_name          = "${module.this.id}-search-storage-low"
-  namespace           = "AWS/ES"
-  metric_name         = "FreeStorageSpace"
-  statistic           = "Minimum"
-  comparison_operator = "LessThanThreshold"
-  threshold           = 5000
-  period              = 300
-  evaluation_periods  = 1
-  alarm_actions       = [aws_sns_topic.search-alerts.arn]
-
-  dimensions = {
-    ClientId   = data.aws_caller_identity.current.account_id
-    DomainName = module.elasticsearch.domain_name
-  }
 }
