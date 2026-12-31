@@ -202,7 +202,7 @@ module "rds_aurora" {
       engine                          = "aurora-postgresql"
       engine_version                  = "14.22"
       enabled_cloudwatch_logs_exports = ["postgresql"]
-      backup_retention_period         = 7
+      backup_retention_period         = 3
     },
     mysql-destination = {
       engine                          = "aurora-mysql"
@@ -234,17 +234,6 @@ module "rds_aurora" {
   create_db_subnet_group = false
   create_security_group  = false
   vpc_security_group_ids = [module.security_group[each.key].security_group_id]
-
-  tags = local.tags
-}
-
-resource "aws_rds_cluster_instance" "mysql-destination-3" {
-  identifier            = "${local.name}-mysql-destination-3"
-  cluster_identifier    = module.rds_aurora["mysql-destination"].cluster_id
-  engine                = "aurora-mysql" # same as the cluster; the module has no output for it
-  instance_class        = "db.t3.medium"
-  promotion_tier        = 1
-  copy_tags_to_snapshot = true
 
   tags = local.tags
 }
@@ -296,7 +285,7 @@ data "aws_iam_policy_document" "publish-events" {
   statement {
     sid       = "PublishEvents"
     effect    = "Allow"
-    actions   = ["sns:Publish"]
+    actions   = ["sns:Publish", "sns:GetTopicAttributes"]
     resources = [aws_sns_topic.migration-events.arn]
   }
 }
