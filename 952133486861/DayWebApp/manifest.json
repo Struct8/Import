@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "apply",
-  "trigger_id": "1798724705089",
+  "action": "code_import",
+  "trigger_id": "1798725387838",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: DayWebApp",
+      "stage_name": "Code import: DayWebApp",
       "parallel_execution": false,
       "states": [
         {
@@ -91,18 +91,7 @@
             }
           ],
           "code": {
-            "files": {
-              "access.tf": "ed4e5ce2cf3eeb2d29b32bff7e9fb8c1aa9535a649631a86d38dbe625ee49ce2",
-              "alb.tf": "a564e1a23d8dc90d72e74153bead0255443af8ddbe227e4c0fb9f224dc2d7d7e",
-              "database.tf": "97a5d24922ce7407af1893db0e58e4b722a1497ca1eae6e291c12b319987d36c",
-              "network.tf": "b74f91fb92e143c237890a7eff2da9097deae2d192772089b97534e01ba90580",
-              "outputs.tf": "b17adba517387c524e237e552b8e47393da1aecc805439810e83a9e8f11e94f1",
-              "servers.tf": "ac9e11b429cd8bfe4a2781144fb79dfd5417a393a966f38fdddb164d57d92f79",
-              "struct8_backend.tf": "5c5eb3538e70ab78a8c95278038aa74236781b63fe8e4882f3093609166a404d",
-              "templates/start.sh.tftpl": "abdb1e7cc14d1f8b0d36a124aa20689b45b84eac13912863cf76a1f2ab2a798e",
-              "variables.tf": "674f4dc2489652b466d43660c801be369d89ee13f00ac55e5b65a81517098d01",
-              "versions.tf": "2fdff2f58369f356f606616f1efd183d4b6e8248b3fdf6d119313672f1eb890d"
-            }
+            "base": "cd5021e5a017a923a2307b2ea8aa82b30bc7d3fb"
           }
         }
       ]
