@@ -257,18 +257,9 @@ resource "aws_rds_cluster_instance" "cluster_instance" {
   engine_version       = aws_rds_cluster.aurora_mysql.engine_version
 }
 
-resource "aws_rds_cluster_instance" "aurora-cluster-demo-2" {
-  identifier            = "aurora-cluster-demo-2"
-  cluster_identifier    = aws_rds_cluster.aurora_mysql.id
-  instance_class        = "db.t3.medium"
-  engine                = aws_rds_cluster.aurora_mysql.engine
-  copy_tags_to_snapshot = true
-  promotion_tier        = 1
-}
-
 resource "aws_instance" "this" {
   ami                         = var.ami_id
-  instance_type               = "t3.small"
+  instance_type               = "t3.micro"
   count                       = 1
   vpc_security_group_ids      = [aws_security_group.lambda_sg.id, aws_security_group.ec2.id]
   subnet_id                   = aws_subnet.app[0].id
@@ -504,7 +495,7 @@ resource "aws_iam_policy" "ec2_sessions" {
             "Action": [
                 "dynamodb:GetItem",
                 "dynamodb:PutItem",
-                "dynamodb:DeleteItem"
+                "dynamodb:Query"
             ],
             "Resource": "${aws_dynamodb_table.app-sessions.arn}"
         }
