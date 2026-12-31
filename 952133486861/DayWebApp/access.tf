@@ -60,7 +60,7 @@ data "aws_iam_policy_document" "app" {
 
   statement {
     sid       = "WorkJobs"
-    actions   = ["sqs:SendMessage", "sqs:ReceiveMessage", "sqs:DeleteMessage"]
+    actions   = ["sqs:SendMessage", "sqs:ReceiveMessage"]
     resources = [aws_sqs_queue.jobs.arn]
   }
 }
