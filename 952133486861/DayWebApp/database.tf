@@ -9,7 +9,12 @@ module "database" {
 
   instances = merge(
     { writer = {} },
-    { for name, reader in var.readers : name => { instance_class = reader.class, promotion_tier = reader.tier } }
+    { for name, reader in var.readers : name => {
+      instance_class        = reader.class
+      promotion_tier        = reader.tier
+      apply_immediately     = reader.apply_immediately
+      copy_tags_to_snapshot = reader.copy_tags_to_snapshot
+    } }
   )
 
   vpc_id               = module.vpc.vpc_id
