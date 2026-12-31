@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "apply",
-  "trigger_id": "1798723916385",
+  "action": "code_import",
+  "trigger_id": "1798724844267",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: DayLayers",
+      "stage_name": "Code import: DayLayers",
       "parallel_execution": false,
       "states": [
         {
@@ -91,25 +91,7 @@
             }
           ],
           "code": {
-            "files": {
-              "AutoScaling-group.tf": "c845e1ecddf3e47f8a8bade890b6539b2e926ffb1113276fc072e4da0ba4e2c0",
-              "backend.tf": "74e6e3e3a0f4deb721df289230d6c1987a8c557cae58b4f031b95f611b3a7ee4",
-              "cloudfront.tf": "9ffdb0051115d8bc2dd09909934e5c84240eb8119af9572af69a44cbf8e4c775",
-              "elb.tf": "d04f1dc8e959548a9d320efdeb2aa790fab9c8b95335d912c6af4af65f8d27f2",
-              "iam-policy.json": "f291b52d67361c44036597ef5bedc5d56b97cc9e4171353a09312f5080e1aefa",
-              "iam-policy.tf": "c7d146d26482fd804670c8eea4844e8967884a74d21c290397521060a70369e8",
-              "iam-role.json": "26519a90bf851fef4199f328f090bf6f01b665abfce96ee38f477d3f6bfa621a",
-              "iam-role.tf": "921f8a6cf92134f9516540e82bcd55e89210ac227fce84cecc9867ddc010cf07",
-              "launch-template.tf": "3c84d8ff90a0f4e926c693ce5d53f5a6481532a35e072b3e04af55679533c0ef",
-              "provider.tf": "2672e0a902d9c3c38797aea03241aabd3d579cb6fa05506e1e8f406e2db004e0",
-              "rds.tf": "fad015e9bef2814a3da14caf87d2b66b3c304a116109395e6058643a9127b1cc",
-              "s3-bucket.tf": "18f8e544977009654bdb9d257f2da6f1f025307f9f4ddb4944c1fd4a6710b8d6",
-              "security-group.tf": "89f3e82a6ce9e4b44167e03df4c0979d5d1c5fdb63a6eeaead48693827091df5",
-              "struct8_backend.tf": "84fcd4d36168d942542a1bc653328959216257026749fe8f1941f440f30765a0",
-              "variables.tf": "84921aed28c2a453e9013964268e709f132c520607b707357b131f85205de848",
-              "vpc.tf": "75300fb106e3acc685809228a959dfe86c0bee3e974e3caa1324cad2bd1a0451",
-              "waf.tf": "13d9cac6fcc32f2c7077ed0b278f06d18e9fcb1f4c080f052e7cf65450b9060a"
-            }
+            "base": "44c28d63c01cf5a18dfc19edfe1645ee94b57e51"
           }
         }
       ]
