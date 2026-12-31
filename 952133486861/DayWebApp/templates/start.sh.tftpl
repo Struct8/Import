@@ -1,0 +1,6 @@
+#!/bin/bash
+cat > /etc/app.env <<CONFIG
+DATABASE_HOST=${database}
+CACHE_HOST=${cache}
+SECRET_NAME=${secret}
+CONFIG
