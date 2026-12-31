@@ -28,7 +28,7 @@ resource "aws_rds_cluster" "aurora_cluster" {
 resource "aws_rds_cluster_instance" "primary_instance" {
   cluster_identifier = aws_rds_cluster.aurora_cluster.id
   identifier         = "primary-instance"
-  instance_class     = "db.r5.large" 
+  instance_class     = "db.r5.large"
   engine             = aws_rds_cluster.aurora_cluster.engine
   engine_version     = aws_rds_cluster.aurora_cluster.engine_version
 }
@@ -42,4 +42,18 @@ resource "aws_rds_cluster_instance" "read_replica_instance" {
   engine             = aws_rds_cluster.aurora_cluster.engine
 
   depends_on = [aws_rds_cluster_instance.primary_instance]
+}
+
+# Creating second RDS Read Replica Instance
+resource "aws_rds_cluster_instance" "read-replica-instance-1" {
+  cluster_identifier    = aws_rds_cluster.aurora_cluster.id
+  identifier            = "read-replica-instance-1"
+  instance_class        = "db.r5.large"
+  engine                = aws_rds_cluster.aurora_cluster.engine
+  copy_tags_to_snapshot = true
+  promotion_tier        = 1
+
+  tags = {
+    Name = "read-replica-instance-1"
+  }
 }

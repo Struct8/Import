@@ -50,23 +50,23 @@ resource "aws_lb_listener" "web-alb-listener" {
 resource "aws_security_group" "web-elb-sg" {
   vpc_id = aws_vpc.vpc.id
 
-  ingress {
-    from_port   = 80
-    to_port     = 80
-    protocol    = "6"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
   tags = {
     Name = "web-elb-sg"
   }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "web-elb-sg_http" {
+  security_group_id = aws_security_group.web-elb-sg.id
+  cidr_ipv4         = "0.0.0.0/0"
+  from_port         = 80
+  to_port           = 80
+  ip_protocol       = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "web-elb-sg_all-ipv4" {
+  security_group_id = aws_security_group.web-elb-sg.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
 }
 
 
@@ -119,21 +119,21 @@ resource "aws_lb_listener" "app-elb-listener" {
 resource "aws_security_group" "app-elb-sg" {
   vpc_id = aws_vpc.vpc.id
 
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-  ingress {
-    from_port       = 80
-    to_port         = 80
-    protocol        = "TCP"
-    security_groups = [aws_security_group.Web-SG.id]
-  }
-
   tags = {
     Name = "app-elb-sg"
   }
 }
 
+resource "aws_vpc_security_group_ingress_rule" "app-elb-sg_from-Web-SG" {
+  security_group_id            = aws_security_group.app-elb-sg.id
+  referenced_security_group_id = aws_security_group.Web-SG.id
+  from_port                    = 80
+  to_port                      = 80
+  ip_protocol                  = "tcp"
+}
+
+resource "aws_vpc_security_group_egress_rule" "app-elb-sg_all-ipv4" {
+  security_group_id = aws_security_group.app-elb-sg.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+}

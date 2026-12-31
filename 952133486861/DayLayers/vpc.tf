@@ -135,14 +135,16 @@ resource "aws_nat_gateway" "ng2" {
 # Creating Public Route table1 for Web Tier
 resource "aws_route_table" "public-rt1" {
   vpc_id = aws_vpc.vpc.id
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.ig.id
-  }
 
   tags = {
     Name = var.public-rt1
   }
+}
+
+resource "aws_route" "route_public-rt1_to_ig_ipv4" {
+  route_table_id         = aws_route_table.public-rt1.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.ig.id
 }
 
 # Attaching Public Route table1 to Public Subnet1
@@ -154,14 +156,16 @@ resource "aws_route_table_association" "public-rt-association1" {
 # Creating Public Route table2 for Web Tier
 resource "aws_route_table" "public-rt2" {
   vpc_id = aws_vpc.vpc.id
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.ig.id
-  }
 
   tags = {
     Name = var.public-rt2
   }
+}
+
+resource "aws_route" "route_public-rt2_to_ig_ipv4" {
+  route_table_id         = aws_route_table.public-rt2.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.ig.id
 }
 
 # Attaching Public Route table1 to Public Subnet2
@@ -173,15 +177,17 @@ resource "aws_route_table_association" "public-rt-association2" {
 # Creating Private Route table1 for App Tier
 resource "aws_route_table" "private-rt1" {
   vpc_id = aws_vpc.vpc.id
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_nat_gateway.ng1.id
-  }
 
   tags = {
     Name    = var.private-rt1
     Service = "App-Server1"
   }
+}
+
+resource "aws_route" "route_private-rt1_to_ng1_ipv4" {
+  route_table_id         = aws_route_table.private-rt1.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.ng1.id
 }
 
 # Attaching Private Route table1 to Private Subnet1
@@ -193,15 +199,17 @@ resource "aws_route_table_association" "private-rt-association1" {
 # Creating Private Route table2 for App Tier
 resource "aws_route_table" "private-rt2" {
   vpc_id = aws_vpc.vpc.id
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_nat_gateway.ng2.id
-  }
 
   tags = {
     Name    = var.private-rt2
     Service = "App-Server2"
   }
+}
+
+resource "aws_route" "route_private-rt2_to_ng2_ipv4" {
+  route_table_id         = aws_route_table.private-rt2.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.ng2.id
 }
 
 # Attaching Private Route table2 to Private Subnet2
@@ -213,15 +221,17 @@ resource "aws_route_table_association" "private-rt-association2" {
 # Creating Private Route table3 for Database Tier
 resource "aws_route_table" "private-rt3" {
   vpc_id = aws_vpc.vpc.id
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_nat_gateway.ng1.id
-  }
 
   tags = {
     Name    = var.private-rt3
     Service = "Database-Server1"
   }
+}
+
+resource "aws_route" "route_private-rt3_to_ng1_ipv4" {
+  route_table_id         = aws_route_table.private-rt3.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.ng1.id
 }
 
 # Attaching Private Route table3 to Private Subnet3
@@ -233,15 +243,17 @@ resource "aws_route_table_association" "private-rt-association3" {
 # Creating Private Route table4 for Database Tier
 resource "aws_route_table" "private-rt4" {
   vpc_id = aws_vpc.vpc.id
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_nat_gateway.ng2.id
-  }
 
   tags = {
     Name    = var.private-rt4
     Service = "Database-Server2"
   }
+}
+
+resource "aws_route" "route_private-rt4_to_ng2_ipv4" {
+  route_table_id         = aws_route_table.private-rt4.id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.ng2.id
 }
 
 

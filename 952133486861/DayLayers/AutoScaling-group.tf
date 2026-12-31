@@ -1,16 +1,16 @@
 # 7 Creating AutoScaling Group for Web Tier 
 
 resource "aws_autoscaling_group" "Web-ASG" {
-  vpc_zone_identifier  = [aws_subnet.public-subnet1.id, aws_subnet.public-subnet2.id]
+  vpc_zone_identifier = [aws_subnet.public-subnet1.id, aws_subnet.public-subnet2.id]
   launch_template {
     id      = aws_launch_template.Web-LT.id
     version = "$Latest"
   }
-  min_size             = 2
-  max_size             = 4
-  health_check_type    = "EC2"
-  target_group_arns    = [aws_lb_target_group.web-tg.arn]
-  force_delete         = true
+  min_size          = 2
+  max_size          = 4
+  health_check_type = "EC2"
+  target_group_arns = [aws_lb_target_group.web-tg.arn]
+  force_delete      = true
   tag {
     key                 = "Name"
     value               = "Web-ASG"
@@ -82,16 +82,16 @@ resource "aws_cloudwatch_metric_alarm" "web-custom-cpu-alarm-scaledown" {
 
 # Creating AutoScaling Group for Application Tier 
 resource "aws_autoscaling_group" "App-ASG" {
-  vpc_zone_identifier  = [aws_subnet.private-subnet1.id, aws_subnet.private-subnet2.id]
+  vpc_zone_identifier = [aws_subnet.private-subnet1.id, aws_subnet.private-subnet2.id]
   launch_template {
     id      = aws_launch_template.App-LT.id
     version = "$Latest"
   }
-  min_size             = 2
-  max_size             = 4
-  health_check_type    = "EC2"
-  target_group_arns    = [aws_lb_target_group.app-tg.arn]
-  force_delete         = true
+  min_size          = 2
+  max_size          = 4
+  health_check_type = "EC2"
+  target_group_arns = [aws_lb_target_group.app-tg.arn]
+  force_delete      = true
   tag {
     key                 = "Name"
     value               = "App-ASG"
@@ -120,14 +120,14 @@ resource "aws_cloudwatch_metric_alarm" "app-custom-cpu-alarm" {
   namespace           = "AWS/EC2"
   period              = 120
   statistic           = "Average"
-  threshold           = "70"
+  threshold           = "75"
 
   dimensions = {
     "AutoScalingGroupName" : aws_autoscaling_group.App-ASG.name
   }
   actions_enabled = true
 
-  alarm_actions = [aws_autoscaling_policy.app-custom-cpu-policy.arn]
+  alarm_actions = [aws_autoscaling_policy.app-custom-cpu-policy.arn, aws_sns_topic.app-alerts.arn]
 }
 
 
@@ -158,4 +158,3 @@ resource "aws_cloudwatch_metric_alarm" "app-custom-cpu-alarm-scaledown" {
 
   alarm_actions = [aws_autoscaling_policy.app-custom-cpu-policy-scaledown.arn]
 }
-
