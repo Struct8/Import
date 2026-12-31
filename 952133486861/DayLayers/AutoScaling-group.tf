@@ -139,22 +139,3 @@ resource "aws_autoscaling_policy" "app-custom-cpu-policy-scaledown" {
   cooldown               = 60
   policy_type            = "SimpleScaling"
 }
-
-resource "aws_cloudwatch_metric_alarm" "app-custom-cpu-alarm-scaledown" {
-  alarm_name          = "app-custom-cpu-alarm-scaledown"
-  alarm_description   = "alarm when cpu usage decreases"
-  comparison_operator = "LessThanOrEqualToThreshold"
-  evaluation_periods  = 2
-  metric_name         = "CPUUtilization"
-  namespace           = "AWS/EC2"
-  period              = 120
-  statistic           = "Average"
-  threshold           = "50"
-
-  dimensions = {
-    "AutoScalingGroupName" : aws_autoscaling_group.App-ASG.name
-  }
-  actions_enabled = true
-
-  alarm_actions = [aws_autoscaling_policy.app-custom-cpu-policy-scaledown.arn]
-}

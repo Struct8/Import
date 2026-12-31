@@ -12,7 +12,7 @@ data "aws_iam_policy_document" "app-jobs-send" {
   statement {
     sid       = "SendJobs"
     effect    = "Allow"
-    actions   = ["sqs:SendMessage", "sqs:GetQueueUrl"]
+    actions   = ["sqs:SendMessage", "sqs:GetQueueAttributes"]
     resources = [aws_sqs_queue.app-jobs.arn]
   }
 }
