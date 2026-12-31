@@ -48,10 +48,89 @@ module "elasticsearch" {
   dns_zone_id                    = var.dns_zone_id
   kibana_hostname_enabled        = var.kibana_hostname_enabled
   domain_hostname_enabled        = var.domain_hostname_enabled
+  automated_snapshot_start_hour  = 3
 
   advanced_options = {
     "rest.action.multi.allow_explicit_index" = "true"
   }
 
   context = module.this.context
+}
+
+data "aws_caller_identity" "current" {}
+
+resource "aws_sns_topic" "search-alerts" {
+  name = "${module.this.id}-search-alerts"
+}
+
+data "aws_iam_policy_document" "search-alerts" {
+  # Same permissions as the default policy AWS gives a topic
+  statement {
+    sid    = "DefaultAccountAccess"
+    effect = "Allow"
+
+    actions = [
+      "SNS:AddPermission",
+      "SNS:DeleteTopic",
+      "SNS:GetTopicAttributes",
+      "SNS:ListSubscriptionsByTopic",
+      "SNS:Publish",
+      "SNS:RemovePermission",
+      "SNS:SetTopicAttributes",
+      "SNS:Subscribe"
+    ]
+
+    resources = [aws_sns_topic.search-alerts.arn]
+
+    principals {
+      type        = "AWS"
+      identifiers = ["*"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceOwner"
+      values   = [data.aws_caller_identity.current.account_id]
+    }
+  }
+
+  statement {
+    sid       = "DenyInsecureTransport"
+    effect    = "Deny"
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.search-alerts.arn]
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    condition {
+      test     = "Bool"
+      variable = "aws:SecureTransport"
+      values   = ["false"]
+    }
+  }
+}
+
+resource "aws_sns_topic_policy" "search-alerts" {
+  arn    = aws_sns_topic.search-alerts.arn
+  policy = data.aws_iam_policy_document.search-alerts.json
+}
+
+resource "aws_cloudwatch_metric_alarm" "search-storage-low" {
+  alarm_name          = "${module.this.id}-search-storage-low"
+  namespace           = "AWS/ES"
+  metric_name         = "FreeStorageSpace"
+  statistic           = "Minimum"
+  comparison_operator = "LessThanThreshold"
+  threshold           = 5000
+  period              = 300
+  evaluation_periods  = 1
+  alarm_actions       = [aws_sns_topic.search-alerts.arn]
+
+  dimensions = {
+    ClientId   = data.aws_caller_identity.current.account_id
+    DomainName = module.elasticsearch.domain_name
+  }
 }
