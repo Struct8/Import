@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "apply",
-  "trigger_id": "1798723954011",
+  "action": "code_import",
+  "trigger_id": "1798724797442",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: DayManaged",
+      "stage_name": "Code import: DayManaged",
       "parallel_execution": false,
       "states": [
         {
@@ -91,17 +91,7 @@
             }
           ],
           "code": {
-            "files": {
-              "README.md": "b7bc9d4991675e0c5d70173599ebedf979c60c9a617572de44d0d5dd6874fb28",
-              "events/hello-world.json": "c151992f9f0965a579fe4abcbaac4616c425e9a3af159240169b7429cbafa062",
-              "lambda/hello-world.mjs": "e457589c7fb5b67dab951b58df5d9bd28412441d4e7f37120902b9fca26bea44",
-              "lambda/package.json": "2435d1b5e6e6625fe3058b8c5de28047bacd55dfb8abec6457a337837a81b16e",
-              "main.tf": "4ae90eded02f60e3cc7cbf1c9c8dd52dff6fdce21b2a1cb8fb9f81970bc50626",
-              "outputs.tf": "380738804a75d9503120740f090df0298e205677d14942b912879410fe1bbec5",
-              "struct8_backend.tf": "b0f8d32755a4f8f99dc4b0c10e8b349407016b2e52f0fa82165e2b778441a2eb",
-              "terraform.tf": "96df0ee032256ad8aa39201e6261d03a48933a939596acb840d7f618034e373b",
-              "variables.tf": "735582c8c16f54596b52bca6478fcbfded776656cdf554f614274b2a56f8cb76"
-            }
+            "base": "e1c5c813ec0402375fe673664526c240fdfada26"
           }
         }
       ]
