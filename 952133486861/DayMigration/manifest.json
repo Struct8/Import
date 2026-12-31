@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "apply",
-  "trigger_id": "1798723890936",
+  "action": "code_import",
+  "trigger_id": "1798724829182",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: DayMigration",
+      "stage_name": "Code import: DayMigration",
       "parallel_execution": false,
       "states": [
         {
@@ -91,15 +91,7 @@
             }
           ],
           "code": {
-            "files": {
-              "configs/table_mappings.json": "9926a2dbc2888ceabbfac445c90cf9251b0070fbe442ade92e05b06b6f47120e",
-              "configs/task_settings.json": "6b05a69b5714ae597abfa97fc3967e7d88cc429e568544d35da6f8f6cc900b9e",
-              "main.tf": "0fb8e8070d91d7250c5c0d2f0774e15d0d4a1fd62065621129379b640c68f446",
-              "outputs.tf": "ddd8f90e506a0930ed025f1ea1abe645c39e7fed283cbb4b037e8c3ea0f82099",
-              "struct8_backend.tf": "5f21cf9a9e8574b18256e754772dc43ea681247d218c9a9127e838cf7dd6c921",
-              "variables.tf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "versions.tf": "f40c45ecdad7fe1a8f79ded11ca654156a8ea7c3fff3fc85bb1d445c10018afa"
-            }
+            "base": "f1ac02f978587527252f389cb585e2d45a17834d"
           }
         }
       ]
