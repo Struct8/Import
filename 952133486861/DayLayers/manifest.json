@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "apply",
-  "trigger_id": "1798725039264",
+  "action": "plan",
+  "trigger_id": "1798725602454",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -89,31 +89,7 @@
                 }
               ]
             }
-          ],
-          "code": {
-            "files": {
-              "AutoScaling-group.tf": "7c9c4dbc3a17e5ddee239b6e98db6cf657e90523fe6143cfe3749f6446f1d4ba",
-              "backend.tf": "74e6e3e3a0f4deb721df289230d6c1987a8c557cae58b4f031b95f611b3a7ee4",
-              "cloudfront.tf": "9ffdb0051115d8bc2dd09909934e5c84240eb8119af9572af69a44cbf8e4c775",
-              "elb.tf": "54958909c84bbd44f3ac07870671ffbc7c80eb7f4444e87419938ed4023136e2",
-              "iam-policy.json": "f291b52d67361c44036597ef5bedc5d56b97cc9e4171353a09312f5080e1aefa",
-              "iam-policy.tf": "483de8063881c9647bc2ec9bbcfca06f84512564c59ea658bab702a6df9df046",
-              "iam-role.json": "26519a90bf851fef4199f328f090bf6f01b665abfce96ee38f477d3f6bfa621a",
-              "iam-role.tf": "921f8a6cf92134f9516540e82bcd55e89210ac227fce84cecc9867ddc010cf07",
-              "imports.tf": "7e82832425cc7f7a2f021298b3ff2af5fc5ec076ffca877db4a28cf57494af78",
-              "launch-template.tf": "3c84d8ff90a0f4e926c693ce5d53f5a6481532a35e072b3e04af55679533c0ef",
-              "provider.tf": "2672e0a902d9c3c38797aea03241aabd3d579cb6fa05506e1e8f406e2db004e0",
-              "rds.tf": "a38e02d740b4f5a20605ad23a954be830a0c1af426531f7eeaaca9621dcea40f",
-              "s3-bucket.tf": "18f8e544977009654bdb9d257f2da6f1f025307f9f4ddb4944c1fd4a6710b8d6",
-              "security-group.tf": "c9b906dfd0dd275af9b12fd4907c2316bd5a84051cc41c33a79274ee24e66144",
-              "sns.tf": "168921f423f9f7b6c638d3bd830cb589c583289d83421fc13c078e0154212ffd",
-              "sqs.tf": "d6201b2879b310637b15fb880bd10cf5801e13f82ce354ad34770cd968cacdc8",
-              "struct8_backend.tf": "84fcd4d36168d942542a1bc653328959216257026749fe8f1941f440f30765a0",
-              "variables.tf": "84921aed28c2a453e9013964268e709f132c520607b707357b131f85205de848",
-              "vpc.tf": "a333974c0a5fd37d36dd23aa80b9d85431b7f28cb1265dad496cdd293657e78c",
-              "waf.tf": "13d9cac6fcc32f2c7077ed0b278f06d18e9fcb1f4c080f052e7cf65450b9060a"
-            }
-          }
+          ]
         }
       ]
     }
