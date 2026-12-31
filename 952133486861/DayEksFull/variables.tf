@@ -36,7 +36,7 @@ variable "cluster_endpoint_public_access_cidrs" {
 variable "node_instance_type" {
   description = "Instance type of the managed node group (Graviton, arm64)."
   type        = string
-  default     = "t4g.medium"
+  default     = "t4g.large"
 }
 
 variable "db_instance_class" {

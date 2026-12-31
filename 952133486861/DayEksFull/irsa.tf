@@ -20,6 +20,23 @@ resource "aws_iam_policy" "app_s3" {
   policy      = data.aws_iam_policy_document.app_s3.json
 }
 
+# Access of the application to the orders table and its indexes.
+data "aws_iam_policy_document" "orders-access" {
+  statement {
+    sid     = "OrdersTable"
+    actions = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:Query"]
+    resources = [
+      aws_dynamodb_table.s8eks-dev-orders.arn,
+      "${aws_dynamodb_table.s8eks-dev-orders.arn}/index/*",
+    ]
+  }
+}
+
+resource "aws_iam_policy" "orders-access" {
+  name   = "${local.name}-orders-access"
+  policy = data.aws_iam_policy_document.orders-access.json
+}
+
 # IAM role assumed by the application's Kubernetes service account.
 module "app_irsa" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts"
@@ -36,7 +53,8 @@ module "app_irsa" {
   }
 
   policies = {
-    s3 = aws_iam_policy.app_s3.arn
+    s3     = aws_iam_policy.app_s3.arn
+    orders = aws_iam_policy.orders-access.arn
   }
 }
 

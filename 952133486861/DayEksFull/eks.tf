@@ -46,7 +46,7 @@ module "eks" {
       instance_types = [var.node_instance_type]
 
       min_size     = 2
-      max_size     = 3
+      max_size     = 4
       desired_size = 2
     }
   }
