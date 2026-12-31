@@ -14,6 +14,8 @@ module "eks" {
   # Creates the IAM OIDC provider that IRSA needs.
   enable_irsa = true
 
+  cloudwatch_log_group_retention_in_days = 30
+
   vpc_id     = module.vpc.vpc_id
   subnet_ids = module.vpc.private_subnets
 
@@ -46,7 +48,7 @@ module "eks" {
       instance_types = [var.node_instance_type]
 
       min_size     = 2
-      max_size     = 4
+      max_size     = 3
       desired_size = 2
     }
   }

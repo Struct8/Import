@@ -1,30 +1,8 @@
-# Access of the application to its bucket. A root-level policy on purpose:
-# not every resource of a modular project lives inside a module.
-data "aws_iam_policy_document" "app_s3" {
-  statement {
-    sid       = "ListBucket"
-    actions   = ["s3:ListBucket"]
-    resources = [module.app_bucket.s3_bucket_arn]
-  }
-
-  statement {
-    sid       = "ReadWriteObjects"
-    actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
-    resources = ["${module.app_bucket.s3_bucket_arn}/*"]
-  }
-}
-
-resource "aws_iam_policy" "app_s3" {
-  name        = "${local.name}-app-s3"
-  description = "Read and write access of the application to its bucket"
-  policy      = data.aws_iam_policy_document.app_s3.json
-}
-
 # Access of the application to the orders table and its indexes.
 data "aws_iam_policy_document" "orders-access" {
   statement {
     sid     = "OrdersTable"
-    actions = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:Query"]
+    actions = ["dynamodb:GetItem", "dynamodb:UpdateItem", "dynamodb:Query"]
     resources = [
       aws_dynamodb_table.s8eks-dev-orders.arn,
       "${aws_dynamodb_table.s8eks-dev-orders.arn}/index/*",
@@ -53,7 +31,6 @@ module "app_irsa" {
   }
 
   policies = {
-    s3     = aws_iam_policy.app_s3.arn
     orders = aws_iam_policy.orders-access.arn
   }
 }

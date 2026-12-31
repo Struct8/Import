@@ -44,7 +44,7 @@ module "rds" {
   vpc_security_group_ids = [module.rds_sg.id]
 
   multi_az                = false
-  backup_retention_period = 3
+  backup_retention_period = 2
   skip_final_snapshot     = true
   deletion_protection     = false
 }
