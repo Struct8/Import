@@ -58,6 +58,8 @@ module "eks" {
   cluster_endpoint_public_access           = true
   enable_cluster_creator_admin_permissions = true
 
+  cloudwatch_log_group_retention_in_days = 30
+
   cluster_addons = {
     aws-ebs-csi-driver = {
       service_account_role_arn = module.irsa-ebs-csi.iam_role_arn
@@ -79,7 +81,7 @@ module "eks" {
       instance_types = ["t3.small"]
 
       min_size     = 1
-      max_size     = 3
+      max_size     = 4
       desired_size = 2
     }
 
@@ -91,6 +93,19 @@ module "eks" {
       min_size     = 1
       max_size     = 2
       desired_size = 1
+    }
+
+    three = {
+      name = "node-group-3"
+
+      subnet_ids = [module.vpc.private_subnets[0]]
+
+      instance_types       = ["t3.large"]
+      force_update_version = false
+
+      min_size     = 1
+      max_size     = 3
+      desired_size = 2
     }
   }
 }
