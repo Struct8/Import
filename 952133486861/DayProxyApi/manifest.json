@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "code_import",
-  "trigger_id": "1798723544021",
+  "action": "apply",
+  "trigger_id": "1798723928862",
   "triggered_by": "assistant.Contato_Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Code import: DayProxyApi",
+      "stage_name": "Manual Trigger: DayProxyApi",
       "parallel_execution": false,
       "states": [
         {
@@ -89,7 +89,15 @@
                 }
               ]
             }
-          ]
+          ],
+          "code": {
+            "files": {
+              "main.tf": "0bd6a256649145620f2ed09e87301a623dd7431bf529838481d5946a42866b0b",
+              "outputs.tf": "427534b00c64cd54126eb0a3c24a24f8e69c164e90ed23d6c340b51154452135",
+              "struct8_backend.tf": "c207dd6ca0c884cb54422395b569621971543683980d7db1c1d1ba66a7471816",
+              "variables.tf": "644256f0a92314b901085bc5991379e729d0f16be27d6561a3f9c54b0d65153d"
+            }
+          }
         }
       ]
     }
