@@ -213,7 +213,7 @@ resource "aws_iam_role_policy" "lambda_policy" {
         Sid    = "CountVisits"
         Effect = "Allow"
         Action = [
-          "dynamodb:GetItem",
+          "dynamodb:PutItem",
           "dynamodb:UpdateItem"
         ]
         Resource = [
@@ -329,7 +329,7 @@ resource "aws_lambda_function" "hello_world" {
   architectures    = ["arm64"]
   source_code_hash = data.archive_file.lambda_zip.output_base64sha256
   memory_size      = 4096
-  timeout          = 10
+  timeout          = 20
   publish          = true
   publish_to       = "LATEST_PUBLISHED"
 
@@ -355,7 +355,7 @@ resource "aws_lambda_function" "hello_world" {
 # CloudWatch Log Group for Lambda function
 resource "aws_cloudwatch_log_group" "lambda_logs" {
   name              = "/aws/lambda/hello-world-managed-instances-tf"
-  retention_in_days = 7
+  retention_in_days = 3
 }
 
 # DynamoDB table for the visits
