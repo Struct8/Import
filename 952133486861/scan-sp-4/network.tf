@@ -454,3 +454,90 @@ resource "aws_api_gateway_usage_plan" "DiconarioLimits" {
     rate_limit  = 3
   }
 }
+
+resource "aws_cloudfront_distribution" "CFDistribution1" {
+  aliases             = ["dicionario.cloudman.pro"]
+  comment             = "CFDistribution1"
+  default_root_object = "index.html"
+  enabled             = true
+  http_version        = "http2"
+  price_class         = "PriceClass_All"
+  wait_for_deployment = true
+  default_cache_behavior {
+    cache_policy_id        = "658327ea-f89d-4fab-a63d-7e88639e58f6"
+    target_origin_id       = "S3-origin_dicionario-consterapia-dev"
+    allowed_methods        = ["GET", "HEAD"]
+    cached_methods         = ["GET", "HEAD"]
+    compress               = true
+    default_ttl            = 0
+    max_ttl                = 0
+    min_ttl                = 0
+    smooth_streaming       = false
+    viewer_protocol_policy = "redirect-to-https"
+    grpc_config {
+      enabled = false
+    }
+  }
+  ordered_cache_behavior {
+    cache_policy_id        = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"
+    target_origin_id       = "api-gateway-origin_Dicionario_/Dev"
+    allowed_methods        = ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]
+    cached_methods         = ["GET", "HEAD"]
+    compress               = true
+    default_ttl            = 0
+    max_ttl                = 0
+    min_ttl                = 0
+    path_pattern           = "/Dev/*"
+    smooth_streaming       = false
+    viewer_protocol_policy = "redirect-to-https"
+    grpc_config {
+      enabled = false
+    }
+  }
+  origin {
+    domain_name                 = "${aws_api_gateway_rest_api.Dicionario.id}.execute-api.${data.aws_region.current.region}.amazonaws.com"
+    origin_id                   = "api-gateway-origin_Dicionario_/Dev"
+    response_completion_timeout = 0
+    custom_origin_config {
+      http_port              = 80
+      https_port             = 443
+      origin_protocol_policy = "https-only"
+      origin_ssl_protocols   = ["TLSv1.2"]
+    }
+    origin_shield {
+      enabled              = true
+      origin_shield_region = "sa-east-1"
+    }
+  }
+  origin {
+    domain_name                 = aws_s3_bucket.dicionario-consterapia-dev.bucket_regional_domain_name
+    origin_id                   = "S3-origin_dicionario-consterapia-dev"
+    response_completion_timeout = 0
+    origin_shield {
+      enabled              = true
+      origin_shield_region = "sa-east-1"
+    }
+    s3_origin_config {
+      origin_access_identity = aws_cloudfront_origin_access_identity.E3HM85MICY6C8M.cloudfront_access_identity_path
+    }
+  }
+  restrictions {
+    geo_restriction {
+      restriction_type = "none"
+    }
+  }
+  tags = {
+    Name           = "CFDistribution1"
+    State          = "scan-sp-4"
+    Struct8Creator = "Contato Struct"
+  }
+  viewer_certificate {
+    acm_certificate_arn      = "arn:aws:acm:us-east-1:952133486861:certificate/c1fd6c73-8733-4939-b837-7133d2142f1b"
+    minimum_protocol_version = "TLSv1"
+    ssl_support_method       = "sni-only"
+  }
+}
+
+resource "aws_cloudfront_origin_access_identity" "E3HM85MICY6C8M" {
+  comment = "Origin_Access_Identity_CFDistribution1"
+}
