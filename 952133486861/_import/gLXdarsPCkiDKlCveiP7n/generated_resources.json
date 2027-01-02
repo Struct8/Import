@@ -1,0 +1,1388 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_cloudfront_distribution.CFDistribution1",
+          "mode": "managed",
+          "type": "aws_cloudfront_distribution",
+          "name": "CFDistribution1",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "aliases": [
+              "dicionario.cloudman.pro"
+            ],
+            "anycast_ip_list_id": "",
+            "arn": "arn:aws:cloudfront::952133486861:distribution/E2EKU7RY4MXHLV",
+            "cache_tag_config": [],
+            "caller_reference": "terraform-20240319200130433200000003",
+            "comment": "CFDistribution1",
+            "connection_function_association": [],
+            "continuous_deployment_policy_id": "",
+            "custom_error_response": [],
+            "default_cache_behavior": [
+              {
+                "allowed_methods": [
+                  "GET",
+                  "HEAD"
+                ],
+                "cache_policy_id": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+                "cached_methods": [
+                  "GET",
+                  "HEAD"
+                ],
+                "compress": true,
+                "default_ttl": 0,
+                "field_level_encryption_id": "",
+                "forwarded_values": [],
+                "function_association": [],
+                "grpc_config": [
+                  {
+                    "enabled": false
+                  }
+                ],
+                "lambda_function_association": [],
+                "max_ttl": 0,
+                "min_ttl": 0,
+                "origin_request_policy_id": "",
+                "realtime_log_config_arn": "",
+                "response_headers_policy_id": "",
+                "smooth_streaming": false,
+                "target_origin_id": "S3-origin_dicionario-consterapia-dev",
+                "trusted_key_groups": [],
+                "trusted_signers": [],
+                "viewer_protocol_policy": "redirect-to-https"
+              }
+            ],
+            "default_root_object": "index.html",
+            "domain_name": "d13bnjc1kgqxac.cloudfront.net",
+            "enabled": true,
+            "etag": "E1KR92Z69YTBVO",
+            "hosted_zone_id": "Z2FDTNDATAQYW2",
+            "http_version": "http2",
+            "id": "E2EKU7RY4MXHLV",
+            "in_progress_validation_batches": 0,
+            "is_ipv6_enabled": false,
+            "last_modified_time": "2024-03-19 20:01:09.158 +0000 UTC",
+            "logging_config": [],
+            "logging_v1_enabled": false,
+            "ordered_cache_behavior": [
+              {
+                "allowed_methods": [
+                  "DELETE",
+                  "GET",
+                  "HEAD",
+                  "OPTIONS",
+                  "PATCH",
+                  "POST",
+                  "PUT"
+                ],
+                "cache_policy_id": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",
+                "cached_methods": [
+                  "GET",
+                  "HEAD"
+                ],
+                "compress": true,
+                "default_ttl": 0,
+                "field_level_encryption_id": "",
+                "forwarded_values": [],
+                "function_association": [],
+                "grpc_config": [
+                  {
+                    "enabled": false
+                  }
+                ],
+                "lambda_function_association": [],
+                "max_ttl": 0,
+                "min_ttl": 0,
+                "origin_request_policy_id": "",
+                "path_pattern": "/Dev/*",
+                "realtime_log_config_arn": "",
+                "response_headers_policy_id": "",
+                "smooth_streaming": false,
+                "target_origin_id": "api-gateway-origin_Dicionario_/Dev",
+                "trusted_key_groups": [],
+                "trusted_signers": [],
+                "viewer_protocol_policy": "redirect-to-https"
+              }
+            ],
+            "origin": [
+              {
+                "connection_attempts": 3,
+                "connection_timeout": 10,
+                "custom_header": [],
+                "custom_origin_config": [
+                  {
+                    "http_port": 80,
+                    "https_port": 443,
+                    "ip_address_type": "",
+                    "origin_keepalive_timeout": 5,
+                    "origin_mtls_config": [],
+                    "origin_protocol_policy": "https-only",
+                    "origin_read_timeout": 30,
+                    "origin_ssl_protocols": [
+                      "TLSv1.2"
+                    ]
+                  }
+                ],
+                "domain_name": "e9oss7par1.execute-api.sa-east-1.amazonaws.com",
+                "origin_access_control_id": "",
+                "origin_id": "api-gateway-origin_Dicionario_/Dev",
+                "origin_path": "",
+                "origin_shield": [
+                  {
+                    "enabled": true,
+                    "origin_shield_region": "sa-east-1"
+                  }
+                ],
+                "response_completion_timeout": 0,
+                "s3_origin_config": [],
+                "vpc_origin_config": []
+              },
+              {
+                "connection_attempts": 3,
+                "connection_timeout": 10,
+                "custom_header": [],
+                "custom_origin_config": [],
+                "domain_name": "dicionario-consterapia-dev.s3.sa-east-1.amazonaws.com",
+                "origin_access_control_id": "",
+                "origin_id": "S3-origin_dicionario-consterapia-dev",
+                "origin_path": "",
+                "origin_shield": [
+                  {
+                    "enabled": true,
+                    "origin_shield_region": "sa-east-1"
+                  }
+                ],
+                "response_completion_timeout": 0,
+                "s3_origin_config": [
+                  {
+                    "origin_access_identity": "origin-access-identity/cloudfront/E3HM85MICY6C8M"
+                  }
+                ],
+                "vpc_origin_config": []
+              }
+            ],
+            "origin_group": [],
+            "price_class": "PriceClass_All",
+            "restrictions": [
+              {
+                "geo_restriction": [
+                  {
+                    "locations": [],
+                    "restriction_type": "none"
+                  }
+                ]
+              }
+            ],
+            "retain_on_delete": false,
+            "staging": false,
+            "status": "Deployed",
+            "tags": {
+              "Name": "CFDistribution1"
+            },
+            "tags_all": {
+              "Name": "CFDistribution1"
+            },
+            "trusted_key_groups": [
+              {
+                "enabled": false,
+                "items": []
+              }
+            ],
+            "trusted_signers": [
+              {
+                "enabled": false,
+                "items": []
+              }
+            ],
+            "viewer_certificate": [
+              {
+                "acm_certificate_arn": "arn:aws:acm:us-east-1:952133486861:certificate/c1fd6c73-8733-4939-b837-7133d2142f1b",
+                "cloudfront_default_certificate": false,
+                "iam_certificate_id": "",
+                "minimum_protocol_version": "TLSv1",
+                "ssl_support_method": "sni-only"
+              }
+            ],
+            "viewer_mtls_config": [],
+            "wait_for_deployment": true,
+            "web_acl_id": ""
+          },
+          "sensitive_values": {
+            "aliases": [
+              false
+            ],
+            "cache_tag_config": [],
+            "connection_function_association": [],
+            "custom_error_response": [],
+            "default_cache_behavior": [
+              {
+                "allowed_methods": [
+                  false,
+                  false
+                ],
+                "cached_methods": [
+                  false,
+                  false
+                ],
+                "forwarded_values": [],
+                "function_association": [],
+                "grpc_config": [
+                  {}
+                ],
+                "lambda_function_association": [],
+                "trusted_key_groups": [],
+                "trusted_signers": []
+              }
+            ],
+            "logging_config": [],
+            "ordered_cache_behavior": [
+              {
+                "allowed_methods": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "cached_methods": [
+                  false,
+                  false
+                ],
+                "forwarded_values": [],
+                "function_association": [],
+                "grpc_config": [
+                  {}
+                ],
+                "lambda_function_association": [],
+                "trusted_key_groups": [],
+                "trusted_signers": []
+              }
+            ],
+            "origin": [
+              {
+                "custom_header": [],
+                "custom_origin_config": [
+                  {
+                    "origin_mtls_config": [],
+                    "origin_ssl_protocols": [
+                      false
+                    ]
+                  }
+                ],
+                "origin_shield": [
+                  {}
+                ],
+                "s3_origin_config": [],
+                "vpc_origin_config": []
+              },
+              {
+                "custom_header": [],
+                "custom_origin_config": [],
+                "origin_shield": [
+                  {}
+                ],
+                "s3_origin_config": [
+                  {}
+                ],
+                "vpc_origin_config": []
+              }
+            ],
+            "origin_group": [],
+            "restrictions": [
+              {
+                "geo_restriction": [
+                  {
+                    "locations": []
+                  }
+                ]
+              }
+            ],
+            "tags": {},
+            "tags_all": {},
+            "trusted_key_groups": [
+              {
+                "items": []
+              }
+            ],
+            "trusted_signers": [
+              {
+                "items": []
+              }
+            ],
+            "viewer_certificate": [
+              {}
+            ],
+            "viewer_mtls_config": []
+          }
+        },
+        {
+          "address": "aws_cloudfront_origin_access_identity.E3HM85MICY6C8M",
+          "mode": "managed",
+          "type": "aws_cloudfront_origin_access_identity",
+          "name": "E3HM85MICY6C8M",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:cloudfront::952133486861:origin-access-identity/E3HM85MICY6C8M",
+            "caller_reference": "terraform-20240319200128032800000001",
+            "cloudfront_access_identity_path": "origin-access-identity/cloudfront/E3HM85MICY6C8M",
+            "comment": "Origin_Access_Identity_CFDistribution1",
+            "etag": "E12GK4YTHOQORB",
+            "iam_arn": "arn:aws:iam::cloudfront:user/CloudFront Origin Access Identity E3HM85MICY6C8M",
+            "id": "E3HM85MICY6C8M",
+            "s3_canonical_user_id": "6d0cbefec9071c21f7c6794d6dfd6671220440c1e64b6950be5923c571f7d04d2b10215122130f820826ac1dc33e423b"
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_cloudfront_distribution.CFDistribution1",
+      "mode": "managed",
+      "type": "aws_cloudfront_distribution",
+      "name": "CFDistribution1",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "aliases": [
+            "dicionario.cloudman.pro"
+          ],
+          "anycast_ip_list_id": "",
+          "arn": "arn:aws:cloudfront::952133486861:distribution/E2EKU7RY4MXHLV",
+          "cache_tag_config": [],
+          "caller_reference": "terraform-20240319200130433200000003",
+          "comment": "CFDistribution1",
+          "connection_function_association": [],
+          "continuous_deployment_policy_id": "",
+          "custom_error_response": [],
+          "default_cache_behavior": [
+            {
+              "allowed_methods": [
+                "GET",
+                "HEAD"
+              ],
+              "cache_policy_id": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+              "cached_methods": [
+                "GET",
+                "HEAD"
+              ],
+              "compress": true,
+              "default_ttl": 0,
+              "field_level_encryption_id": "",
+              "forwarded_values": [],
+              "function_association": [],
+              "grpc_config": [
+                {
+                  "enabled": false
+                }
+              ],
+              "lambda_function_association": [],
+              "max_ttl": 0,
+              "min_ttl": 0,
+              "origin_request_policy_id": "",
+              "realtime_log_config_arn": "",
+              "response_headers_policy_id": "",
+              "smooth_streaming": false,
+              "target_origin_id": "S3-origin_dicionario-consterapia-dev",
+              "trusted_key_groups": [],
+              "trusted_signers": [],
+              "viewer_protocol_policy": "redirect-to-https"
+            }
+          ],
+          "default_root_object": "index.html",
+          "domain_name": "d13bnjc1kgqxac.cloudfront.net",
+          "enabled": true,
+          "etag": "E1KR92Z69YTBVO",
+          "hosted_zone_id": "Z2FDTNDATAQYW2",
+          "http_version": "http2",
+          "id": "E2EKU7RY4MXHLV",
+          "in_progress_validation_batches": 0,
+          "is_ipv6_enabled": false,
+          "last_modified_time": "2024-03-19 20:01:09.158 +0000 UTC",
+          "logging_config": [],
+          "logging_v1_enabled": false,
+          "ordered_cache_behavior": [
+            {
+              "allowed_methods": [
+                "DELETE",
+                "GET",
+                "HEAD",
+                "OPTIONS",
+                "PATCH",
+                "POST",
+                "PUT"
+              ],
+              "cache_policy_id": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",
+              "cached_methods": [
+                "GET",
+                "HEAD"
+              ],
+              "compress": true,
+              "default_ttl": 0,
+              "field_level_encryption_id": "",
+              "forwarded_values": [],
+              "function_association": [],
+              "grpc_config": [
+                {
+                  "enabled": false
+                }
+              ],
+              "lambda_function_association": [],
+              "max_ttl": 0,
+              "min_ttl": 0,
+              "origin_request_policy_id": "",
+              "path_pattern": "/Dev/*",
+              "realtime_log_config_arn": "",
+              "response_headers_policy_id": "",
+              "smooth_streaming": false,
+              "target_origin_id": "api-gateway-origin_Dicionario_/Dev",
+              "trusted_key_groups": [],
+              "trusted_signers": [],
+              "viewer_protocol_policy": "redirect-to-https"
+            }
+          ],
+          "origin": [
+            {
+              "connection_attempts": 3,
+              "connection_timeout": 10,
+              "custom_header": [],
+              "custom_origin_config": [
+                {
+                  "http_port": 80,
+                  "https_port": 443,
+                  "ip_address_type": "",
+                  "origin_keepalive_timeout": 5,
+                  "origin_mtls_config": [],
+                  "origin_protocol_policy": "https-only",
+                  "origin_read_timeout": 30,
+                  "origin_ssl_protocols": [
+                    "TLSv1.2"
+                  ]
+                }
+              ],
+              "domain_name": "e9oss7par1.execute-api.sa-east-1.amazonaws.com",
+              "origin_access_control_id": "",
+              "origin_id": "api-gateway-origin_Dicionario_/Dev",
+              "origin_path": "",
+              "origin_shield": [
+                {
+                  "enabled": true,
+                  "origin_shield_region": "sa-east-1"
+                }
+              ],
+              "response_completion_timeout": 0,
+              "s3_origin_config": [],
+              "vpc_origin_config": []
+            },
+            {
+              "connection_attempts": 3,
+              "connection_timeout": 10,
+              "custom_header": [],
+              "custom_origin_config": [],
+              "domain_name": "dicionario-consterapia-dev.s3.sa-east-1.amazonaws.com",
+              "origin_access_control_id": "",
+              "origin_id": "S3-origin_dicionario-consterapia-dev",
+              "origin_path": "",
+              "origin_shield": [
+                {
+                  "enabled": true,
+                  "origin_shield_region": "sa-east-1"
+                }
+              ],
+              "response_completion_timeout": 0,
+              "s3_origin_config": [
+                {
+                  "origin_access_identity": "origin-access-identity/cloudfront/E3HM85MICY6C8M"
+                }
+              ],
+              "vpc_origin_config": []
+            }
+          ],
+          "origin_group": [],
+          "price_class": "PriceClass_All",
+          "restrictions": [
+            {
+              "geo_restriction": [
+                {
+                  "locations": [],
+                  "restriction_type": "none"
+                }
+              ]
+            }
+          ],
+          "retain_on_delete": false,
+          "staging": false,
+          "status": "Deployed",
+          "tags": {
+            "Name": "CFDistribution1"
+          },
+          "tags_all": {
+            "Name": "CFDistribution1"
+          },
+          "trusted_key_groups": [
+            {
+              "enabled": false,
+              "items": []
+            }
+          ],
+          "trusted_signers": [
+            {
+              "enabled": false,
+              "items": []
+            }
+          ],
+          "viewer_certificate": [
+            {
+              "acm_certificate_arn": "arn:aws:acm:us-east-1:952133486861:certificate/c1fd6c73-8733-4939-b837-7133d2142f1b",
+              "cloudfront_default_certificate": false,
+              "iam_certificate_id": "",
+              "minimum_protocol_version": "TLSv1",
+              "ssl_support_method": "sni-only"
+            }
+          ],
+          "viewer_mtls_config": [],
+          "wait_for_deployment": true,
+          "web_acl_id": ""
+        },
+        "after": {
+          "aliases": [
+            "dicionario.cloudman.pro"
+          ],
+          "anycast_ip_list_id": "",
+          "arn": "arn:aws:cloudfront::952133486861:distribution/E2EKU7RY4MXHLV",
+          "cache_tag_config": [],
+          "caller_reference": "terraform-20240319200130433200000003",
+          "comment": "CFDistribution1",
+          "connection_function_association": [],
+          "continuous_deployment_policy_id": "",
+          "custom_error_response": [],
+          "default_cache_behavior": [
+            {
+              "allowed_methods": [
+                "GET",
+                "HEAD"
+              ],
+              "cache_policy_id": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+              "cached_methods": [
+                "GET",
+                "HEAD"
+              ],
+              "compress": true,
+              "default_ttl": 0,
+              "field_level_encryption_id": "",
+              "forwarded_values": [],
+              "function_association": [],
+              "grpc_config": [
+                {
+                  "enabled": false
+                }
+              ],
+              "lambda_function_association": [],
+              "max_ttl": 0,
+              "min_ttl": 0,
+              "origin_request_policy_id": "",
+              "realtime_log_config_arn": "",
+              "response_headers_policy_id": "",
+              "smooth_streaming": false,
+              "target_origin_id": "S3-origin_dicionario-consterapia-dev",
+              "trusted_key_groups": [],
+              "trusted_signers": [],
+              "viewer_protocol_policy": "redirect-to-https"
+            }
+          ],
+          "default_root_object": "index.html",
+          "domain_name": "d13bnjc1kgqxac.cloudfront.net",
+          "enabled": true,
+          "etag": "E1KR92Z69YTBVO",
+          "hosted_zone_id": "Z2FDTNDATAQYW2",
+          "http_version": "http2",
+          "id": "E2EKU7RY4MXHLV",
+          "in_progress_validation_batches": 0,
+          "is_ipv6_enabled": false,
+          "last_modified_time": "2024-03-19 20:01:09.158 +0000 UTC",
+          "logging_config": [],
+          "logging_v1_enabled": false,
+          "ordered_cache_behavior": [
+            {
+              "allowed_methods": [
+                "DELETE",
+                "GET",
+                "HEAD",
+                "OPTIONS",
+                "PATCH",
+                "POST",
+                "PUT"
+              ],
+              "cache_policy_id": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",
+              "cached_methods": [
+                "GET",
+                "HEAD"
+              ],
+              "compress": true,
+              "default_ttl": 0,
+              "field_level_encryption_id": "",
+              "forwarded_values": [],
+              "function_association": [],
+              "grpc_config": [
+                {
+                  "enabled": false
+                }
+              ],
+              "lambda_function_association": [],
+              "max_ttl": 0,
+              "min_ttl": 0,
+              "origin_request_policy_id": "",
+              "path_pattern": "/Dev/*",
+              "realtime_log_config_arn": "",
+              "response_headers_policy_id": "",
+              "smooth_streaming": false,
+              "target_origin_id": "api-gateway-origin_Dicionario_/Dev",
+              "trusted_key_groups": [],
+              "trusted_signers": [],
+              "viewer_protocol_policy": "redirect-to-https"
+            }
+          ],
+          "origin": [
+            {
+              "connection_attempts": 3,
+              "connection_timeout": 10,
+              "custom_header": [],
+              "custom_origin_config": [
+                {
+                  "http_port": 80,
+                  "https_port": 443,
+                  "ip_address_type": "",
+                  "origin_keepalive_timeout": 5,
+                  "origin_mtls_config": [],
+                  "origin_protocol_policy": "https-only",
+                  "origin_read_timeout": 30,
+                  "origin_ssl_protocols": [
+                    "TLSv1.2"
+                  ]
+                }
+              ],
+              "domain_name": "e9oss7par1.execute-api.sa-east-1.amazonaws.com",
+              "origin_access_control_id": "",
+              "origin_id": "api-gateway-origin_Dicionario_/Dev",
+              "origin_path": "",
+              "origin_shield": [
+                {
+                  "enabled": true,
+                  "origin_shield_region": "sa-east-1"
+                }
+              ],
+              "response_completion_timeout": 0,
+              "s3_origin_config": [],
+              "vpc_origin_config": []
+            },
+            {
+              "connection_attempts": 3,
+              "connection_timeout": 10,
+              "custom_header": [],
+              "custom_origin_config": [],
+              "domain_name": "dicionario-consterapia-dev.s3.sa-east-1.amazonaws.com",
+              "origin_access_control_id": "",
+              "origin_id": "S3-origin_dicionario-consterapia-dev",
+              "origin_path": "",
+              "origin_shield": [
+                {
+                  "enabled": true,
+                  "origin_shield_region": "sa-east-1"
+                }
+              ],
+              "response_completion_timeout": 0,
+              "s3_origin_config": [
+                {
+                  "origin_access_identity": "origin-access-identity/cloudfront/E3HM85MICY6C8M"
+                }
+              ],
+              "vpc_origin_config": []
+            }
+          ],
+          "origin_group": [],
+          "price_class": "PriceClass_All",
+          "restrictions": [
+            {
+              "geo_restriction": [
+                {
+                  "locations": [],
+                  "restriction_type": "none"
+                }
+              ]
+            }
+          ],
+          "retain_on_delete": false,
+          "staging": false,
+          "status": "Deployed",
+          "tags": {
+            "Name": "CFDistribution1"
+          },
+          "tags_all": {
+            "Name": "CFDistribution1"
+          },
+          "trusted_key_groups": [
+            {
+              "enabled": false,
+              "items": []
+            }
+          ],
+          "trusted_signers": [
+            {
+              "enabled": false,
+              "items": []
+            }
+          ],
+          "viewer_certificate": [
+            {
+              "acm_certificate_arn": "arn:aws:acm:us-east-1:952133486861:certificate/c1fd6c73-8733-4939-b837-7133d2142f1b",
+              "cloudfront_default_certificate": false,
+              "iam_certificate_id": "",
+              "minimum_protocol_version": "TLSv1",
+              "ssl_support_method": "sni-only"
+            }
+          ],
+          "viewer_mtls_config": [],
+          "wait_for_deployment": true,
+          "web_acl_id": ""
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "aliases": [
+            false
+          ],
+          "cache_tag_config": [],
+          "connection_function_association": [],
+          "custom_error_response": [],
+          "default_cache_behavior": [
+            {
+              "allowed_methods": [
+                false,
+                false
+              ],
+              "cached_methods": [
+                false,
+                false
+              ],
+              "forwarded_values": [],
+              "function_association": [],
+              "grpc_config": [
+                {}
+              ],
+              "lambda_function_association": [],
+              "trusted_key_groups": [],
+              "trusted_signers": []
+            }
+          ],
+          "logging_config": [],
+          "ordered_cache_behavior": [
+            {
+              "allowed_methods": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "cached_methods": [
+                false,
+                false
+              ],
+              "forwarded_values": [],
+              "function_association": [],
+              "grpc_config": [
+                {}
+              ],
+              "lambda_function_association": [],
+              "trusted_key_groups": [],
+              "trusted_signers": []
+            }
+          ],
+          "origin": [
+            {
+              "custom_header": [],
+              "custom_origin_config": [
+                {
+                  "origin_mtls_config": [],
+                  "origin_ssl_protocols": [
+                    false
+                  ]
+                }
+              ],
+              "origin_shield": [
+                {}
+              ],
+              "s3_origin_config": [],
+              "vpc_origin_config": []
+            },
+            {
+              "custom_header": [],
+              "custom_origin_config": [],
+              "origin_shield": [
+                {}
+              ],
+              "s3_origin_config": [
+                {}
+              ],
+              "vpc_origin_config": []
+            }
+          ],
+          "origin_group": [],
+          "restrictions": [
+            {
+              "geo_restriction": [
+                {
+                  "locations": []
+                }
+              ]
+            }
+          ],
+          "tags": {},
+          "tags_all": {},
+          "trusted_key_groups": [
+            {
+              "items": []
+            }
+          ],
+          "trusted_signers": [
+            {
+              "items": []
+            }
+          ],
+          "viewer_certificate": [
+            {}
+          ],
+          "viewer_mtls_config": []
+        },
+        "after_sensitive": {
+          "aliases": [
+            false
+          ],
+          "cache_tag_config": [],
+          "connection_function_association": [],
+          "custom_error_response": [],
+          "default_cache_behavior": [
+            {
+              "allowed_methods": [
+                false,
+                false
+              ],
+              "cached_methods": [
+                false,
+                false
+              ],
+              "forwarded_values": [],
+              "function_association": [],
+              "grpc_config": [
+                {}
+              ],
+              "lambda_function_association": [],
+              "trusted_key_groups": [],
+              "trusted_signers": []
+            }
+          ],
+          "logging_config": [],
+          "ordered_cache_behavior": [
+            {
+              "allowed_methods": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "cached_methods": [
+                false,
+                false
+              ],
+              "forwarded_values": [],
+              "function_association": [],
+              "grpc_config": [
+                {}
+              ],
+              "lambda_function_association": [],
+              "trusted_key_groups": [],
+              "trusted_signers": []
+            }
+          ],
+          "origin": [
+            {
+              "custom_header": [],
+              "custom_origin_config": [
+                {
+                  "origin_mtls_config": [],
+                  "origin_ssl_protocols": [
+                    false
+                  ]
+                }
+              ],
+              "origin_shield": [
+                {}
+              ],
+              "s3_origin_config": [],
+              "vpc_origin_config": []
+            },
+            {
+              "custom_header": [],
+              "custom_origin_config": [],
+              "origin_shield": [
+                {}
+              ],
+              "s3_origin_config": [
+                {}
+              ],
+              "vpc_origin_config": []
+            }
+          ],
+          "origin_group": [],
+          "restrictions": [
+            {
+              "geo_restriction": [
+                {
+                  "locations": []
+                }
+              ]
+            }
+          ],
+          "tags": {},
+          "tags_all": {},
+          "trusted_key_groups": [
+            {
+              "items": []
+            }
+          ],
+          "trusted_signers": [
+            {
+              "items": []
+            }
+          ],
+          "viewer_certificate": [
+            {}
+          ],
+          "viewer_mtls_config": []
+        },
+        "importing": {
+          "id": "E2EKU7RY4MXHLV"
+        },
+        "generated_config": "resource \"aws_cloudfront_distribution\" \"CFDistribution1\" {\n  aliases                         = [\"dicionario.cloudman.pro\"]\n  anycast_ip_list_id              = null\n  comment                         = \"CFDistribution1\"\n  continuous_deployment_policy_id = null\n  default_root_object             = \"index.html\"\n  enabled                         = true\n  http_version                    = \"http2\"\n  is_ipv6_enabled                 = false\n  price_class                     = \"PriceClass_All\"\n  retain_on_delete                = false\n  staging                         = false\n  tags = {\n    Name = \"CFDistribution1\"\n  }\n  tags_all = {\n    Name = \"CFDistribution1\"\n  }\n  wait_for_deployment = true\n  web_acl_id          = null\n  default_cache_behavior {\n    allowed_methods            = [\"GET\", \"HEAD\"]\n    cache_policy_id            = \"658327ea-f89d-4fab-a63d-7e88639e58f6\"\n    cached_methods             = [\"GET\", \"HEAD\"]\n    compress                   = true\n    default_ttl                = 0\n    field_level_encryption_id  = null\n    max_ttl                    = 0\n    min_ttl                    = 0\n    origin_request_policy_id   = null\n    realtime_log_config_arn    = null\n    response_headers_policy_id = null\n    smooth_streaming           = false\n    target_origin_id           = \"S3-origin_dicionario-consterapia-dev\"\n    trusted_key_groups         = []\n    trusted_signers            = []\n    viewer_protocol_policy     = \"redirect-to-https\"\n    grpc_config {\n      enabled = false\n    }\n  }\n  ordered_cache_behavior {\n    allowed_methods            = [\"DELETE\", \"GET\", \"HEAD\", \"OPTIONS\", \"PATCH\", \"POST\", \"PUT\"]\n    cache_policy_id            = \"4135ea2d-6df8-44a3-9df3-4b5a84be39ad\"\n    cached_methods             = [\"GET\", \"HEAD\"]\n    compress                   = true\n    default_ttl                = 0\n    field_level_encryption_id  = null\n    max_ttl                    = 0\n    min_ttl                    = 0\n    origin_request_policy_id   = null\n    path_pattern               = \"/Dev/*\"\n    realtime_log_config_arn    = null\n    response_headers_policy_id = null\n    smooth_streaming           = false\n    target_origin_id           = \"api-gateway-origin_Dicionario_/Dev\"\n    trusted_key_groups         = []\n    trusted_signers            = []\n    viewer_protocol_policy     = \"redirect-to-https\"\n    grpc_config {\n      enabled = false\n    }\n  }\n  origin {\n    connection_attempts         = 3\n    connection_timeout          = 10\n    domain_name                 = \"e9oss7par1.execute-api.sa-east-1.amazonaws.com\"\n    origin_access_control_id    = null\n    origin_id                   = \"api-gateway-origin_Dicionario_/Dev\"\n    origin_path                 = null\n    response_completion_timeout = 0\n    custom_origin_config {\n      http_port                = 80\n      https_port               = 443\n      ip_address_type          = null\n      origin_keepalive_timeout = 5\n      origin_protocol_policy   = \"https-only\"\n      origin_read_timeout      = 30\n      origin_ssl_protocols     = [\"TLSv1.2\"]\n    }\n    origin_shield {\n      enabled              = true\n      origin_shield_region = \"sa-east-1\"\n    }\n  }\n  origin {\n    connection_attempts         = 3\n    connection_timeout          = 10\n    domain_name                 = \"dicionario-consterapia-dev.s3.sa-east-1.amazonaws.com\"\n    origin_access_control_id    = null\n    origin_id                   = \"S3-origin_dicionario-consterapia-dev\"\n    origin_path                 = null\n    response_completion_timeout = 0\n    origin_shield {\n      enabled              = true\n      origin_shield_region = \"sa-east-1\"\n    }\n    s3_origin_config {\n      origin_access_identity = \"origin-access-identity/cloudfront/E3HM85MICY6C8M\"\n    }\n  }\n  restrictions {\n    geo_restriction {\n      locations        = []\n      restriction_type = \"none\"\n    }\n  }\n  viewer_certificate {\n    acm_certificate_arn            = \"arn:aws:acm:us-east-1:952133486861:certificate/c1fd6c73-8733-4939-b837-7133d2142f1b\"\n    cloudfront_default_certificate = false\n    iam_certificate_id             = null\n    minimum_protocol_version       = \"TLSv1\"\n    ssl_support_method             = \"sni-only\"\n  }\n}"
+      }
+    },
+    {
+      "address": "aws_cloudfront_origin_access_identity.E3HM85MICY6C8M",
+      "mode": "managed",
+      "type": "aws_cloudfront_origin_access_identity",
+      "name": "E3HM85MICY6C8M",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:cloudfront::952133486861:origin-access-identity/E3HM85MICY6C8M",
+          "caller_reference": "terraform-20240319200128032800000001",
+          "cloudfront_access_identity_path": "origin-access-identity/cloudfront/E3HM85MICY6C8M",
+          "comment": "Origin_Access_Identity_CFDistribution1",
+          "etag": "E12GK4YTHOQORB",
+          "iam_arn": "arn:aws:iam::cloudfront:user/CloudFront Origin Access Identity E3HM85MICY6C8M",
+          "id": "E3HM85MICY6C8M",
+          "s3_canonical_user_id": "6d0cbefec9071c21f7c6794d6dfd6671220440c1e64b6950be5923c571f7d04d2b10215122130f820826ac1dc33e423b"
+        },
+        "after": {
+          "arn": "arn:aws:cloudfront::952133486861:origin-access-identity/E3HM85MICY6C8M",
+          "caller_reference": "terraform-20240319200128032800000001",
+          "cloudfront_access_identity_path": "origin-access-identity/cloudfront/E3HM85MICY6C8M",
+          "comment": "Origin_Access_Identity_CFDistribution1",
+          "etag": "E12GK4YTHOQORB",
+          "iam_arn": "arn:aws:iam::cloudfront:user/CloudFront Origin Access Identity E3HM85MICY6C8M",
+          "id": "E3HM85MICY6C8M",
+          "s3_canonical_user_id": "6d0cbefec9071c21f7c6794d6dfd6671220440c1e64b6950be5923c571f7d04d2b10215122130f820826ac1dc33e423b"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "importing": {
+          "id": "E3HM85MICY6C8M"
+        },
+        "generated_config": "resource \"aws_cloudfront_origin_access_identity\" \"E3HM85MICY6C8M\" {\n  comment = \"Origin_Access_Identity_CFDistribution1\"\n}"
+      }
+    }
+  ],
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.5.7",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_cloudfront_distribution.CFDistribution1",
+            "mode": "managed",
+            "type": "aws_cloudfront_distribution",
+            "name": "CFDistribution1",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 1,
+            "values": {
+              "aliases": [
+                "dicionario.cloudman.pro"
+              ],
+              "anycast_ip_list_id": "",
+              "arn": "arn:aws:cloudfront::952133486861:distribution/E2EKU7RY4MXHLV",
+              "cache_tag_config": [],
+              "caller_reference": "terraform-20240319200130433200000003",
+              "comment": "CFDistribution1",
+              "connection_function_association": [],
+              "continuous_deployment_policy_id": "",
+              "custom_error_response": [],
+              "default_cache_behavior": [
+                {
+                  "allowed_methods": [
+                    "GET",
+                    "HEAD"
+                  ],
+                  "cache_policy_id": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+                  "cached_methods": [
+                    "GET",
+                    "HEAD"
+                  ],
+                  "compress": true,
+                  "default_ttl": 0,
+                  "field_level_encryption_id": "",
+                  "forwarded_values": [],
+                  "function_association": [],
+                  "grpc_config": [
+                    {
+                      "enabled": false
+                    }
+                  ],
+                  "lambda_function_association": [],
+                  "max_ttl": 0,
+                  "min_ttl": 0,
+                  "origin_request_policy_id": "",
+                  "realtime_log_config_arn": "",
+                  "response_headers_policy_id": "",
+                  "smooth_streaming": false,
+                  "target_origin_id": "S3-origin_dicionario-consterapia-dev",
+                  "trusted_key_groups": [],
+                  "trusted_signers": [],
+                  "viewer_protocol_policy": "redirect-to-https"
+                }
+              ],
+              "default_root_object": "index.html",
+              "domain_name": "d13bnjc1kgqxac.cloudfront.net",
+              "enabled": true,
+              "etag": "E1KR92Z69YTBVO",
+              "hosted_zone_id": "Z2FDTNDATAQYW2",
+              "http_version": "http2",
+              "id": "E2EKU7RY4MXHLV",
+              "in_progress_validation_batches": 0,
+              "is_ipv6_enabled": false,
+              "last_modified_time": "2024-03-19 20:01:09.158 +0000 UTC",
+              "logging_config": [],
+              "logging_v1_enabled": false,
+              "ordered_cache_behavior": [
+                {
+                  "allowed_methods": [
+                    "DELETE",
+                    "GET",
+                    "HEAD",
+                    "OPTIONS",
+                    "PATCH",
+                    "POST",
+                    "PUT"
+                  ],
+                  "cache_policy_id": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",
+                  "cached_methods": [
+                    "GET",
+                    "HEAD"
+                  ],
+                  "compress": true,
+                  "default_ttl": 0,
+                  "field_level_encryption_id": "",
+                  "forwarded_values": [],
+                  "function_association": [],
+                  "grpc_config": [
+                    {
+                      "enabled": false
+                    }
+                  ],
+                  "lambda_function_association": [],
+                  "max_ttl": 0,
+                  "min_ttl": 0,
+                  "origin_request_policy_id": "",
+                  "path_pattern": "/Dev/*",
+                  "realtime_log_config_arn": "",
+                  "response_headers_policy_id": "",
+                  "smooth_streaming": false,
+                  "target_origin_id": "api-gateway-origin_Dicionario_/Dev",
+                  "trusted_key_groups": [],
+                  "trusted_signers": [],
+                  "viewer_protocol_policy": "redirect-to-https"
+                }
+              ],
+              "origin": [
+                {
+                  "connection_attempts": 3,
+                  "connection_timeout": 10,
+                  "custom_header": [],
+                  "custom_origin_config": [
+                    {
+                      "http_port": 80,
+                      "https_port": 443,
+                      "ip_address_type": "",
+                      "origin_keepalive_timeout": 5,
+                      "origin_mtls_config": [],
+                      "origin_protocol_policy": "https-only",
+                      "origin_read_timeout": 30,
+                      "origin_ssl_protocols": [
+                        "TLSv1.2"
+                      ]
+                    }
+                  ],
+                  "domain_name": "e9oss7par1.execute-api.sa-east-1.amazonaws.com",
+                  "origin_access_control_id": "",
+                  "origin_id": "api-gateway-origin_Dicionario_/Dev",
+                  "origin_path": "",
+                  "origin_shield": [
+                    {
+                      "enabled": true,
+                      "origin_shield_region": "sa-east-1"
+                    }
+                  ],
+                  "response_completion_timeout": 0,
+                  "s3_origin_config": [],
+                  "vpc_origin_config": []
+                },
+                {
+                  "connection_attempts": 3,
+                  "connection_timeout": 10,
+                  "custom_header": [],
+                  "custom_origin_config": [],
+                  "domain_name": "dicionario-consterapia-dev.s3.sa-east-1.amazonaws.com",
+                  "origin_access_control_id": "",
+                  "origin_id": "S3-origin_dicionario-consterapia-dev",
+                  "origin_path": "",
+                  "origin_shield": [
+                    {
+                      "enabled": true,
+                      "origin_shield_region": "sa-east-1"
+                    }
+                  ],
+                  "response_completion_timeout": 0,
+                  "s3_origin_config": [
+                    {
+                      "origin_access_identity": "origin-access-identity/cloudfront/E3HM85MICY6C8M"
+                    }
+                  ],
+                  "vpc_origin_config": []
+                }
+              ],
+              "origin_group": [],
+              "price_class": "PriceClass_All",
+              "restrictions": [
+                {
+                  "geo_restriction": [
+                    {
+                      "locations": [],
+                      "restriction_type": "none"
+                    }
+                  ]
+                }
+              ],
+              "retain_on_delete": false,
+              "staging": false,
+              "status": "Deployed",
+              "tags": {
+                "Name": "CFDistribution1"
+              },
+              "tags_all": {
+                "Name": "CFDistribution1"
+              },
+              "trusted_key_groups": [
+                {
+                  "enabled": false,
+                  "items": []
+                }
+              ],
+              "trusted_signers": [
+                {
+                  "enabled": false,
+                  "items": []
+                }
+              ],
+              "viewer_certificate": [
+                {
+                  "acm_certificate_arn": "arn:aws:acm:us-east-1:952133486861:certificate/c1fd6c73-8733-4939-b837-7133d2142f1b",
+                  "cloudfront_default_certificate": false,
+                  "iam_certificate_id": "",
+                  "minimum_protocol_version": "TLSv1",
+                  "ssl_support_method": "sni-only"
+                }
+              ],
+              "viewer_mtls_config": [],
+              "wait_for_deployment": true,
+              "web_acl_id": ""
+            },
+            "sensitive_values": {
+              "aliases": [
+                false
+              ],
+              "cache_tag_config": [],
+              "connection_function_association": [],
+              "custom_error_response": [],
+              "default_cache_behavior": [
+                {
+                  "allowed_methods": [
+                    false,
+                    false
+                  ],
+                  "cached_methods": [
+                    false,
+                    false
+                  ],
+                  "forwarded_values": [],
+                  "function_association": [],
+                  "grpc_config": [
+                    {}
+                  ],
+                  "lambda_function_association": [],
+                  "trusted_key_groups": [],
+                  "trusted_signers": []
+                }
+              ],
+              "logging_config": [],
+              "ordered_cache_behavior": [
+                {
+                  "allowed_methods": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+                  ],
+                  "cached_methods": [
+                    false,
+                    false
+                  ],
+                  "forwarded_values": [],
+                  "function_association": [],
+                  "grpc_config": [
+                    {}
+                  ],
+                  "lambda_function_association": [],
+                  "trusted_key_groups": [],
+                  "trusted_signers": []
+                }
+              ],
+              "origin": [
+                {
+                  "custom_header": [],
+                  "custom_origin_config": [
+                    {
+                      "origin_mtls_config": [],
+                      "origin_ssl_protocols": [
+                        false
+                      ]
+                    }
+                  ],
+                  "origin_shield": [
+                    {}
+                  ],
+                  "s3_origin_config": [],
+                  "vpc_origin_config": []
+                },
+                {
+                  "custom_header": [],
+                  "custom_origin_config": [],
+                  "origin_shield": [
+                    {}
+                  ],
+                  "s3_origin_config": [
+                    {}
+                  ],
+                  "vpc_origin_config": []
+                }
+              ],
+              "origin_group": [],
+              "restrictions": [
+                {
+                  "geo_restriction": [
+                    {
+                      "locations": []
+                    }
+                  ]
+                }
+              ],
+              "tags": {},
+              "tags_all": {},
+              "trusted_key_groups": [
+                {
+                  "items": []
+                }
+              ],
+              "trusted_signers": [
+                {
+                  "items": []
+                }
+              ],
+              "viewer_certificate": [
+                {}
+              ],
+              "viewer_mtls_config": []
+            }
+          },
+          {
+            "address": "aws_cloudfront_origin_access_identity.E3HM85MICY6C8M",
+            "mode": "managed",
+            "type": "aws_cloudfront_origin_access_identity",
+            "name": "E3HM85MICY6C8M",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "arn": "arn:aws:cloudfront::952133486861:origin-access-identity/E3HM85MICY6C8M",
+              "caller_reference": "terraform-20240319200128032800000001",
+              "cloudfront_access_identity_path": "origin-access-identity/cloudfront/E3HM85MICY6C8M",
+              "comment": "Origin_Access_Identity_CFDistribution1",
+              "etag": "E12GK4YTHOQORB",
+              "iam_arn": "arn:aws:iam::cloudfront:user/CloudFront Origin Access Identity E3HM85MICY6C8M",
+              "id": "E3HM85MICY6C8M",
+              "s3_canonical_user_id": "6d0cbefec9071c21f7c6794d6dfd6671220440c1e64b6950be5923c571f7d04d2b10215122130f820826ac1dc33e423b"
+            },
+            "sensitive_values": {}
+          }
+        ]
+      }
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "constant_value": "sa-east-1"
+          }
+        }
+      }
+    },
+    "root_module": {}
+  },
+  "timestamp": "2027-01-02T15:50:45Z",
+  "redacted_attributes": []
+}
