@@ -1,6 +1,6 @@
 {
  "version": 1,
- "requestId": "e85fdb7e-5755-4702-8a48-09fb0a7f50bd",
+ "requestId": "c497780f-8953-4d3b-af76-401625e69b07",
  "region": "sa-east-1",
  "accountId": "952133486861",
  "scope": {
@@ -1097,14 +1097,6 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::ApiGateway::UsagePlan",
-   "importId": "4mtrk7",
-   "tags": {
-    "Name": "DiconarioLimits"
-   }
-  },
-  {
-   "arn": null,
    "cfnType": "AWS::ApiGateway::RestApi",
    "importId": "e9oss7par1",
    "tags": {
@@ -1123,6 +1115,34 @@
     "e9oss7par1|mx4yf2",
     "e9oss7par1|nkf1dj"
    ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::ApiGateway::UsagePlan",
+   "importId": "4mtrk7",
+   "tags": {
+    "Name": "DiconarioLimits"
+   }
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::AppConfig::DeploymentStrategy",
+   "importId": "AppConfig.AllAtOnce"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::AppConfig::DeploymentStrategy",
+   "importId": "AppConfig.Linear50PercentEvery30Seconds"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::AppConfig::DeploymentStrategy",
+   "importId": "AppConfig.Canary10Percent20Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::AppConfig::DeploymentStrategy",
+   "importId": "AppConfig.Linear20PercentEvery6Minutes"
   },
   {
    "arn": null,
@@ -1166,26 +1186,6 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::AppConfig::DeploymentStrategy",
-   "importId": "AppConfig.AllAtOnce"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::AppConfig::DeploymentStrategy",
-   "importId": "AppConfig.Linear50PercentEvery30Seconds"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::AppConfig::DeploymentStrategy",
-   "importId": "AppConfig.Canary10Percent20Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::AppConfig::DeploymentStrategy",
-   "importId": "AppConfig.Linear20PercentEvery6Minutes"
-  },
-  {
-   "arn": null,
    "cfnType": "AWS::BCM::Dashboard",
    "importId": "arn:aws:bcm-dashboards::952133486861:dashboard/managed-4dc5619130f2463687fc45e003e4b930",
    "listedArn": "arn:aws:bcm-dashboards::952133486861:dashboard/managed-4dc5619130f2463687fc45e003e4b930"
@@ -1221,11 +1221,86 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::CE::AnomalyMonitor",
-   "importId": "arn:aws:ce::952133486861:anomalymonitor/18357128-7553-492f-b36b-a6462eece0b3",
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
    "referencedBy": [
-    "arn:aws:ce::952133486861:anomalysubscription/09369908-6662-4f6f-a7e3-9ec4be04c376"
+    "E1RETM7Y38GM7O",
+    "E2EKU7RY4MXHLV",
+    "ETCQY1FCKM0H2"
    ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",
+   "referencedBy": [
+    "E2EKU7RY4MXHLV"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "b2884449-e4de-46a7-ac36-70bc7f1ddd6d"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "08627262-05a9-4f76-9ded-b50ca2e3a84f"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "2e54312d-136d-493c-8eb9-b001f22f67d2"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "a6bad946-36c3-4c33-aa98-362c74a7fb13"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "17322e93-4707-445a-93bc-6c8c16621822"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "4d1d2f1d-3a71-49ad-9e08-7ea5d843a556"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "1b1c9610-973a-4fb9-9932-a6c274840887"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "7e5fad67-ee98-4ad0-b05a-394999eefc1a"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "4c02794c-7c81-4ba1-8b5d-e05fb0f95ed8"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "1c6db51a-a33f-469a-8245-dae26771f530"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "766eb028-1aff-4eb2-a5a4-2674e1538f26"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "83da9c7e-98b4-4e11-a168-04f0df8e2c65"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::CachePolicy",
+   "importId": "4cc15a8a-d715-48a4-82b8-cc0b614638fe"
   },
   {
    "arn": null,
@@ -1329,89 +1404,6 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
-   "referencedBy": [
-    "E1RETM7Y38GM7O",
-    "E2EKU7RY4MXHLV",
-    "ETCQY1FCKM0H2"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",
-   "referencedBy": [
-    "E2EKU7RY4MXHLV"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "b2884449-e4de-46a7-ac36-70bc7f1ddd6d"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "08627262-05a9-4f76-9ded-b50ca2e3a84f"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "2e54312d-136d-493c-8eb9-b001f22f67d2"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "a6bad946-36c3-4c33-aa98-362c74a7fb13"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "17322e93-4707-445a-93bc-6c8c16621822"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "4d1d2f1d-3a71-49ad-9e08-7ea5d843a556"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "1b1c9610-973a-4fb9-9932-a6c274840887"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "7e5fad67-ee98-4ad0-b05a-394999eefc1a"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "4c02794c-7c81-4ba1-8b5d-e05fb0f95ed8"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "1c6db51a-a33f-469a-8245-dae26771f530"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "766eb028-1aff-4eb2-a5a4-2674e1538f26"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "83da9c7e-98b4-4e11-a168-04f0df8e2c65"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::CachePolicy",
-   "importId": "4cc15a8a-d715-48a4-82b8-cc0b614638fe"
-  },
-  {
-   "arn": null,
    "cfnType": "AWS::CloudFront::Distribution",
    "importId": "E2EKU7RY4MXHLV",
    "tags": {
@@ -1467,6 +1459,62 @@
    "cfnType": "AWS::CloudFront::KeyValueStore",
    "importId": "Count",
    "listedArn": "arn:aws:cloudfront::952133486861:key-value-store/e4779bde-e272-4179-9ee8-3bccbe5d5ff1"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::OriginAccessControl",
+   "importId": "E9JKA5MDRSH65"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::OriginAccessControl",
+   "importId": "EF7Y33FHZ71KH",
+   "referencedBy": [
+    "E1RETM7Y38GM7O"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
+   "importId": "acba4595-bd28-49b8-b9fe-13317c0390fa"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
+   "importId": "216adef6-5c7f-47e4-b989-5492eafa07d3"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
+   "importId": "88a5eaf4-2fd4-4709-b370-b4c650ea3fcf",
+   "referencedBy": [
+    "E1RETM7Y38GM7O"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
+   "importId": "59781a5b-3903-41f3-afcb-af62929ccde1"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
+   "importId": "775133bc-15f2-49f9-abea-afb2e0bf67d2"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
+   "importId": "33f36d7e-f396-46d9-90e0-52428a34d9dc"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
+   "importId": "b689b0a8-53d0-40ab-baf2-68738e2966ac"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
+   "importId": "bf0718e1-ba1e-49d1-88b1-f726733018ae"
   },
   {
    "arn": null,
@@ -1529,19 +1577,6 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::CloudFront::OriginAccessControl",
-   "importId": "E9JKA5MDRSH65"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::OriginAccessControl",
-   "importId": "EF7Y33FHZ71KH",
-   "referencedBy": [
-    "E1RETM7Y38GM7O"
-   ]
-  },
-  {
-   "arn": null,
    "cfnType": "AWS::CloudWatch::Alarm",
    "importId": "TargetTracking-table/DicionarioDB-AlarmHigh-1571a047-7981-4813-9ee6-3db6601ff6a7",
    "listedArn": "arn:aws:cloudwatch:sa-east-1:952133486861:alarm:TargetTracking-table/DicionarioDB-AlarmHigh-1571a047-7981-4813-9ee6-3db6601ff6a7",
@@ -1598,14 +1633,94 @@
   },
   {
    "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.LambdaCanary10Percent30Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.OneAtATime"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.LambdaCanary10Percent10Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.AllAtOnce"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.LambdaLinear10PercentEvery10Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.LambdaCanary10Percent15Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.ECSCanary10Percent15Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.ECSLinear10PercentEvery1Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.ECSLinear10PercentEvery3Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.ECSCanary10Percent5Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.LambdaAllAtOnce"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.LambdaLinear10PercentEvery2Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.LambdaLinear10PercentEvery3Minutes"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.LambdaLinear10PercentEvery1Minute"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.ECSAllAtOnce"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.HalfAtATime"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
+   "importId": "CodeDeployDefault.LambdaCanary10Percent5Minutes"
+  },
+  {
+   "arn": null,
    "cfnType": "AWS::CodeConnections::Connection",
-   "importId": "arn:aws:codeconnections:us-east-1:952133486861:connection/864e7aa3-4d5a-4141-936f-92ae247220e3",
-   "tags": {
-    "app": "struct8",
-    "Struct8Creator": "Struc8",
-    "State": "gitops-engine-codebuild-connection",
-    "Name": "struct8-engine-github"
-   }
+   "importId": "arn:aws:codestar-connections:us-east-1:952133486861:connection/2df77f81-6600-461a-aba4-1154d92cf382",
+   "nameHint": "CloudMan_us-east-1"
   },
   {
    "arn": null,
@@ -1619,8 +1734,13 @@
   {
    "arn": null,
    "cfnType": "AWS::CodeConnections::Connection",
-   "importId": "arn:aws:codestar-connections:us-east-2:952133486861:connection/0a9b0e4a-1909-4631-b7b0-dbe4539a9eca",
-   "nameHint": "CloudMan_us-east-2"
+   "importId": "arn:aws:codeconnections:us-east-1:952133486861:connection/864e7aa3-4d5a-4141-936f-92ae247220e3",
+   "tags": {
+    "app": "struct8",
+    "Struct8Creator": "Struc8",
+    "State": "gitops-engine-codebuild-connection",
+    "Name": "struct8-engine-github"
+   }
   },
   {
    "arn": null,
@@ -1634,6 +1754,12 @@
   {
    "arn": null,
    "cfnType": "AWS::CodeConnections::Connection",
+   "importId": "arn:aws:codestar-connections:us-east-2:952133486861:connection/0a9b0e4a-1909-4631-b7b0-dbe4539a9eca",
+   "nameHint": "CloudMan_us-east-2"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CodeConnections::Connection",
    "importId": "arn:aws:codestar-connections:us-east-1:952133486861:connection/8e0be192-8f0c-4b18-b974-e7479411a490",
    "tags": {
     "Name": "CloudManGitHubConnection"
@@ -1641,9 +1767,13 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::CodeConnections::Connection",
-   "importId": "arn:aws:codestar-connections:us-east-1:952133486861:connection/2df77f81-6600-461a-aba4-1154d92cf382",
-   "nameHint": "CloudMan_us-east-1"
+   "cfnType": "AWS::Cognito::UserPool",
+   "importId": "sa-east-1_C1xkqNffU",
+   "nameHint": "CogUPoolOIC",
+   "referencedBy": [
+    "ParameterSSM_CogUPoolOIC",
+    "sa-east-1_C1xkqNffU|48aku20nc64ijjltra2o9m9jb"
+   ]
   },
   {
    "arn": null,
@@ -1807,16 +1937,6 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::Cognito::UserPool",
-   "importId": "sa-east-1_C1xkqNffU",
-   "nameHint": "CogUPoolOIC",
-   "referencedBy": [
-    "ParameterSSM_CogUPoolOIC",
-    "sa-east-1_C1xkqNffU|48aku20nc64ijjltra2o9m9jb"
-   ]
-  },
-  {
-   "arn": null,
    "cfnType": "AWS::DynamoDB::Table",
    "importId": "DicionarioDB",
    "tags": {
@@ -1843,56 +1963,13 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::EC2::DHCPOptions",
-   "importId": "dopt-0d0ef800c89a8d256"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
-   "importId": "acba4595-bd28-49b8-b9fe-13317c0390fa"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
-   "importId": "216adef6-5c7f-47e4-b989-5492eafa07d3"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
-   "importId": "88a5eaf4-2fd4-4709-b370-b4c650ea3fcf",
-   "referencedBy": [
-    "E1RETM7Y38GM7O"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
-   "importId": "59781a5b-3903-41f3-afcb-af62929ccde1"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
-   "importId": "775133bc-15f2-49f9-abea-afb2e0bf67d2"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
-   "importId": "33f36d7e-f396-46d9-90e0-52428a34d9dc"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
-   "importId": "b689b0a8-53d0-40ab-baf2-68738e2966ac"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CloudFront::OriginRequestPolicy",
-   "importId": "bf0718e1-ba1e-49d1-88b1-f726733018ae"
-  },
-  {
-   "arn": null,
    "cfnType": "AWS::EC2::InternetGateway",
    "importId": "igw-0e168d9d3b19d2a43"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::EC2::DHCPOptions",
+   "importId": "dopt-0d0ef800c89a8d256"
   },
   {
    "arn": null,
@@ -1901,11 +1978,6 @@
    "referencedBy": [
     "vpc-0756d6e723c081f9d"
    ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::EC2::RouteTable",
-   "importId": "rtb-037cafb649c0e86c7"
   },
   {
    "arn": null,
@@ -2005,11 +2077,26 @@
   },
   {
    "arn": null,
+   "cfnType": "AWS::EC2::RouteTable",
+   "importId": "rtb-037cafb649c0e86c7"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::EC2::SecurityGroupEgress",
+   "importId": "sgr-0271129806c0176d1"
+  },
+  {
+   "arn": null,
    "cfnType": "AWS::EC2::SecurityGroup",
    "importId": "sg-0df8c9a3f3e24c948",
    "referencedBy": [
     "vpc-0756d6e723c081f9d"
    ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::EC2::SecurityGroupIngress",
+   "importId": "sgr-0796b29ad4469e7e5"
   },
   {
    "arn": null,
@@ -2025,16 +2112,6 @@
    "arn": null,
    "cfnType": "AWS::EC2::Subnet",
    "importId": "subnet-046cc4cdd56b2b0ab"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::EC2::SecurityGroupEgress",
-   "importId": "sgr-0271129806c0176d1"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::EC2::SubnetRouteTableAssociation",
-   "importId": "rtbassoc-086f83cae17a6a32a"
   },
   {
    "arn": null,
@@ -2062,21 +2139,18 @@
   },
   {
    "arn": null,
+   "cfnType": "AWS::EC2::SubnetRouteTableAssociation",
+   "importId": "rtbassoc-086f83cae17a6a32a"
+  },
+  {
+   "arn": null,
    "cfnType": "AWS::EC2::VPCDHCPOptionsAssociation",
    "importId": "dopt-0d0ef800c89a8d256|vpc-0756d6e723c081f9d"
   },
   {
    "arn": null,
-   "cfnType": "AWS::EC2::VPC",
-   "importId": "vpc-0756d6e723c081f9d",
-   "referencedBy": [
-    "acl-05d7da10decd66de2",
-    "rtb-037cafb649c0e86c7",
-    "sg-0df8c9a3f3e24c948",
-    "subnet-026e3496c0dcd288f",
-    "subnet-046cc4cdd56b2b0ab",
-    "subnet-04ef0c65627d9cc82"
-   ]
+   "cfnType": "AWS::EC2::VPCGatewayAttachment",
+   "importId": "IGW|vpc-0756d6e723c081f9d"
   },
   {
    "arn": null,
@@ -2092,11 +2166,6 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::EC2::VPCGatewayAttachment",
-   "importId": "IGW|vpc-0756d6e723c081f9d"
-  },
-  {
-   "arn": null,
    "cfnType": "AWS::ECS::CapacityProvider",
    "importId": "FARGATE"
   },
@@ -2104,6 +2173,30 @@
    "arn": null,
    "cfnType": "AWS::ECS::CapacityProvider",
    "importId": "FARGATE_SPOT"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::ElastiCache::User",
+   "importId": "default",
+   "listedArn": "arn:aws:elasticache:sa-east-1:952133486861:user:default"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::ElastiCache::User",
+   "importId": "default.iam-user",
+   "listedArn": "arn:aws:elasticache:sa-east-1:952133486861:user:default.iam-user"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::ElastiCache::UserGroup",
+   "importId": "default.iam-user-group",
+   "listedArn": "arn:aws:elasticache:sa-east-1:952133486861:usergroup:default.iam-user-group"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Events::EventBus",
+   "importId": "default",
+   "listedArn": "arn:aws:events:sa-east-1:952133486861:event-bus/default"
   },
   {
    "arn": null,
@@ -2209,77 +2302,6 @@
    "arn": null,
    "cfnType": "AWS::ElastiCache::ParameterGroup",
    "importId": "default.valkey9.cluster.on"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::ElastiCache::User",
-   "importId": "default",
-   "listedArn": "arn:aws:elasticache:sa-east-1:952133486861:user:default"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::ElastiCache::User",
-   "importId": "default.iam-user",
-   "listedArn": "arn:aws:elasticache:sa-east-1:952133486861:user:default.iam-user"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::ElastiCache::UserGroup",
-   "importId": "default.iam-user-group",
-   "listedArn": "arn:aws:elasticache:sa-east-1:952133486861:usergroup:default.iam-user-group"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Events::EventBus",
-   "importId": "default",
-   "listedArn": "arn:aws:events:sa-east-1:952133486861:event-bus/default"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::InstanceProfile",
-   "importId": "Instance_Profile_LaunchTemplate",
-   "listedArn": "arn:aws:iam::952133486861:instance-profile/Instance_Profile_LaunchTemplate",
-   "nameHint": "Instance_Profile_LaunchTemplate",
-   "tags": {
-    "Name": "Instance_Profile_LaunchTemplate"
-   }
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::InstanceProfile",
-   "importId": "profile_Instance4",
-   "listedArn": "arn:aws:iam::952133486861:instance-profile/profile_Instance4",
-   "nameHint": "profile_Instance4",
-   "tags": {
-    "CloudmanUser": "Ricardo",
-    "State": "State14",
-    "Name": "profile_Instance4"
-   }
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::User",
-   "importId": "ccci-busca-lab"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::User",
-   "importId": "CloudMan",
-   "referencedBy": [
-    "CodeBuild_DeployTerraformNew-dev",
-    "E13ODDD15I0EON",
-    "Lambda_CallBack-dev",
-    "Lambda_ExecTerraformNew-dev",
-    "Lambda_GitHubAuthServiceLambda-dev"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::User",
-   "importId": "User",
-   "referencedBy": [
-    "User_role"
-   ]
   },
   {
    "arn": null,
@@ -3077,6 +3099,53 @@
     "CreatedBy": "ExecTerraformLambda"
    },
    "nameHint": "DynamicRole-BackendStandAlone-cm-49ac05d5-dc93-4a"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::InstanceProfile",
+   "importId": "Instance_Profile_LaunchTemplate",
+   "listedArn": "arn:aws:iam::952133486861:instance-profile/Instance_Profile_LaunchTemplate",
+   "nameHint": "Instance_Profile_LaunchTemplate",
+   "tags": {
+    "Name": "Instance_Profile_LaunchTemplate"
+   }
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::InstanceProfile",
+   "importId": "profile_Instance4",
+   "listedArn": "arn:aws:iam::952133486861:instance-profile/profile_Instance4",
+   "nameHint": "profile_Instance4",
+   "tags": {
+    "CloudmanUser": "Ricardo",
+    "State": "State14",
+    "Name": "profile_Instance4"
+   }
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::User",
+   "importId": "ccci-busca-lab"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::User",
+   "importId": "CloudMan",
+   "referencedBy": [
+    "CodeBuild_DeployTerraformNew-dev",
+    "E13ODDD15I0EON",
+    "Lambda_CallBack-dev",
+    "Lambda_ExecTerraformNew-dev",
+    "Lambda_GitHubAuthServiceLambda-dev"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::User",
+   "importId": "User",
+   "referencedBy": [
+    "User_role"
+   ]
   },
   {
    "arn": null,
@@ -3944,323 +4013,6 @@
     "CreatedBy": "ExecTerraformLambda"
    },
    "nameHint": "PipelineExecRole-Pipeline-176d5f2e236a"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IoT::DomainConfiguration",
-   "importId": "iot:Data-ATS",
-   "listedArn": "arn:aws:iot:sa-east-1:952133486861:domainconfiguration/iot:Data-ATS",
-   "nameHint": "iot:Data-ATS"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IoT::DomainConfiguration",
-   "importId": "iot:CredentialProvider",
-   "listedArn": "arn:aws:iot:sa-east-1:952133486861:domainconfiguration/iot:CredentialProvider",
-   "nameHint": "iot:CredentialProvider"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/dynamodb",
-   "nameHint": "alias/aws/dynamodb"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/ebs",
-   "nameHint": "alias/aws/ebs"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/elasticfilesystem",
-   "nameHint": "alias/aws/elasticfilesystem"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/es",
-   "nameHint": "alias/aws/es"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/glue",
-   "nameHint": "alias/aws/glue"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/kinesisvideo",
-   "nameHint": "alias/aws/kinesisvideo"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/lambda",
-   "nameHint": "alias/aws/lambda"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/rds",
-   "nameHint": "alias/aws/rds"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/redshift",
-   "nameHint": "alias/aws/redshift"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/s3",
-   "nameHint": "alias/aws/s3"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/ssm",
-   "nameHint": "alias/aws/ssm"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Alias",
-   "importId": "alias/aws/xray",
-   "nameHint": "alias/aws/xray"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Key",
-   "importId": "61a6e3d5-1612-4042-b5bf-d84568ab2db0",
-   "referencedBy": [
-    "alias/aws/glue"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Key",
-   "importId": "b2392a22-299f-4582-ba0c-94e2ce8dee32",
-   "referencedBy": [
-    "alias/aws/elasticfilesystem"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Key",
-   "importId": "b3ab6e2f-52e6-4fde-917c-8ee7e1947bc9",
-   "referencedBy": [
-    "alias/aws/ssm"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Key",
-   "importId": "c97d64c7-07bd-4d81-bb02-fc88fa0f1600",
-   "referencedBy": [
-    "alias/aws/ebs"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Key",
-   "importId": "dd563e0b-f2ad-43a4-8aff-5d45c3f4e623",
-   "referencedBy": [
-    "alias/aws/lambda"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::KMS::Key",
-   "importId": "eb6f0aed-fc8e-486b-8974-39817feb5a26",
-   "referencedBy": [
-    "alias/aws/s3"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::OIDCProvider",
-   "importId": "arn:aws:iam::952133486861:oidc-provider/alpha-13.agent-cf.cf.struct8.com/oidc",
-   "listedArn": "arn:aws:iam::952133486861:oidc-provider/alpha-13.agent-cf.cf.struct8.com/oidc",
-   "tags": {
-    "Struct8Creator": "Struc8",
-    "State": "ClaudManDB-alpha",
-    "Name": "struct8-agent-cloudflare-alpha-13-oidc"
-   },
-   "referencedBy": [
-    "struct8-agent-cloudflare-alpha"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::OIDCProvider",
-   "importId": "arn:aws:iam::952133486861:oidc-provider/curadoria.struct8.com/oidc",
-   "listedArn": "arn:aws:iam::952133486861:oidc-provider/curadoria.struct8.com/oidc",
-   "tags": {
-    "Struct8Creator": "Struc8",
-    "State": "s3-vector-test",
-    "Name": "ccci-acervo-oidc"
-   },
-   "referencedBy": [
-    "ccci-acervo-vetores"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::OIDCProvider",
-   "importId": "arn:aws:iam::952133486861:oidc-provider/curadoria.struct8.com/oidc/videos",
-   "listedArn": "arn:aws:iam::952133486861:oidc-provider/curadoria.struct8.com/oidc/videos",
-   "tags": {
-    "Struct8Creator": "Struc8",
-    "State": "s3-vector-test",
-    "Name": "ccci-videos-oidc"
-   },
-   "referencedBy": [
-    "ccci-videos-vetores"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::OIDCProvider",
-   "importId": "arn:aws:iam::952133486861:oidc-provider/dev.agent-cf.cf.struct8.com/oidc",
-   "listedArn": "arn:aws:iam::952133486861:oidc-provider/dev.agent-cf.cf.struct8.com/oidc",
-   "tags": {
-    "Struct8Creator": "Struc8",
-    "State": "ClaudManDB-dev",
-    "Name": "struct8-agent-cloudflare-dev-oidc"
-   },
-   "referencedBy": [
-    "struct8-agent-cloudflare-dev"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::OIDCProvider",
-   "importId": "arn:aws:iam::952133486861:oidc-provider/idcs-ec40b26599034226889fe7a86c7ec434.identity.oraclecloud.com",
-   "listedArn": "arn:aws:iam::952133486861:oidc-provider/idcs-ec40b26599034226889fe7a86c7ec434.identity.oraclecloud.com",
-   "tags": {
-    "Struct8Creator": "Struc8",
-    "State": "ClaudManDB-dev",
-    "Name": "struct8-agent-oci-dev-oidc"
-   },
-   "referencedBy": [
-    "struct8-agent-oci-dev"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::OIDCProvider",
-   "importId": "arn:aws:iam::952133486861:oidc-provider/pesquisa.struct8.com/oidc",
-   "listedArn": "arn:aws:iam::952133486861:oidc-provider/pesquisa.struct8.com/oidc",
-   "tags": {
-    "Struct8Creator": "Struc8",
-    "State": "s3-vector-test",
-    "Name": "ccci-busca-oidc"
-   },
-   "referencedBy": [
-    "ccci-busca-vetores"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::OIDCProvider",
-   "importId": "arn:aws:iam::952133486861:oidc-provider/templates-backup.struct8.com/oidc",
-   "listedArn": "arn:aws:iam::952133486861:oidc-provider/templates-backup.struct8.com/oidc",
-   "tags": {
-    "Struct8Creator": "Struc8",
-    "State": "TemplatesBackup",
-    "Name": "struct8-templates-backup-oidc"
-   },
-   "referencedBy": [
-    "templates-backup-writer"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::IAM::OIDCProvider",
-   "importId": "arn:aws:iam::952133486861:oidc-provider/token.actions.githubusercontent.com",
-   "listedArn": "arn:aws:iam::952133486861:oidc-provider/token.actions.githubusercontent.com",
-   "referencedBy": [
-    "CloudManActions",
-    "Struct8-Gitops-Struct8-CloudManV2CICD",
-    "Struct8-Gitops-Struct8-import",
-    "Struct8-Gitops-Struct8-struct8-tutorial-02",
-    "Struct8-Gitops-Struct8-structCICDTest"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Lambda::Function",
-   "importId": "BuscaVerbetes",
-   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:BuscaVerbetes",
-   "tags": {
-    "Name": "BuscaVerbetes"
-   },
-   "referencedBy": [
-    "/aws/lambda/BuscaVerbetes",
-    "e9oss7par1|mx4yf2"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Lambda::Function",
-   "importId": "CognitoAuthorizer",
-   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:CognitoAuthorizer",
-   "tags": {
-    "Name": "CognitoAuthorizer"
-   },
-   "referencedBy": [
-    "/aws/lambda/CognitoAuthorizer",
-    "e9oss7par1|2aepba"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Lambda::Function",
-   "importId": "verifica-canal-farmacopeia",
-   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:verifica-canal-farmacopeia",
-   "tags": {
-    "Name": "verifica-canal-farmacopeia"
-   },
-   "referencedBy": [
-    "/aws/lambda/verifica-canal-farmacopeia",
-    "e9oss7par1|jgnki8"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Lambda::Function",
-   "importId": "InterfaceAdm",
-   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:InterfaceAdm",
-   "tags": {
-    "Name": "InterfaceAdm"
-   },
-   "referencedBy": [
-    "/aws/lambda/InterfaceAdm",
-    "e9oss7par1|iqotdp"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Lambda::Function",
-   "importId": "conversor-pdf-to-text",
-   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:conversor-pdf-to-text",
-   "tags": {
-    "Name": "conversor-pdf-to-text"
-   },
-   "referencedBy": [
-    "/aws/lambda/conversor-pdf-to-text",
-    "e9oss7par1|nkf1dj"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Lambda::Function",
-   "importId": "Exemplo",
-   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:Exemplo",
-   "nameHint": "Exemplo"
   },
   {
    "arn": null,
@@ -5175,6 +4927,251 @@
   },
   {
    "arn": null,
+   "cfnType": "AWS::IAM::OIDCProvider",
+   "importId": "arn:aws:iam::952133486861:oidc-provider/alpha-13.agent-cf.cf.struct8.com/oidc",
+   "listedArn": "arn:aws:iam::952133486861:oidc-provider/alpha-13.agent-cf.cf.struct8.com/oidc",
+   "tags": {
+    "Struct8Creator": "Struc8",
+    "State": "ClaudManDB-alpha",
+    "Name": "struct8-agent-cloudflare-alpha-13-oidc"
+   },
+   "referencedBy": [
+    "struct8-agent-cloudflare-alpha"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::OIDCProvider",
+   "importId": "arn:aws:iam::952133486861:oidc-provider/curadoria.struct8.com/oidc",
+   "listedArn": "arn:aws:iam::952133486861:oidc-provider/curadoria.struct8.com/oidc",
+   "tags": {
+    "Struct8Creator": "Struc8",
+    "State": "s3-vector-test",
+    "Name": "ccci-acervo-oidc"
+   },
+   "referencedBy": [
+    "ccci-acervo-vetores"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::OIDCProvider",
+   "importId": "arn:aws:iam::952133486861:oidc-provider/curadoria.struct8.com/oidc/videos",
+   "listedArn": "arn:aws:iam::952133486861:oidc-provider/curadoria.struct8.com/oidc/videos",
+   "tags": {
+    "Struct8Creator": "Struc8",
+    "State": "s3-vector-test",
+    "Name": "ccci-videos-oidc"
+   },
+   "referencedBy": [
+    "ccci-videos-vetores"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::OIDCProvider",
+   "importId": "arn:aws:iam::952133486861:oidc-provider/dev.agent-cf.cf.struct8.com/oidc",
+   "listedArn": "arn:aws:iam::952133486861:oidc-provider/dev.agent-cf.cf.struct8.com/oidc",
+   "tags": {
+    "Struct8Creator": "Struc8",
+    "State": "ClaudManDB-dev",
+    "Name": "struct8-agent-cloudflare-dev-oidc"
+   },
+   "referencedBy": [
+    "struct8-agent-cloudflare-dev"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::OIDCProvider",
+   "importId": "arn:aws:iam::952133486861:oidc-provider/idcs-ec40b26599034226889fe7a86c7ec434.identity.oraclecloud.com",
+   "listedArn": "arn:aws:iam::952133486861:oidc-provider/idcs-ec40b26599034226889fe7a86c7ec434.identity.oraclecloud.com",
+   "tags": {
+    "Struct8Creator": "Struc8",
+    "State": "ClaudManDB-dev",
+    "Name": "struct8-agent-oci-dev-oidc"
+   },
+   "referencedBy": [
+    "struct8-agent-oci-dev"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::OIDCProvider",
+   "importId": "arn:aws:iam::952133486861:oidc-provider/pesquisa.struct8.com/oidc",
+   "listedArn": "arn:aws:iam::952133486861:oidc-provider/pesquisa.struct8.com/oidc",
+   "tags": {
+    "Struct8Creator": "Struc8",
+    "State": "s3-vector-test",
+    "Name": "ccci-busca-oidc"
+   },
+   "referencedBy": [
+    "ccci-busca-vetores"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::OIDCProvider",
+   "importId": "arn:aws:iam::952133486861:oidc-provider/templates-backup.struct8.com/oidc",
+   "listedArn": "arn:aws:iam::952133486861:oidc-provider/templates-backup.struct8.com/oidc",
+   "tags": {
+    "Struct8Creator": "Struc8",
+    "State": "TemplatesBackup",
+    "Name": "struct8-templates-backup-oidc"
+   },
+   "referencedBy": [
+    "templates-backup-writer"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IAM::OIDCProvider",
+   "importId": "arn:aws:iam::952133486861:oidc-provider/token.actions.githubusercontent.com",
+   "listedArn": "arn:aws:iam::952133486861:oidc-provider/token.actions.githubusercontent.com",
+   "referencedBy": [
+    "CloudManActions",
+    "Struct8-Gitops-Struct8-CloudManV2CICD",
+    "Struct8-Gitops-Struct8-import",
+    "Struct8-Gitops-Struct8-struct8-tutorial-02",
+    "Struct8-Gitops-Struct8-structCICDTest"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IoT::DomainConfiguration",
+   "importId": "iot:Data-ATS",
+   "listedArn": "arn:aws:iot:sa-east-1:952133486861:domainconfiguration/iot:Data-ATS",
+   "nameHint": "iot:Data-ATS"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::IoT::DomainConfiguration",
+   "importId": "iot:CredentialProvider",
+   "listedArn": "arn:aws:iot:sa-east-1:952133486861:domainconfiguration/iot:CredentialProvider",
+   "nameHint": "iot:CredentialProvider"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/dynamodb",
+   "nameHint": "alias/aws/dynamodb"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/ebs",
+   "nameHint": "alias/aws/ebs"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/elasticfilesystem",
+   "nameHint": "alias/aws/elasticfilesystem"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/es",
+   "nameHint": "alias/aws/es"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/glue",
+   "nameHint": "alias/aws/glue"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/kinesisvideo",
+   "nameHint": "alias/aws/kinesisvideo"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/lambda",
+   "nameHint": "alias/aws/lambda"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/rds",
+   "nameHint": "alias/aws/rds"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/redshift",
+   "nameHint": "alias/aws/redshift"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/s3",
+   "nameHint": "alias/aws/s3"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/ssm",
+   "nameHint": "alias/aws/ssm"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Alias",
+   "importId": "alias/aws/xray",
+   "nameHint": "alias/aws/xray"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Key",
+   "importId": "61a6e3d5-1612-4042-b5bf-d84568ab2db0",
+   "referencedBy": [
+    "alias/aws/glue"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Key",
+   "importId": "b2392a22-299f-4582-ba0c-94e2ce8dee32",
+   "referencedBy": [
+    "alias/aws/elasticfilesystem"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Key",
+   "importId": "b3ab6e2f-52e6-4fde-917c-8ee7e1947bc9",
+   "referencedBy": [
+    "alias/aws/ssm"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Key",
+   "importId": "c97d64c7-07bd-4d81-bb02-fc88fa0f1600",
+   "referencedBy": [
+    "alias/aws/ebs"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Key",
+   "importId": "dd563e0b-f2ad-43a4-8aff-5d45c3f4e623",
+   "referencedBy": [
+    "alias/aws/lambda"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::KMS::Key",
+   "importId": "eb6f0aed-fc8e-486b-8974-39817feb5a26",
+   "referencedBy": [
+    "alias/aws/s3"
+   ]
+  },
+  {
+   "arn": null,
    "cfnType": "AWS::IAM::Role",
    "importId": "sec-scan-dev_role",
    "tags": {
@@ -5355,398 +5352,75 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::Organizations::Account",
-   "importId": "952133486861",
-   "referencedBy": [
-    "61a6e3d5-1612-4042-b5bf-d84568ab2db0",
-    "BuscaVerbetes",
-    "CloudWatchOmniDomainAccessRole-1791841088567",
-    "CognitoAuthorizer",
-    "FinOpsAgentOperatorRole-46b657e2",
-    "FinOpsAgentRole-97fb4465",
-    "InterfaceAdm",
-    "arn:aws:ce::952133486861:anomalysubscription/09369908-6662-4f6f-a7e3-9ec4be04c376",
-    "arn:aws:codeconnections:us-east-1:952133486861:connection/864e7aa3-4d5a-4141-936f-92ae247220e3",
-    "arn:aws:codestar-connections:us-east-1:952133486861:connection/2bce598d-3090-4ddb-85d6-c213a04f45db",
-    "arn:aws:codestar-connections:us-east-1:952133486861:connection/2df77f81-6600-461a-aba4-1154d92cf382",
-    "arn:aws:codestar-connections:us-east-1:952133486861:connection/8e0be192-8f0c-4b18-b974-e7479411a490",
-    "arn:aws:codestar-connections:us-east-1:952133486861:connection/ba249bcd-e7eb-4962-81b4-6b5deb0f86f5",
-    "arn:aws:codestar-connections:us-east-2:952133486861:connection/0a9b0e4a-1909-4631-b7b0-dbe4539a9eca",
-    "b2392a22-299f-4582-ba0c-94e2ce8dee32",
-    "b3ab6e2f-52e6-4fde-917c-8ee7e1947bc9",
-    "c97d64c7-07bd-4d81-bb02-fc88fa0f1600",
-    "conversor-pdf-to-text",
-    "dd563e0b-f2ad-43a4-8aff-5d45c3f4e623",
-    "eb6f0aed-fc8e-486b-8974-39817feb5a26",
-    "sg-0df8c9a3f3e24c948",
-    "tag-sync-role-us-east-1-hxc7e7tb",
-    "verifica-canal-farmacopeia"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::RDS::DBParameterGroup",
-   "importId": "default.mysql8.0",
-   "nameHint": "default.mysql8.0"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Organizations::Organization",
-   "importId": "o-w3w6mkkk4j",
-   "listedArn": "arn:aws:organizations::952133486861:organization/o-w3w6mkkk4j"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::RDS::OptionGroup",
-   "importId": "default:mysql-8-0",
-   "nameHint": "default:mysql-8-0"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::ResourceExplorer2::View",
-   "importId": "arn:aws:resource-explorer-2:sa-east-1:952133486861:view/sa-east-1/a82dafac-456c-4e42-adc4-54b28a7bd092"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Route53::HostedZone",
-   "importId": "Z04251074NSF989QRSG9",
+   "cfnType": "AWS::Lambda::Function",
+   "importId": "BuscaVerbetes",
+   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:BuscaVerbetes",
    "tags": {
-    "Name": "Cloudman"
-   }
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Route53Resolver::FirewallDomainList",
-   "importId": "rslvr-fdl-154a50443f004ad4",
-   "listedArn": "arn:aws:route53resolver:sa-east-1:475756329065:firewall-domain-list/rslvr-fdl-154a50443f004ad4"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Route53Resolver::FirewallDomainList",
-   "importId": "rslvr-fdl-5d3faeb3ed7a4492",
-   "listedArn": "arn:aws:route53resolver:sa-east-1:475756329065:firewall-domain-list/rslvr-fdl-5d3faeb3ed7a4492"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Route53Resolver::FirewallDomainList",
-   "importId": "rslvr-fdl-83ca12c0855d49ab",
-   "listedArn": "arn:aws:route53resolver:sa-east-1:475756329065:firewall-domain-list/rslvr-fdl-83ca12c0855d49ab"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Route53Resolver::FirewallDomainList",
-   "importId": "rslvr-fdl-946e512cb7624fd5",
-   "listedArn": "arn:aws:route53resolver:sa-east-1:475756329065:firewall-domain-list/rslvr-fdl-946e512cb7624fd5"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Route53Resolver::ResolverRule",
-   "importId": "rslvr-autodefined-rr-internet-resolver",
-   "listedArn": "arn:aws:route53resolver:sa-east-1::autodefined-rule/rslvr-autodefined-rr-internet-resolver"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Route53Resolver::ResolverRuleAssociation",
-   "importId": "rslvr-autodefined-assoc-vpc-0756d6e723c081f9d-internet-resolver"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::S3::Bucket",
-   "importId": "dicionario-consterapia-dev",
-   "tags": {
-    "Name": "dicionario-consterapia-dev"
+    "Name": "BuscaVerbetes"
    },
    "referencedBy": [
-    "conversor-pdf-to-text"
+    "/aws/lambda/BuscaVerbetes",
+    "e9oss7par1|mx4yf2"
    ]
   },
   {
    "arn": null,
-   "cfnType": "AWS::S3::BucketPolicy",
-   "importId": "dicionario-consterapia-dev",
-   "referencedBy": [
-    "conversor-pdf-to-text"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::ResourceExplorer2::Index",
-   "importId": "arn:aws:resource-explorer-2:ca-central-1:952133486861:index/c1dcb276-fb25-4f1c-9b8e-923377df735a",
-   "listedArn": "arn:aws:resource-explorer-2:ca-central-1:952133486861:index/c1dcb276-fb25-4f1c-9b8e-923377df735a"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::ResourceExplorer2::Index",
-   "importId": "arn:aws:resource-explorer-2:mx-central-1:952133486861:index/f5d03d83-f6ce-4c42-b80a-253ce3797b3a",
-   "listedArn": "arn:aws:resource-explorer-2:mx-central-1:952133486861:index/f5d03d83-f6ce-4c42-b80a-253ce3797b3a"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::ResourceExplorer2::Index",
-   "importId": "arn:aws:resource-explorer-2:sa-east-1:952133486861:index/0e033cf7-05f1-4b20-b3a7-aadf91d2daad",
-   "listedArn": "arn:aws:resource-explorer-2:sa-east-1:952133486861:index/0e033cf7-05f1-4b20-b3a7-aadf91d2daad",
-   "referencedBy": [
-    "arn:aws:resource-explorer-2:ca-central-1:952133486861:index/c1dcb276-fb25-4f1c-9b8e-923377df735a",
-    "arn:aws:resource-explorer-2:mx-central-1:952133486861:index/f5d03d83-f6ce-4c42-b80a-253ce3797b3a",
-    "arn:aws:resource-explorer-2:us-east-1:952133486861:index/ba03c334-7bfe-44e0-b970-5d300afb4b23",
-    "arn:aws:resource-explorer-2:us-east-2:952133486861:index/ad73a84b-9375-4f1e-af33-95e3d5ac6f88",
-    "arn:aws:resource-explorer-2:us-west-2:952133486861:index/05a37c6c-0d58-4f05-8064-1f01cb5158a1"
-   ]
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::ResourceExplorer2::Index",
-   "importId": "arn:aws:resource-explorer-2:us-east-1:952133486861:index/ba03c334-7bfe-44e0-b970-5d300afb4b23",
-   "listedArn": "arn:aws:resource-explorer-2:us-east-1:952133486861:index/ba03c334-7bfe-44e0-b970-5d300afb4b23"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::ResourceExplorer2::Index",
-   "importId": "arn:aws:resource-explorer-2:us-east-2:952133486861:index/ad73a84b-9375-4f1e-af33-95e3d5ac6f88",
-   "listedArn": "arn:aws:resource-explorer-2:us-east-2:952133486861:index/ad73a84b-9375-4f1e-af33-95e3d5ac6f88"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::ResourceExplorer2::Index",
-   "importId": "arn:aws:resource-explorer-2:us-west-2:952133486861:index/05a37c6c-0d58-4f05-8064-1f01cb5158a1",
-   "listedArn": "arn:aws:resource-explorer-2:us-west-2:952133486861:index/05a37c6c-0d58-4f05-8064-1f01cb5158a1"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SMSVOICE::OptOutList",
-   "importId": "Default"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SMSVOICE::ResourcePolicy",
-   "importId": "arn:aws:sms-voice:sa-east-1:952133486861:opt-out-list/Default"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SNS::Topic",
-   "importId": "arn:aws:sns:sa-east-1:952133486861:Topic",
+   "cfnType": "AWS::Lambda::Function",
+   "importId": "CognitoAuthorizer",
+   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:CognitoAuthorizer",
    "tags": {
-    "Name": "Topic"
+    "Name": "CognitoAuthorizer"
    },
    "referencedBy": [
-    "arn:aws:sns:sa-east-1:952133486861:Topic:f1781c11-5099-4357-be21-aa6c3119c250"
+    "/aws/lambda/CognitoAuthorizer",
+    "e9oss7par1|2aepba"
    ]
   },
   {
    "arn": null,
-   "cfnType": "AWS::SNS::Subscription",
-   "importId": "arn:aws:sns:sa-east-1:952133486861:Topic:f1781c11-5099-4357-be21-aa6c3119c250",
-   "listedArn": "arn:aws:sns:sa-east-1:952133486861:Topic:f1781c11-5099-4357-be21-aa6c3119c250"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::Parameter",
-   "importId": "ParameterSSM_CogClientDicionario",
+   "cfnType": "AWS::Lambda::Function",
+   "importId": "verifica-canal-farmacopeia",
+   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:verifica-canal-farmacopeia",
+   "tags": {
+    "Name": "verifica-canal-farmacopeia"
+   },
    "referencedBy": [
-    "CognitoAuthorizer"
+    "/aws/lambda/verifica-canal-farmacopeia",
+    "e9oss7par1|jgnki8"
    ]
   },
   {
    "arn": null,
-   "cfnType": "AWS::SSM::Parameter",
-   "importId": "ParameterSSM_CogUPoolOIC"
+   "cfnType": "AWS::Lambda::Function",
+   "importId": "InterfaceAdm",
+   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:InterfaceAdm",
+   "tags": {
+    "Name": "InterfaceAdm"
+   },
+   "referencedBy": [
+    "/aws/lambda/InterfaceAdm",
+    "e9oss7par1|iqotdp"
+   ]
   },
   {
    "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0011b0fe985a19a7c"
+   "cfnType": "AWS::Lambda::Function",
+   "importId": "conversor-pdf-to-text",
+   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:conversor-pdf-to-text",
+   "tags": {
+    "Name": "conversor-pdf-to-text"
+   },
+   "referencedBy": [
+    "/aws/lambda/conversor-pdf-to-text",
+    "e9oss7par1|nkf1dj"
+   ]
   },
   {
    "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-010795ac9d5bf3b25"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-01afb23710214ccb6"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-028fd8473c498a8ad"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0597251acac209e04"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-05b3b9badf508d83c"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-05c502d7687c0704b"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-07cafef8bdcfe6abf"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-09c7815bed064a61f"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0a790aa4a6b1ad9c2"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b609b2728a956c44"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b6b6f2ffad11a53f"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b706c10907607eed"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0c26249439c75e8e7"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0d811ec46fed2afdd"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0de0e852e7a665948"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0e9c36038fa552cfc"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::SSM::PatchBaseline",
-   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0eba66e6430f49e5b"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Scheduler::ScheduleGroup",
-   "importId": "default",
-   "listedArn": "arn:aws:scheduler:sa-east-1:952133486861:schedule-group/default"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::XRay::Group",
-   "importId": "arn:aws:xray:sa-east-1:952133486861:group/Default",
-   "nameHint": "Default"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::XRay::SamplingRule",
-   "importId": "arn:aws:xray:sa-east-1:952133486861:sampling-rule/Default"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.LambdaCanary10Percent30Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.OneAtATime"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.LambdaCanary10Percent10Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.AllAtOnce"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.LambdaLinear10PercentEvery10Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.LambdaCanary10Percent15Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.ECSCanary10Percent15Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.ECSLinear10PercentEvery1Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.ECSLinear10PercentEvery3Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.ECSCanary10Percent5Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.LambdaAllAtOnce"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.LambdaLinear10PercentEvery2Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.LambdaLinear10PercentEvery3Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.LambdaLinear10PercentEvery1Minute"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.ECSAllAtOnce"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.HalfAtATime"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::CodeDeploy::DeploymentConfig",
-   "importId": "CodeDeployDefault.LambdaCanary10Percent5Minutes"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::EC2::SecurityGroupIngress",
-   "importId": "sgr-0796b29ad4469e7e5"
+   "cfnType": "AWS::Lambda::Function",
+   "importId": "Exemplo",
+   "listedArn": "arn:aws:lambda:sa-east-1:952133486861:function:Exemplo",
+   "nameHint": "Exemplo"
   },
   {
    "arn": null,
@@ -5817,6 +5491,193 @@
    "importId": "/aws/cloudfront/LambdaEdge/EW3VGGYM3IWCN",
    "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/cloudfront/LambdaEdge/EW3VGGYM3IWCN:*",
    "nameHint": "/aws/cloudfront/LambdaEdge/EW3VGGYM3IWCN"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/BuscaVerbetes",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/BuscaVerbetes:*",
+   "tags": {
+    "Name": "CloudWatchLogGroup_From_Lambda_BuscaVerbetes"
+   },
+   "referencedBy": [
+    "BuscaVerbetes"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/CognitoAuthorizer",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/CognitoAuthorizer:*",
+   "tags": {
+    "Name": "CloudWatchLogGroup_From_Lambda_CognitoAuthorizer"
+   },
+   "referencedBy": [
+    "CognitoAuthorizer"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/FunctioPipe-alpha1-4",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/FunctioPipe-alpha1-4:*",
+   "nameHint": "/aws/lambda/FunctioPipe-alpha1-4"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/InterfaceAdm",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/InterfaceAdm:*",
+   "tags": {
+    "Name": "CloudWatchLogGroup_From_Lambda_InterfaceAdm"
+   },
+   "referencedBy": [
+    "InterfaceAdm"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/conversor-pdf-to-text",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/conversor-pdf-to-text:*",
+   "tags": {
+    "Name": "CloudWatchLogGroup_From_Lambda_conversor-pdf-to-text"
+   },
+   "referencedBy": [
+    "conversor-pdf-to-text"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.CallBackRedirector",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.CallBackRedirector:*",
+   "nameHint": "/aws/lambda/us-east-1.CallBackRedirector"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.Function",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.Function:*",
+   "nameHint": "/aws/lambda/us-east-1.Function"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.Function1",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.Function1:*",
+   "nameHint": "/aws/lambda/us-east-1.Function1"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.LocalhostRedirect-cm3",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.LocalhostRedirect-cm3:*",
+   "nameHint": "/aws/lambda/us-east-1.LocalhostRedirect-cm3"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.Redirector",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.Redirector:*",
+   "nameHint": "/aws/lambda/us-east-1.Redirector"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.Redirector1",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.Redirector1:*",
+   "nameHint": "/aws/lambda/us-east-1.Redirector1"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.RedirectorV2",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.RedirectorV2:*",
+   "nameHint": "/aws/lambda/us-east-1.RedirectorV2"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.Redirector_env_LambdaParam",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.Redirector_env_LambdaParam:*",
+   "nameHint": "/aws/lambda/us-east-1.Redirector_env_LambdaParam"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.ViewerReq",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.ViewerReq:*",
+   "nameHint": "/aws/lambda/us-east-1.ViewerReq"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.ViewerReq2",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.ViewerReq2:*",
+   "nameHint": "/aws/lambda/us-east-1.ViewerReq2"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.ViewerRequest",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.ViewerRequest:*",
+   "nameHint": "/aws/lambda/us-east-1.ViewerRequest"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/us-east-1.ViewerResponse",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.ViewerResponse:*",
+   "nameHint": "/aws/lambda/us-east-1.ViewerResponse"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Logs::LogGroup",
+   "importId": "/aws/lambda/verifica-canal-farmacopeia",
+   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/verifica-canal-farmacopeia:*",
+   "tags": {
+    "Name": "CloudWatchLogGroup_From_Lambda_verifica-canal-farmacopeia"
+   },
+   "referencedBy": [
+    "verifica-canal-farmacopeia"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Organizations::Account",
+   "importId": "952133486861",
+   "referencedBy": [
+    "61a6e3d5-1612-4042-b5bf-d84568ab2db0",
+    "BuscaVerbetes",
+    "CloudWatchOmniDomainAccessRole-1791841088567",
+    "CognitoAuthorizer",
+    "FinOpsAgentOperatorRole-46b657e2",
+    "FinOpsAgentRole-97fb4465",
+    "InterfaceAdm",
+    "arn:aws:ce::952133486861:anomalysubscription/09369908-6662-4f6f-a7e3-9ec4be04c376",
+    "arn:aws:codeconnections:us-east-1:952133486861:connection/864e7aa3-4d5a-4141-936f-92ae247220e3",
+    "arn:aws:codestar-connections:us-east-1:952133486861:connection/2bce598d-3090-4ddb-85d6-c213a04f45db",
+    "arn:aws:codestar-connections:us-east-1:952133486861:connection/2df77f81-6600-461a-aba4-1154d92cf382",
+    "arn:aws:codestar-connections:us-east-1:952133486861:connection/8e0be192-8f0c-4b18-b974-e7479411a490",
+    "arn:aws:codestar-connections:us-east-1:952133486861:connection/ba249bcd-e7eb-4962-81b4-6b5deb0f86f5",
+    "arn:aws:codestar-connections:us-east-2:952133486861:connection/0a9b0e4a-1909-4631-b7b0-dbe4539a9eca",
+    "b2392a22-299f-4582-ba0c-94e2ce8dee32",
+    "b3ab6e2f-52e6-4fde-917c-8ee7e1947bc9",
+    "c97d64c7-07bd-4d81-bb02-fc88fa0f1600",
+    "conversor-pdf-to-text",
+    "dd563e0b-f2ad-43a4-8aff-5d45c3f4e623",
+    "eb6f0aed-fc8e-486b-8974-39817feb5a26",
+    "sg-0df8c9a3f3e24c948",
+    "tag-sync-role-us-east-1-hxc7e7tb",
+    "verifica-canal-farmacopeia"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::RDS::DBParameterGroup",
+   "importId": "default.mysql8.0",
+   "nameHint": "default.mysql8.0"
   },
   {
    "arn": null,
@@ -6708,54 +6569,102 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/BuscaVerbetes",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/BuscaVerbetes:*",
-   "tags": {
-    "Name": "CloudWatchLogGroup_From_Lambda_BuscaVerbetes"
-   },
+   "cfnType": "AWS::RDS::OptionGroup",
+   "importId": "default:mysql-8-0",
+   "nameHint": "default:mysql-8-0"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Organizations::Organization",
+   "importId": "o-w3w6mkkk4j",
+   "listedArn": "arn:aws:organizations::952133486861:organization/o-w3w6mkkk4j"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::ResourceExplorer2::Index",
+   "importId": "arn:aws:resource-explorer-2:ca-central-1:952133486861:index/c1dcb276-fb25-4f1c-9b8e-923377df735a",
+   "listedArn": "arn:aws:resource-explorer-2:ca-central-1:952133486861:index/c1dcb276-fb25-4f1c-9b8e-923377df735a"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::ResourceExplorer2::Index",
+   "importId": "arn:aws:resource-explorer-2:mx-central-1:952133486861:index/f5d03d83-f6ce-4c42-b80a-253ce3797b3a",
+   "listedArn": "arn:aws:resource-explorer-2:mx-central-1:952133486861:index/f5d03d83-f6ce-4c42-b80a-253ce3797b3a"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::ResourceExplorer2::Index",
+   "importId": "arn:aws:resource-explorer-2:sa-east-1:952133486861:index/0e033cf7-05f1-4b20-b3a7-aadf91d2daad",
+   "listedArn": "arn:aws:resource-explorer-2:sa-east-1:952133486861:index/0e033cf7-05f1-4b20-b3a7-aadf91d2daad",
    "referencedBy": [
-    "BuscaVerbetes"
+    "arn:aws:resource-explorer-2:ca-central-1:952133486861:index/c1dcb276-fb25-4f1c-9b8e-923377df735a",
+    "arn:aws:resource-explorer-2:mx-central-1:952133486861:index/f5d03d83-f6ce-4c42-b80a-253ce3797b3a",
+    "arn:aws:resource-explorer-2:us-east-1:952133486861:index/ba03c334-7bfe-44e0-b970-5d300afb4b23",
+    "arn:aws:resource-explorer-2:us-east-2:952133486861:index/ad73a84b-9375-4f1e-af33-95e3d5ac6f88",
+    "arn:aws:resource-explorer-2:us-west-2:952133486861:index/05a37c6c-0d58-4f05-8064-1f01cb5158a1"
    ]
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/CognitoAuthorizer",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/CognitoAuthorizer:*",
-   "tags": {
-    "Name": "CloudWatchLogGroup_From_Lambda_CognitoAuthorizer"
-   },
-   "referencedBy": [
-    "CognitoAuthorizer"
-   ]
+   "cfnType": "AWS::ResourceExplorer2::Index",
+   "importId": "arn:aws:resource-explorer-2:us-east-1:952133486861:index/ba03c334-7bfe-44e0-b970-5d300afb4b23",
+   "listedArn": "arn:aws:resource-explorer-2:us-east-1:952133486861:index/ba03c334-7bfe-44e0-b970-5d300afb4b23"
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/FunctioPipe-alpha1-4",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/FunctioPipe-alpha1-4:*",
-   "nameHint": "/aws/lambda/FunctioPipe-alpha1-4"
+   "cfnType": "AWS::ResourceExplorer2::Index",
+   "importId": "arn:aws:resource-explorer-2:us-east-2:952133486861:index/ad73a84b-9375-4f1e-af33-95e3d5ac6f88",
+   "listedArn": "arn:aws:resource-explorer-2:us-east-2:952133486861:index/ad73a84b-9375-4f1e-af33-95e3d5ac6f88"
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/InterfaceAdm",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/InterfaceAdm:*",
-   "tags": {
-    "Name": "CloudWatchLogGroup_From_Lambda_InterfaceAdm"
-   },
-   "referencedBy": [
-    "InterfaceAdm"
-   ]
+   "cfnType": "AWS::ResourceExplorer2::Index",
+   "importId": "arn:aws:resource-explorer-2:us-west-2:952133486861:index/05a37c6c-0d58-4f05-8064-1f01cb5158a1",
+   "listedArn": "arn:aws:resource-explorer-2:us-west-2:952133486861:index/05a37c6c-0d58-4f05-8064-1f01cb5158a1"
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/conversor-pdf-to-text",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/conversor-pdf-to-text:*",
+   "cfnType": "AWS::ResourceExplorer2::View",
+   "importId": "arn:aws:resource-explorer-2:sa-east-1:952133486861:view/sa-east-1/a82dafac-456c-4e42-adc4-54b28a7bd092"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Route53Resolver::FirewallDomainList",
+   "importId": "rslvr-fdl-154a50443f004ad4",
+   "listedArn": "arn:aws:route53resolver:sa-east-1:475756329065:firewall-domain-list/rslvr-fdl-154a50443f004ad4"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Route53Resolver::FirewallDomainList",
+   "importId": "rslvr-fdl-5d3faeb3ed7a4492",
+   "listedArn": "arn:aws:route53resolver:sa-east-1:475756329065:firewall-domain-list/rslvr-fdl-5d3faeb3ed7a4492"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Route53Resolver::FirewallDomainList",
+   "importId": "rslvr-fdl-83ca12c0855d49ab",
+   "listedArn": "arn:aws:route53resolver:sa-east-1:475756329065:firewall-domain-list/rslvr-fdl-83ca12c0855d49ab"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Route53Resolver::FirewallDomainList",
+   "importId": "rslvr-fdl-946e512cb7624fd5",
+   "listedArn": "arn:aws:route53resolver:sa-east-1:475756329065:firewall-domain-list/rslvr-fdl-946e512cb7624fd5"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Route53::HostedZone",
+   "importId": "Z04251074NSF989QRSG9",
    "tags": {
-    "Name": "CloudWatchLogGroup_From_Lambda_conversor-pdf-to-text"
+    "Name": "Cloudman"
+   }
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::S3::Bucket",
+   "importId": "dicionario-consterapia-dev",
+   "tags": {
+    "Name": "dicionario-consterapia-dev"
    },
    "referencedBy": [
     "conversor-pdf-to-text"
@@ -6763,119 +6672,200 @@
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.CallBackRedirector",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.CallBackRedirector:*",
-   "nameHint": "/aws/lambda/us-east-1.CallBackRedirector"
+   "cfnType": "AWS::S3::BucketPolicy",
+   "importId": "dicionario-consterapia-dev",
+   "referencedBy": [
+    "conversor-pdf-to-text"
+   ]
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.Function",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.Function:*",
-   "nameHint": "/aws/lambda/us-east-1.Function"
+   "cfnType": "AWS::Route53Resolver::ResolverRuleAssociation",
+   "importId": "rslvr-autodefined-assoc-vpc-0756d6e723c081f9d-internet-resolver"
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.Function1",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.Function1:*",
-   "nameHint": "/aws/lambda/us-east-1.Function1"
+   "cfnType": "AWS::Route53Resolver::ResolverRule",
+   "importId": "rslvr-autodefined-rr-internet-resolver",
+   "listedArn": "arn:aws:route53resolver:sa-east-1::autodefined-rule/rslvr-autodefined-rr-internet-resolver"
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.LocalhostRedirect-cm3",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.LocalhostRedirect-cm3:*",
-   "nameHint": "/aws/lambda/us-east-1.LocalhostRedirect-cm3"
+   "cfnType": "AWS::SMSVOICE::OptOutList",
+   "importId": "Default"
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.Redirector",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.Redirector:*",
-   "nameHint": "/aws/lambda/us-east-1.Redirector"
+   "cfnType": "AWS::SMSVOICE::ResourcePolicy",
+   "importId": "arn:aws:sms-voice:sa-east-1:952133486861:opt-out-list/Default"
   },
   {
    "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.Redirector1",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.Redirector1:*",
-   "nameHint": "/aws/lambda/us-east-1.Redirector1"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.RedirectorV2",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.RedirectorV2:*",
-   "nameHint": "/aws/lambda/us-east-1.RedirectorV2"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.Redirector_env_LambdaParam",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.Redirector_env_LambdaParam:*",
-   "nameHint": "/aws/lambda/us-east-1.Redirector_env_LambdaParam"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.ViewerReq",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.ViewerReq:*",
-   "nameHint": "/aws/lambda/us-east-1.ViewerReq"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.ViewerReq2",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.ViewerReq2:*",
-   "nameHint": "/aws/lambda/us-east-1.ViewerReq2"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.ViewerRequest",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.ViewerRequest:*",
-   "nameHint": "/aws/lambda/us-east-1.ViewerRequest"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/us-east-1.ViewerResponse",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/us-east-1.ViewerResponse:*",
-   "nameHint": "/aws/lambda/us-east-1.ViewerResponse"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Logs::LogGroup",
-   "importId": "/aws/lambda/verifica-canal-farmacopeia",
-   "listedArn": "arn:aws:logs:sa-east-1:952133486861:log-group:/aws/lambda/verifica-canal-farmacopeia:*",
+   "cfnType": "AWS::SNS::Topic",
+   "importId": "arn:aws:sns:sa-east-1:952133486861:Topic",
    "tags": {
-    "Name": "CloudWatchLogGroup_From_Lambda_verifica-canal-farmacopeia"
+    "Name": "Topic"
    },
    "referencedBy": [
-    "verifica-canal-farmacopeia"
+    "arn:aws:sns:sa-east-1:952133486861:Topic:f1781c11-5099-4357-be21-aa6c3119c250"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::Parameter",
+   "importId": "ParameterSSM_CogClientDicionario",
+   "referencedBy": [
+    "CognitoAuthorizer"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::Parameter",
+   "importId": "ParameterSSM_CogUPoolOIC"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SNS::Subscription",
+   "importId": "arn:aws:sns:sa-east-1:952133486861:Topic:f1781c11-5099-4357-be21-aa6c3119c250",
+   "listedArn": "arn:aws:sns:sa-east-1:952133486861:Topic:f1781c11-5099-4357-be21-aa6c3119c250"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0011b0fe985a19a7c"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-010795ac9d5bf3b25"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-01afb23710214ccb6"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-028fd8473c498a8ad"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0597251acac209e04"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-05b3b9badf508d83c"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-05c502d7687c0704b"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-07cafef8bdcfe6abf"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-09c7815bed064a61f"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0a790aa4a6b1ad9c2"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b609b2728a956c44"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b6b6f2ffad11a53f"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b706c10907607eed"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0c26249439c75e8e7"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0d811ec46fed2afdd"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0de0e852e7a665948"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0e9c36038fa552cfc"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::SSM::PatchBaseline",
+   "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0eba66e6430f49e5b"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Scheduler::ScheduleGroup",
+   "importId": "default",
+   "listedArn": "arn:aws:scheduler:sa-east-1:952133486861:schedule-group/default"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::XRay::Group",
+   "importId": "arn:aws:xray:sa-east-1:952133486861:group/Default",
+   "nameHint": "Default"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::XRay::SamplingRule",
+   "importId": "arn:aws:xray:sa-east-1:952133486861:sampling-rule/Default"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::CE::AnomalyMonitor",
+   "importId": "arn:aws:ce::952133486861:anomalymonitor/18357128-7553-492f-b36b-a6462eece0b3",
+   "referencedBy": [
+    "arn:aws:ce::952133486861:anomalysubscription/09369908-6662-4f6f-a7e3-9ec4be04c376"
+   ]
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::EC2::VPC",
+   "importId": "vpc-0756d6e723c081f9d",
+   "referencedBy": [
+    "acl-05d7da10decd66de2",
+    "rtb-037cafb649c0e86c7",
+    "sg-0df8c9a3f3e24c948",
+    "subnet-026e3496c0dcd288f",
+    "subnet-046cc4cdd56b2b0ab",
+    "subnet-04ef0c65627d9cc82"
    ]
   },
   {
    "arn": null,
    "cfnType": "AWS::Lambda::Permission",
-   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:conversor-pdf-to-text|Lambda_Permission_APIG_Integration_Request_Dicionario_To_conversor-pdf-to-text_Method_OPTIONS"
+   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:BuscaVerbetes|Lambda_Permission_APIG_Integration_Request_Dicionario_To_BuscaVerbetes_Method_POST"
   },
   {
    "arn": null,
    "cfnType": "AWS::Lambda::Permission",
-   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:conversor-pdf-to-text|Lambda_Permission_APIG_Integration_Request_Dicionario_To_conversor-pdf-to-text_Method_POST"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Lambda::Permission",
-   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:InterfaceAdm|Lambda_Permission_APIG_Integration_Request_Dicionario_To_InterfaceAdm_Method_POST"
-  },
-  {
-   "arn": null,
-   "cfnType": "AWS::Lambda::Permission",
-   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:InterfaceAdm|Lambda_Permission_APIG_Integration_Request_Dicionario_To_InterfaceAdm_Method_OPTIONS"
+   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:BuscaVerbetes|Lambda_Permission_APIG_Integration_Request_Dicionario_To_BuscaVerbetes_Method_OPTIONS"
   },
   {
    "arn": null,
@@ -6890,12 +6880,22 @@
   {
    "arn": null,
    "cfnType": "AWS::Lambda::Permission",
-   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:BuscaVerbetes|Lambda_Permission_APIG_Integration_Request_Dicionario_To_BuscaVerbetes_Method_POST"
+   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:InterfaceAdm|Lambda_Permission_APIG_Integration_Request_Dicionario_To_InterfaceAdm_Method_POST"
   },
   {
    "arn": null,
    "cfnType": "AWS::Lambda::Permission",
-   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:BuscaVerbetes|Lambda_Permission_APIG_Integration_Request_Dicionario_To_BuscaVerbetes_Method_OPTIONS"
+   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:InterfaceAdm|Lambda_Permission_APIG_Integration_Request_Dicionario_To_InterfaceAdm_Method_OPTIONS"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Lambda::Permission",
+   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:conversor-pdf-to-text|Lambda_Permission_APIG_Integration_Request_Dicionario_To_conversor-pdf-to-text_Method_OPTIONS"
+  },
+  {
+   "arn": null,
+   "cfnType": "AWS::Lambda::Permission",
+   "importId": "arn:aws:lambda:sa-east-1:952133486861:function:conversor-pdf-to-text|Lambda_Permission_APIG_Integration_Request_Dicionario_To_conversor-pdf-to-text_Method_POST"
   },
   {
    "arn": null,
@@ -7261,7 +7261,7 @@
    },
    {
     "cfnType": "AWS::Route53Resolver::FirewallDomainList",
-    "importId": "rslvr-fdl-5d3faeb3ed7a4492",
+    "importId": "rslvr-fdl-154a50443f004ad4",
     "reason": "refused"
    },
    {
@@ -7270,13 +7270,8 @@
     "reason": "refused"
    },
    {
-    "cfnType": "AWS::Route53Resolver::FirewallDomainList",
-    "importId": "rslvr-fdl-154a50443f004ad4",
-    "reason": "refused"
-   },
-   {
-    "cfnType": "AWS::Route53Resolver::FirewallDomainList",
-    "importId": "rslvr-fdl-946e512cb7624fd5",
+    "cfnType": "AWS::SSM::PatchBaseline",
+    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0011b0fe985a19a7c",
     "reason": "refused"
    },
    {
@@ -7291,7 +7286,7 @@
    },
    {
     "cfnType": "AWS::SSM::PatchBaseline",
-    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-028fd8473c498a8ad",
+    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-05b3b9badf508d83c",
     "reason": "refused"
    },
    {
@@ -7301,7 +7296,22 @@
    },
    {
     "cfnType": "AWS::SSM::PatchBaseline",
+    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0597251acac209e04",
+    "reason": "refused"
+   },
+   {
+    "cfnType": "AWS::SSM::PatchBaseline",
     "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-07cafef8bdcfe6abf",
+    "reason": "refused"
+   },
+   {
+    "cfnType": "AWS::SSM::PatchBaseline",
+    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b609b2728a956c44",
+    "reason": "refused"
+   },
+   {
+    "cfnType": "AWS::Route53Resolver::FirewallDomainList",
+    "importId": "rslvr-fdl-5d3faeb3ed7a4492",
     "reason": "refused"
    },
    {
@@ -7311,27 +7321,12 @@
    },
    {
     "cfnType": "AWS::SSM::PatchBaseline",
-    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0a790aa4a6b1ad9c2",
-    "reason": "refused"
-   },
-   {
-    "cfnType": "AWS::SSM::PatchBaseline",
-    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b609b2728a956c44",
-    "reason": "refused"
-   },
-   {
-    "cfnType": "AWS::SSM::PatchBaseline",
-    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b6b6f2ffad11a53f",
-    "reason": "refused"
-   },
-   {
-    "cfnType": "AWS::SSM::PatchBaseline",
     "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b706c10907607eed",
     "reason": "refused"
    },
    {
     "cfnType": "AWS::SSM::PatchBaseline",
-    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-05b3b9badf508d83c",
+    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0a790aa4a6b1ad9c2",
     "reason": "refused"
    },
    {
@@ -7341,12 +7336,17 @@
    },
    {
     "cfnType": "AWS::SSM::PatchBaseline",
-    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0011b0fe985a19a7c",
+    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0b6b6f2ffad11a53f",
     "reason": "refused"
    },
    {
     "cfnType": "AWS::SSM::PatchBaseline",
     "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0eba66e6430f49e5b",
+    "reason": "refused"
+   },
+   {
+    "cfnType": "AWS::SSM::PatchBaseline",
+    "importId": "arn:aws:ssm:sa-east-1:593618414689:patchbaseline/pb-0e9c36038fa552cfc",
     "reason": "refused"
    },
    {
@@ -7360,19 +7360,19 @@
  "errors": [
   {
    "source": "cloudcontrol list-resources",
-   "message": "GeneralServiceException: AWS::QuickSight::Folder Handler returned status FAILED: Account 952133486861 is not subscribed for QuickSight (Service: QuickSight, Status Code: 403, Request ID: null) (SDK Attempt Count: 1) (HandlerErrorCode: GeneralServiceException, RequestToken: 0d5fb57c-82c1-45ec-b491-b12971edffa2)"
+   "message": "GeneralServiceException: AWS::QuickSight::Folder Handler returned status FAILED: Account 952133486861 is not subscribed for QuickSight (Service: QuickSight, Status Code: 403, Request ID: null) (SDK Attempt Count: 1) (HandlerErrorCode: GeneralServiceException, RequestToken: a26dcd9f-0e2a-4907-8ab7-3a0cfda68fd2)"
   },
   {
    "source": "cloudcontrol list-resources",
-   "message": "HandlerInternalFailureException: AWS::QuickSight::VPCConnection Handler returned status FAILED: Unable to marshall request to JSON: Parameter 'AwsAccountId' must not be null (HandlerErrorCode: InternalFailure, RequestToken: 1825a068-f96f-45a7-ada4-cfd610f20554)"
+   "message": "HandlerInternalFailureException: AWS::QuickSight::VPCConnection Handler returned status FAILED: Unable to marshall request to JSON: Parameter 'AwsAccountId' must not be null (HandlerErrorCode: InternalFailure, RequestToken: f834427b-b389-472f-a6b8-f1021bfa2d93)"
   },
   {
    "source": "cloudcontrol list-resources",
-   "message": "InvalidRequestException: AWS::WAFv2::IPSet Handler returned status FAILED: Error reason: The scope is not valid., field: SCOPE_VALUE, parameter: CLOUDFRONT (Service: Wafv2, Status Code: 400, Request ID: c6302f9c-7042-484d-9dd3-0304381d48f2) (SDK Attempt Count: 1) (HandlerErrorCode: InvalidRequest, RequestToken: 7aa84c5b-ec62-4def-bb47-6d185a9c3cb6)"
+   "message": "InvalidRequestException: AWS::WAFv2::IPSet Handler returned status FAILED: Error reason: The scope is not valid., field: SCOPE_VALUE, parameter: CLOUDFRONT (Service: Wafv2, Status Code: 400, Request ID: a0da269f-4ad3-4d0b-b134-e79e5177d59c) (SDK Attempt Count: 1) (HandlerErrorCode: InvalidRequest, RequestToken: 866c75ce-b110-41a3-8b0b-cf1dac980fa7)"
   },
   {
    "source": "cloudcontrol list-resources",
-   "message": "InvalidRequestException: AWS::WAFv2::WebACL Handler returned status FAILED: Error reason: The scope is not valid., field: SCOPE_VALUE, parameter: CLOUDFRONT (Service: Wafv2, Status Code: 400, Request ID: e133ce25-be6a-445b-8b02-5aa856ca91c1) (SDK Attempt Count: 1) (HandlerErrorCode: InvalidRequest, RequestToken: 6ebecc1a-32ce-46c6-9c94-b1bb01bf90f0)"
+   "message": "InvalidRequestException: AWS::WAFv2::WebACL Handler returned status FAILED: Error reason: The scope is not valid., field: SCOPE_VALUE, parameter: CLOUDFRONT (Service: Wafv2, Status Code: 400, Request ID: 8050bd4a-60aa-4ea3-92e8-13fcdd7b6d9d) (SDK Attempt Count: 1) (HandlerErrorCode: InvalidRequest, RequestToken: 63d2a092-947b-4f5e-a2f5-81ca8682dd43)"
   }
  ]
 }
