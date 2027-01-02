@@ -1,7 +1,7 @@
 {
   "external_repositories": [],
-  "action": "scan",
-  "trigger_id": "1798893330165",
+  "action": "read",
+  "trigger_id": "1798893649520",
   "triggered_by": "Contato Struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Import: scan sa-east-1",
+      "stage_name": "Import: read sa-east-1",
       "parallel_execution": false,
       "states": [
         {
